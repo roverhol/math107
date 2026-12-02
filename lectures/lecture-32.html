@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-166690b9c768161ed89deb9505a7d440.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a6eb0e7c36c29d26bda086c6bca192a7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -153,9 +153,10 @@ window.Quarto = {
    
   <ul>
   <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives">Learning objectives</a></li>
-  <li><a href="#warm-up" id="toc-warm-up" class="nav-link" data-scroll-target="#warm-up">Warm-up</a></li>
+  <li><a href="#warm-up-after-quiz" id="toc-warm-up-after-quiz" class="nav-link" data-scroll-target="#warm-up-after-quiz">Warm-up (after quiz)</a></li>
   <li><a href="#fill-in" id="toc-fill-in" class="nav-link" data-scroll-target="#fill-in">Fill in</a></li>
-  <li><a href="#worked-in-class" id="toc-worked-in-class" class="nav-link" data-scroll-target="#worked-in-class">Worked in class</a></li>
+  <li><a href="#worked-in-class-short" id="toc-worked-in-class-short" class="nav-link" data-scroll-target="#worked-in-class-short">Worked in class (short)</a></li>
+  <li><a href="#your-turn" id="toc-your-turn" class="nav-link" data-scroll-target="#your-turn">Your turn</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="lecture-32.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
 </nav>
@@ -164,161 +165,113 @@ window.Quarto = {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Lecture 32 — Least squares, data fitting, and positive definiteness</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-<p class="subtitle lead">Wed Dec 2</p>
-</div>
+<main class="content column-page-right" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7"></h1></header><div class="quarto-title-block"><div class="quarto-title-tools-only"><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 
 
 
-<div class="quarto-title-meta column-page-right">
 
-    
-  
-    <div>
-    <div class="quarto-title-meta-heading">Modified</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date-modified">2026-10-29</p>
-    </div>
-  </div>
-    
-  </div>
-  
-
-
-</header>
-
-
+<hr>
+<p>title: “Lecture 32 — SVD and capstone launch”</p>
+<p>subtitle: “Fri Dec 4”</p>
+<p>date-modified: 2026-11-18</p>
+<p>format:</p>
+<p>html: default</p>
+<p>pdf: default</p>
+<hr>
 <p><a href="lecture-32.pdf">Download PDF</a></p>
-<p>Last updated: October 29, 2026.</p>
-<!-- BOYD-YOUTUBE -->
-<p><strong>Boyd video (optional):</strong> <a href="https://www.youtube.com/watch?v=5XhCN-44ua0">Lecture 34 — least squares examples</a> · <a href="https://www.youtube.com/watch?v=1UssEuFDxd4">Lecture 29 — least-squares data fitting</a> · <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rMz-WbFQtNUsUElIh2cPmN9">ENGR108 playlist (Boyd)</a> <!-- /BOYD-YOUTUBE --></p>
+<p>Last updated: November 18, 2026.</p>
 <!-- VMLS-TEXTBOOK -->
-<p><strong>Textbook:</strong> <a href="https://web.stanford.edu/~boyd/vmls/vmls.pdf">Boyd &amp; Vandenberghe, <em>VMLS</em> (PDF)</a> <!-- /VMLS-TEXTBOOK --></p>
-<p>Reading: Boyd 12.2–12.4 and 13.1, class notes on symmetric and positive-definite matrices, and Lachniet Ch. 2 (least-squares / data-fitting exercises). Related objectives: <a href="../lectures.html#lecture-32">Lectures</a>. <a href="../schedule.html">Schedule</a>.</p>
-<p>Bring paper and a laptop if you have one. Warm-up, fill-in, a small real dataset on the board/software, then <strong>Your turn</strong>. Full least-squares software practice is on Friday (see the <a href="../schedule.html">schedule</a>).</p>
+<p><strong>Textbook:</strong> <a href="https://web.stanford.edu/~boyd/vmls/vmls.pdf">Boyd &amp; Vandenberghe, <em>VMLS</em> (PDF)</a></p>
+<!-- /VMLS-TEXTBOOK -->
+<!-- STRANG-SUPPLEMENT -->
+<p><strong>Strang / MIT (optional):</strong> Reading: <a href="https://math.mit.edu/~gs/linearalgebra/ila6/SVD_Slides.pdf">Strang/MIT SVD slides (PDF)</a></p>
+<p>Video: <a href="https://www.youtube.com/watch?v=TX_vooSnhm8">18.06 Lec 29 — singular value decomposition</a> · <a href="https://www.youtube.com/watch?v=mBcLRGuAFUk">Short SVD overview (Strang)</a> · <a href="https://www.youtube.com/playlist?list=PL49CF3715CB9EF31D">MIT 18.06 playlist (Strang)</a></p>
+<!-- /STRANG-SUPPLEMENT -->
+<p>Reading: selected slides from the <a href="https://math.mit.edu/~gs/linearalgebra/ila6/SVD_Slides.pdf">Strang/MIT SVD slides</a> (not all 17 pages), capstone launch, Lachniet Ch. 5 (SVD) and Ch. 7 (image compression). Related objectives: <a href="../lectures.html#lecture-32">Lectures</a>. <a href="../schedule.html">Schedule</a>.</p>
+<p>Bring paper and a laptop. Warm-up, fill-in notes, board examples, and <strong>Your turn</strong>. Today is <strong>SVD + <a href="../labs/lab-06.html">Lab 6</a> (Fit and Compress) + project launch</strong> after <a href="../quizzes/quiz-11.html">Quiz 11</a>. See the <a href="../schedule.html">schedule</a>.</p>
 <section id="learning-objectives" class="level2">
 <h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
 <p>By the end of class, you should be able to:</p>
 <ol type="1">
-<li>Compute a least-squares solution with Octave or Python.</li>
-<li>Plot observed and fitted values.</li>
-<li>Interpret residuals and an RMS error in context.</li>
-<li>Check the residual’s orthogonality to the columns of <span class="math inline">\(A\)</span>.</li>
-<li>Evaluate whether a fitted model is useful rather than merely reporting coefficients.</li>
-<li>Recognize that choosing different basis columns for <span class="math inline">\(A\)</span> (monomials vs a truncated-power / knot basis) changes the model, not the LS geometry.</li>
-<li>Recognize that <span class="math inline">\(A^{\mathsf{T}}A\)</span> is symmetric positive semidefinite, explain <span class="math inline">\(x^{\mathsf{T}}A^{\mathsf{T}}Ax=\lVert Ax\rVert^2\)</span>, and recognize that <span class="math inline">\(A^{\mathsf{T}}A\)</span> is positive definite when <span class="math inline">\(A\)</span> has linearly independent columns.</li>
+<li><p>Interpret <span class="math inline">\(A=U\Sigma V^{\mathsf{T}}\)</span> conceptually.</p></li>
+<li><p>Construct a rank-<span class="math inline">\(k\)</span> approximation computationally.</p></li>
+<li><p>Compare singular-value decay for an image/frame and a frame-difference matrix.</p></li>
+<li><p>Encode three frames either independently or as <span class="math inline">\(F_1\)</span>, <span class="math inline">\(D_2\)</span>, <span class="math inline">\(D_3\)</span>.</p></li>
+<li><p>Compare reconstruction error and storage for the two approaches.</p></li>
+<li><p>Formulate a capstone question involving accuracy, storage, runtime, and resource use.</p></li>
 </ol>
+<p><em>(Objectives 3–6 are launched today and carried in the <a href="../projects/capstone.html">capstone packet</a>.)</em></p>
 </section>
-<section id="warm-up" class="level2">
-<h2 class="anchored" data-anchor-id="warm-up">Warm-up</h2>
-<p>Monday: <span class="math inline">\(\hat{b}=A\hat{x}=\operatorname{proj}_{C(A)}(b)\)</span>, so the residual <span class="math inline">\(r=b-\hat{b}\)</span> is orthogonal to every column of <span class="math inline">\(A\)</span> in the Lecture 4 sense: each <span class="math inline">\(a_j^{\mathsf{T}}r=0\)</span>. Stacked, that is <span class="math inline">\(A^{\mathsf{T}}r=0\)</span>, which rearranges to the <strong>normal equations</strong> <span class="math display">\[
-A^{\mathsf{T}}A\,\hat{x}=A^{\mathsf{T}}b.
-\]</span></p>
+<section id="warm-up-after-quiz" class="level2">
+<h2 class="anchored" data-anchor-id="warm-up-after-quiz">Warm-up (after quiz)</h2>
+<p>A grayscale image (or one video frame) is an <span class="math inline">\(m\times n\)</span> matrix of pixel intensities.</p>
 <ol type="a">
-<li><p>If <span class="math inline">\(A\)</span> is <span class="math inline">\(m\times n\)</span> with <span class="math inline">\(m&gt;n\)</span>, what size is <span class="math inline">\(A^{\mathsf{T}}A\)</span>? Why is that nicer than solving <span class="math inline">\(Ax=b\)</span> directly?</p></li>
-<li><p>True or false: <span class="math inline">\(A^{\mathsf{T}}A\)</span> is always symmetric.</p></li>
+<li><p>Roughly how many numbers store the full matrix?</p></li>
+<li><p>If most “information” lived in a few patterns, why might a factored low-rank form save storage?</p></li>
 </ol>
 </section>
 <section id="fill-in" class="level2">
 <h2 class="anchored" data-anchor-id="fill-in">Fill in</h2>
-<p><strong>From projection to algebra (no calculus).</strong> “<span class="math inline">\(r\perp C(A)\)</span>” means <span class="math inline">\(A^{\mathsf{T}}r=0\)</span>. Substitute <span class="math inline">\(r=b-A\hat{x}\)</span> to get <span class="math inline">\(A^{\mathsf{T}}A\hat{x}=A^{\mathsf{T}}b\)</span>. So the normal equations are the algebraic form of the projection picture — we never need derivatives of <span class="math inline">\(\|Ax-b\|^2\)</span>; the Lecture 4 right-angle condition is enough.</p>
-<p><strong>Normal equations / software.</strong> Solving <span class="math inline">\(A^{\mathsf{T}}A\hat{x}=A^{\mathsf{T}}b\)</span> (when <span class="math inline">\(A\)</span> has independent columns) gives the unique least-squares <span class="math inline">\(\hat{x}\)</span>. In practice we often call a solver instead of forming <span class="math inline">\(A^{\mathsf{T}}A\)</span> by hand:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 27%">
-<col style="width: 36%">
-<col style="width: 36%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Task</th>
-<th>Octave</th>
-<th>Python</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Least-squares <span class="math inline">\(\hat{x}\)</span></td>
-<td><code>xhat = A \ b</code></td>
-<td><code>xhat = np.linalg.lstsq(A, b, rcond=None)[0]</code></td>
-</tr>
-<tr class="even">
-<td>Fitted values</td>
-<td><code>bhat = A*xhat</code></td>
-<td><code>bhat = A @ xhat</code></td>
-</tr>
-<tr class="odd">
-<td>Residual</td>
-<td><code>r = b - bhat</code></td>
-<td><code>r = b - bhat</code></td>
-</tr>
-<tr class="even">
-<td>RMS</td>
-<td><code>rms = norm(r)/sqrt(m)</code></td>
-<td><code>rms = np.linalg.norm(r)/np.sqrt(m)</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Orthogonality check.</strong> At a least-squares solution, <span class="math inline">\(A^{\mathsf{T}}r \approx \underline{\hspace{1.0cm}}\)</span> (numerical noise ok).</p>
-<p><strong>RMS.</strong> Root-mean-square residual <span class="math inline">\(\mathrm{RMS}=\|r\|/\sqrt{m}\)</span> reports a typical per-equation error in the same units as <span class="math inline">\(b\)</span>.</p>
-<p><strong>Useful vs coefficients.</strong> Always ask: do fitted values track the data? Is RMS small <em>in context</em>? Blindly quoting <span class="math inline">\(\hat{x}\)</span> is not enough.</p>
-<p><strong>Basis choice = columns of <span class="math inline">\(A\)</span> (<a href="../lectures/lecture-14.html">Lecture 14</a> vocabulary).</strong> A “nice” curve is often approximated by a <strong>finite</strong> combination of basis functions. Two useful choices:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 70%">
-<col style="width: 13%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Basis idea</th>
-<th>Typical columns of <span class="math inline">\(A\)</span> (one row per sample <span class="math inline">\(t_i\)</span>)</th>
-<th>Good for</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Monomials</strong></td>
-<td><span class="math inline">\(1\)</span>, <span class="math inline">\(t\)</span>, <span class="math inline">\(t^2\)</span>, </td>
-<td>Smooth global trends (polynomials)</td>
-</tr>
-<tr class="even">
-<td><strong>Truncated powers</strong> (order 1)</td>
-<td><span class="math inline">\(1\)</span>, <span class="math inline">\(t\)</span>, <span class="math inline">\((t-\xi)_+\)</span> where <span class="math inline">\((t-\xi)_+=\max(t-\xi,0)\)</span></td>
-<td>A <strong>kink / change of slope</strong> at a knot <span class="math inline">\(\xi\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>Same LS projection onto <span class="math inline">\(C(A)\)</span> either way — you just changed the subspace by changing the basis. Higher-order truncated powers <span class="math inline">\((t-\xi)_+^k\)</span> exist; we only need the picture that “turn on after <span class="math inline">\(\xi\)</span>” can beat a global polynomial when the data bend once.</p>
-<p><strong>Neural networks (one honest sentence).</strong> A <strong>ReLU</strong> unit is the truncated-linear ray <span class="math inline">\((z)_+=\max(z,0)\)</span>. With a <strong>bias</strong>, <span class="math inline">\(\operatorname{ReLU}(t-\xi)=\max(t-\xi,0)\)</span> is exactly our order-<span class="math inline">\(1\)</span> truncated power with knot <span class="math inline">\(\xi\)</span> — the bias <strong>chooses where the ray starts</strong>. In a network those knots / directions are <strong>data-driven</strong> (learned), then combined with coefficients, just as we combine columns of <span class="math inline">\(A\)</span> in least squares. Stacking enough such ReLU features is a standard route to <strong>universal approximation</strong>: rich enough ramp bases can approximate a wide class of nice functions. We will not prove that theorem; the takeaway is that “choose a basis, fit coefficients” is the same skeleton — monomials, fixed knots, or learned ReLU biases.</p>
-<p><strong>Where this shows up in the news.</strong> Large language models such as ChatGPT are built from <strong>neural networks</strong>. The “<strong>T</strong>” in GPT stands for <strong>Transformer</strong> — a particular network architecture (attention layers stacked deep), not a different kind of mathematics. Same broad idea: learned features + linear combinations at enormous scale. We will not study Transformers in this course.</p>
-<p><strong>Positive semidefinite / definite (Boyd / class notes).</strong> A symmetric matrix <span class="math inline">\(P\)</span> is <strong>positive semidefinite (PSD)</strong> if <span class="math inline">\(x^{\mathsf{T}}Px\ge 0\)</span> for all <span class="math inline">\(x\)</span>; <strong>positive definite (PD)</strong> if <span class="math inline">\(x^{\mathsf{T}}Px&gt;0\)</span> for all <span class="math inline">\(x\neq 0\)</span>.</p>
-<p>For any <span class="math inline">\(A\)</span>: <span class="math display">\[
-x^{\mathsf{T}}(A^{\mathsf{T}}A)x = \lVert Ax\rVert^2 \ge 0,
-\]</span> so <span class="math inline">\(A^{\mathsf{T}}A\)</span> is always <span class="math inline">\(\underline{\hspace{2.8cm}}\)</span>. It is <strong>positive definite</strong> precisely when <span class="math inline">\(Ax=0\Rightarrow x=0\)</span>, i.e.&nbsp;when <span class="math inline">\(A\)</span> has <span class="math inline">\(\underline{\hspace{2.8cm}}\)</span> columns — then the normal equations have a unique solution.</p>
-</section>
-<section id="worked-in-class" class="level2">
-<h2 class="anchored" data-anchor-id="worked-in-class">Worked in class</h2>
-<p><strong>W1.</strong> Tiny fit by hand / software. Four campus shuttle wait times (minutes) at hours <span class="math inline">\(t=1,2,3,4\)</span> after 8am: <span class="math display">\[
-b=(6,\,7,\,10,\,11).
-\]</span> Model a line <span class="math inline">\(b\approx x_1 + x_2 t\)</span> with <span class="math display">\[
-A=\begin{bmatrix}
-1&amp;1\\1&amp;2\\1&amp;3\\1&amp;4
-\end{bmatrix}.
+<p><strong>SVD (conceptual).</strong> Every real <span class="math inline">\(m\times n\)</span> matrix factors as</p>
+<p><span class="math display">\[
+A = U\Sigma V^{\mathsf{T}},
 \]</span></p>
-<ol type="a">
-<li>Form <span class="math inline">\(A^{\mathsf{T}}A\)</span> and <span class="math inline">\(A^{\mathsf{T}}b\)</span> (or use <code>A\b</code> / <code>lstsq</code>).</li>
-<li>Report <span class="math inline">\(\hat{x}=(x_1,x_2)\)</span> and the fitted values <span class="math inline">\(\hat{b}=A\hat{x}\)</span>.</li>
-<li>Compute <span class="math inline">\(r\)</span> and RMS. In one sentence: is a linear trend reasonable here?</li>
-</ol>
-<p><strong>Expected (for checking):</strong> <span class="math inline">\(\hat{x}=(4,\,1.8)\)</span> exactly from the normal equations; <span class="math inline">\(\hat{b}=(5.8,\,7.6,\,9.4,\,11.2)\)</span>; RMS <span class="math inline">\(=\sqrt{0.2}\approx 0.45\)</span> minutes.</p>
-<p><strong>W2.</strong> Orthogonality. With your <span class="math inline">\(\hat{x}\)</span> from W1, compute <span class="math inline">\(A^{\mathsf{T}}r\)</span>. Should it be near <span class="math inline">\((0,0)\)</span>?</p>
-<p><strong>W3.</strong> Plot story. On axes “hour <span class="math inline">\(t\)</span>” vs “wait (min)”, sketch data points and the fitted line. Where is the residual for <span class="math inline">\(t=1\)</span> visible?</p>
-<p><strong>W4.</strong> PSD identity. Expand <span class="math inline">\(x^{\mathsf{T}}A^{\mathsf{T}}Ax\)</span> for <span class="math inline">\(A=\begin{bmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{bmatrix}\)</span> and a general <span class="math inline">\(x=(x_1,x_2)\)</span>. Confirm it equals <span class="math inline">\(\|Ax\|^2\)</span> and is <span class="math inline">\(\ge 0\)</span>.</p>
+<p>where the columns of <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> are orthonormal (left / right <strong>singular vectors</strong>) and <span class="math inline">\(\Sigma\)</span> is rectangular “diagonal” with nonnegative <strong>singular values</strong></p>
+<p><span class="math display">\[
+\sigma_1\ge\sigma_2\ge\cdots\ge 0
+\]</span></p>
+<p>on its main diagonal. Think: <span class="math inline">\(A\)</span> = rotate/reflect → stretch by <span class="math inline">\(\sigma_i\)</span> → rotate/reflect.</p>
+<p><strong>Factorizations in this course.</strong> <a href="../labs/lab-03.html">Lab 3</a> introduced a first useful factorization: <strong><span class="math inline">\(A=LU\)</span></strong> (elimination saved as a product — built to <strong>solve</strong> <span class="math inline">\(Ax=b\)</span>). Today’s <strong>SVD</strong> is a second: built from <strong>orthonormal</strong> directions and singular values — built to <strong>approximate</strong>, <strong>compress</strong>, and <strong>compute least squares stably</strong>.</p>
+<p><strong>Orthonormal payoff (<a href="../lectures/lecture-14.html">Lecture 14</a>).</strong> “Orthonormal” still means <span class="math inline">\(q_i^{\mathsf{T}}q_j=0\)</span> for <span class="math inline">\(i\neq j\)</span> and <span class="math inline">\(\|q_i\|=1\)</span>. The SVD <strong>hands you</strong> orthonormal bases (columns of <span class="math inline">\(U\)</span> and of <span class="math inline">\(V\)</span>). That is why those bases were worth defining earlier: coordinates via inner products, and this factorization, both use them.</p>
+<p><strong>Two jobs for SVD.</strong> (1) <strong>Stable LS:</strong> the LS solution is still <span class="math inline">\(\hat{b}=\operatorname{proj}_{C(A)}(b)\)</span> (<a href="../lectures/lecture-30.html">Lectures 30</a>–<a href="../lectures/lecture-31.html">31</a>); SVD is a reliable way to <strong>compute</strong> <span class="math inline">\(\hat{x}\)</span> (software’s <code>lstsq</code> often uses this family). (2) <strong>Compression:</strong> keep only the largest <span class="math inline">\(\sigma_i\)</span> for a rank-<span class="math inline">\(k\)</span> picture (capstone).</p>
+<p><strong>Callback — eigenvectors (<a href="../lectures/lecture-28.html">Lectures 28</a>–<a href="../lectures/lecture-29.html">29</a>, <a href="../labs/lab-05.html">Lab 5</a>).</strong> Eigenvectors name directions that <span class="math inline">\(A\)</span> only <strong>rescales</strong> (<span class="math inline">\(Av=\lambda v\)</span>); the largest <span class="math inline">\(|\lambda|\)</span> wins the long run. Singular vectors / singular values name directions that <span class="math inline">\(A\)</span> <strong>stretches</strong> the most (<span class="math inline">\(\sigma_1\ge\sigma_2\ge\cdots\)</span>). Different jobs, same “<strong>keep the dominant directions</strong>” instinct: Lab 5’s <span class="math inline">\(\lambda=1\)</span> mode vs today’s keep-large-<span class="math inline">\(\sigma_i\)</span> compression. (For square symmetric cases the two stories are closely related; we do not need that theorem to use either tool.)</p>
+<p><strong>Rank-<span class="math inline">\(k\)</span> approximation.</strong> Keep the largest <span class="math inline">\(k\)</span> singular values (and matching singular-vector columns); set the rest to zero. The truncated product</p>
+<p><span class="math display">\[
+A_k = U_k\Sigma_k V_k^{\mathsf{T}}
+\]</span></p>
+<p>is the best rank-<span class="math inline">\(k\)</span> approximation in the usual 2-norm / Frobenius sense (details in the slides / capstone). Same idea as “keep the important orthonormal directions.”</p>
+<p><strong>Software sketch</strong> (lab / capstone):</p>
+<div class="line-block">Task | Octave | Python |</div>
+<p>|——|——–|——–|</p>
+<div class="line-block">SVD | <code>[U,S,V] = svd(A)</code> | <code>U, S, Vt = np.linalg.svd(A, full_matrices=False)</code> |</div>
+<div class="line-block">Rank-<span class="math inline">\(k\)</span> rebuild | use first <span class="math inline">\(k\)</span> columns / <span class="math inline">\(\sigma\)</span>’s | <code>U[:,:k] @ np.diag(S[:k]) @ Vt[:k,:]</code> |</div>
+<div class="line-block">Least squares | <code>A\b</code> | <code>np.linalg.lstsq(A,b,rcond=None)[0]</code> |</div>
+<p><strong>Capstone launch (one question).</strong> For a short clip of frames: when is it better to compress each frame alone versus encode <span class="math inline">\(F_1\)</span> and differences <span class="math inline">\(D_2=F_2-F_1\)</span>, <span class="math inline">\(D_3=F_3-F_2\)</span>? Trade off <strong>accuracy</strong>, <strong>storage</strong>, <strong>runtime</strong>, and <strong>resource use</strong> — including the cost of computing the SVD itself. Full prompts live in the <a href="../projects/capstone.html">capstone packet</a>; studio is Mon Dec 7.</p>
+</section>
+<section id="worked-in-class-short" class="level2">
+<h2 class="anchored" data-anchor-id="worked-in-class-short">Worked in class (short)</h2>
+<p><strong>W1.</strong> Read <span class="math inline">\(\Sigma\)</span>. Suppose a <span class="math inline">\(4\times 3\)</span> matrix has singular values <span class="math inline">\(\sigma=(10,\,2,\,0.1)\)</span>. What is <span class="math inline">\(\operatorname{rank}(A)\)</span> (numerically “full” vs tiny)? For a rank-<span class="math inline">\(1\)</span> approximation, which <span class="math inline">\(\sigma\)</span> do you keep?</p>
+<p><strong>W2.</strong> Orthonormal check (Lecture 14 vocabulary). If <span class="math inline">\(u_1,u_2\)</span> are two columns of <span class="math inline">\(U\)</span>, what should <span class="math inline">\(u_1^{\mathsf{T}}u_2\)</span> and <span class="math inline">\(\|u_1\|\)</span> be?</p>
+<p><strong>W3.</strong> Storage cartoon. Full <span class="math inline">\(m\times n\)</span> needs <span class="math inline">\(mn\)</span> entries. A rank-<span class="math inline">\(k\)</span> factorization stores about <span class="math inline">\(k(m+n+1)\)</span> numbers. When is <span class="math inline">\(k(m+n+1)\ll mn\)</span>?</p>
+<p><strong>W4.</strong> Frames vs differences (launch). Three frames <span class="math inline">\(F_1,F_2,F_3\)</span>. Plan A: compress each. Plan B: compress <span class="math inline">\(F_1\)</span>, <span class="math inline">\(D_2=F_2-F_1\)</span>, <span class="math inline">\(D_3=F_3-F_2\)</span>. In one sentence each: when might Plan B win on storage? What must you still check (error / runtime)?</p>
+</section>
+<section id="your-turn" class="level2">
+<h2 class="anchored" data-anchor-id="your-turn">Your turn</h2>
+<p><strong>Y1.</strong> In <span class="math inline">\(A=U\Sigma V^{\mathsf{T}}\)</span>, what do the singular values measure conceptually (one phrase)?</p>
+<p><strong>Y2.</strong> True or false: computing an SVD is always “free,” so low-rank multiplication is always faster overall.</p>
+<p><strong>Y3.</strong> One sentence: how does the SVD connect to Monday’s least-squares picture (projection onto <span class="math inline">\(C(A)\)</span>) without changing what <span class="math inline">\(\hat{x}\)</span> means?</p>
+<p><strong>Y4.</strong> One sentence: how is “keep the largest singular values” like “the largest <span class="math inline">\(|\lambda|\)</span> wins” from the eigen week / Lab 5?</p>
+<p><strong>Y5.</strong> Write one capstone question you care about (accuracy, storage, runtime, or resource use) for frames vs frame-differences.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answers (Your turn only)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Y1. Stretch factors / importance of each singular-vector mode (how strongly <span class="math inline">\(A\)</span> amplifies that direction).</p>
+<p>Y2. <strong>False.</strong> The factorization itself can be expensive; low-rank reuse only pays off when approximation quality is good <strong>and</strong> you reuse the factors enough (see capstone notes).</p>
+<p>Y3. SVD is a stable way to <strong>compute</strong> the same LS <span class="math inline">\(\hat{x}\)</span> (projection onto <span class="math inline">\(C(A)\)</span>); it does not change the geometric meaning from Lectures 38–39. Columns of <span class="math inline">\(U\)</span>/<span class="math inline">\(V\)</span> are the orthonormal bases that make that computation convenient.</p>
+<p>Y4. Both pick the <strong>dominant directions</strong> of a linear map — largest <span class="math inline">\(|\lambda|\)</span> for repeated <span class="math inline">\(A^t\)</span>, largest <span class="math inline">\(\sigma_i\)</span> for compression / energy in <span class="math inline">\(A\)</span> (Lab 5 preview).</p>
+<p>Y5. Any clear tradeoff question is fine — e.g.&nbsp;“For my three frames, does difference encoding cut storage at the same relative error, after counting SVD time?”</p>
+</div>
+</div>
+</div>
 
 
 <!-- -->
@@ -783,195 +736,286 @@ A=\begin{bmatrix}
   });
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Lecture 32 — Least squares, data fitting, and positive definiteness"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Wed Dec 2"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">date-modified:</span><span class="co"> 2026-10-29</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf: default</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>::: {.content-visible unless-format="pdf"}</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Download PDF</span><span class="co">](lecture-32.pdf)</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>Last updated: October 29, 2026.</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- BOYD-YOUTUBE --&gt;</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>**Boyd video (optional):** <span class="co">[</span><span class="ot">Lecture 34 — least squares examples</span><span class="co">](https://www.youtube.com/watch?v=5XhCN-44ua0)</span> · <span class="co">[</span><span class="ot">Lecture 29 — least-squares data fitting</span><span class="co">](https://www.youtube.com/watch?v=1UssEuFDxd4)</span> · <span class="co">[</span><span class="ot">ENGR108 playlist (Boyd)</span><span class="co">](https://www.youtube.com/playlist?list=PLoROMvodv4rMz-WbFQtNUsUElIh2cPmN9)</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- /BOYD-YOUTUBE --&gt;</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- VMLS-TEXTBOOK --&gt;</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>**Textbook:** <span class="co">[</span><span class="ot">Boyd &amp; Vandenberghe, *VMLS* (PDF)</span><span class="co">](https://web.stanford.edu/~boyd/vmls/vmls.pdf)</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- /VMLS-TEXTBOOK --&gt;</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>Reading: Boyd 12.2–12.4 and 13.1, class notes on symmetric and positive-definite matrices, and Lachniet Ch. 2 (least-squares / data-fitting exercises). Related objectives: <span class="co">[</span><span class="ot">Lectures</span><span class="co">](../lectures.qmd#lecture-32)</span>. <span class="co">[</span><span class="ot">Schedule</span><span class="co">](../schedule.qmd)</span>.</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Lecture 32 — SVD and capstone launch"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Fri Dec 4"</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="an">date-modified:</span><span class="co"> 2026-11-18</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf: default</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>::: {.content-visible unless-format="pdf"}</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Download PDF</span><span class="co">](lecture-32.pdf)</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>Bring paper and a laptop if you have one. Warm-up, fill-in, a small real dataset on the board/software, then **Your turn**. Full least-squares software practice is on Friday (see the <span class="co">[</span><span class="ot">schedule</span><span class="co">](../schedule.qmd)</span>).</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="fu">## Learning objectives</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>Last updated: November 18, 2026.</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>By the end of class, you should be able to:</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Compute a least-squares solution with Octave or Python.</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Plot observed and fitted values.</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Interpret residuals and an RMS error in context.</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Check the residual’s orthogonality to the columns of $A$.</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Evaluate whether a fitted model is useful rather than merely reporting coefficients.</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Recognize that choosing different basis columns for $A$ (monomials vs a truncated-power / knot basis) changes the model, not the LS geometry.</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>Recognize that $A^{\mathsf{T}}A$ is symmetric positive semidefinite, explain $x^{\mathsf{T}}A^{\mathsf{T}}Ax=\lVert Ax\rVert^2$, and recognize that $A^{\mathsf{T}}A$ is positive definite when $A$ has linearly independent columns.</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="fu">## Warm-up</span></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>Monday: $\hat{b}=A\hat{x}=\operatorname{proj}_{C(A)}(b)$, so the residual $r=b-\hat{b}$ is orthogonal to every column of $A$ in the Lecture 4 sense: each $a_j^{\mathsf{T}}r=0$. Stacked, that is $A^{\mathsf{T}}r=0$, which rearranges to the **normal equations**</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>A^{\mathsf{T}}A\,\hat{x}=A^{\mathsf{T}}b.</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- VMLS-TEXTBOOK --&gt;</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>**Textbook:** <span class="co">[</span><span class="ot">Boyd &amp; Vandenberghe, *VMLS* (PDF)</span><span class="co">](https://web.stanford.edu/~boyd/vmls/vmls.pdf)</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- /VMLS-TEXTBOOK --&gt;</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- STRANG-SUPPLEMENT --&gt;</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>**Strang / MIT (optional):** Reading: <span class="co">[</span><span class="ot">Strang/MIT SVD slides (PDF)</span><span class="co">](https://math.mit.edu/~gs/linearalgebra/ila6/SVD_Slides.pdf)</span>  </span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>Video: <span class="co">[</span><span class="ot">18.06 Lec 29 — singular value decomposition</span><span class="co">](https://www.youtube.com/watch?v=TX_vooSnhm8)</span> · <span class="co">[</span><span class="ot">Short SVD overview (Strang)</span><span class="co">](https://www.youtube.com/watch?v=mBcLRGuAFUk)</span> · <span class="co">[</span><span class="ot">MIT 18.06 playlist (Strang)</span><span class="co">](https://www.youtube.com/playlist?list=PL49CF3715CB9EF31D)</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- /STRANG-SUPPLEMENT --&gt;</span></span>
 <span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>(a) If $A$ is $m\times n$ with $m&gt;n$, what size is $A^{\mathsf{T}}A$? Why is that nicer than solving $Ax=b$ directly?</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>(b) True or false: $A^{\mathsf{T}}A$ is always symmetric.</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>Reading: selected slides from the <span class="co">[</span><span class="ot">Strang/MIT SVD slides</span><span class="co">](https://math.mit.edu/~gs/linearalgebra/ila6/SVD_Slides.pdf)</span> (not all 17 pages), capstone launch, Lachniet Ch. 5 (SVD) and Ch. 7 (image compression). Related objectives: <span class="co">[</span><span class="ot">Lectures</span><span class="co">](../lectures.qmd#lecture-32)</span>. <span class="co">[</span><span class="ot">Schedule</span><span class="co">](../schedule.qmd)</span>.</span>
 <span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fill in</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>Bring paper and a laptop. Warm-up, fill-in notes, board examples, and **Your turn**. Today is **SVD + [Lab 6](../labs/lab-06.qmd) (Fit and Compress) + project launch** after <span class="co">[</span><span class="ot">Quiz 11</span><span class="co">](../quizzes/quiz-11.qmd)</span>. See the <span class="co">[</span><span class="ot">schedule</span><span class="co">](../schedule.qmd)</span>.</span>
 <span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>**From projection to algebra (no calculus).** “$r\perp C(A)$” means $A^{\mathsf{T}}r=0$. Substitute $r=b-A\hat{x}$ to get $A^{\mathsf{T}}A\hat{x}=A^{\mathsf{T}}b$. So the normal equations are the algebraic form of the projection picture — we never need derivatives of $<span class="sc">\|</span>Ax-b<span class="sc">\|</span>^2$; the Lecture 4 right-angle condition is enough.</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>**Normal equations / software.** Solving $A^{\mathsf{T}}A\hat{x}=A^{\mathsf{T}}b$ (when $A$ has independent columns) gives the unique least-squares $\hat{x}$. In practice we often call a solver instead of forming $A^{\mathsf{T}}A$ by hand:</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="fu">## Learning objectives</span></span>
 <span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Task <span class="pp">|</span> Octave <span class="pp">|</span> Python <span class="pp">|</span></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|--------|--------|</span></span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Least-squares $\hat{x}$ <span class="pp">|</span> <span class="in">`xhat = A \ b`</span> <span class="pp">|</span> <span class="in">`xhat = np.linalg.lstsq(A, b, rcond=None)[0]`</span> <span class="pp">|</span></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Fitted values <span class="pp">|</span> <span class="in">`bhat = A*xhat`</span> <span class="pp">|</span> <span class="in">`bhat = A @ xhat`</span> <span class="pp">|</span></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Residual <span class="pp">|</span> <span class="in">`r = b - bhat`</span> <span class="pp">|</span> <span class="in">`r = b - bhat`</span> <span class="pp">|</span></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> RMS <span class="pp">|</span> <span class="in">`rms = norm(r)/sqrt(m)`</span> <span class="pp">|</span> <span class="in">`rms = np.linalg.norm(r)/np.sqrt(m)`</span> <span class="pp">|</span></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>**Orthogonality check.** At a least-squares solution, $A^{\mathsf{T}}r \approx \underline{\hspace{1.0cm}}$ (numerical noise ok).</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>**RMS.** Root-mean-square residual $\mathrm{RMS}=<span class="sc">\|</span>r<span class="sc">\|</span>/\sqrt{m}$ reports a typical per-equation error in the same units as $b$.</span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>**Useful vs coefficients.** Always ask: do fitted values track the data? Is RMS small *in context*? Blindly quoting $\hat{x}$ is not enough.</span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>**Basis choice = columns of $A$ ([Lecture 14](lecture-14.qmd) vocabulary).** A “nice” curve is often approximated by a **finite** combination of basis functions. Two useful choices:</span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Basis idea <span class="pp">|</span> Typical columns of $A$ (one row per sample $t_i$) <span class="pp">|</span> Good for <span class="pp">|</span></span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="pp">|------------|-----------------------------------------------------|----------|</span></span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Monomials** <span class="pp">|</span> $1$, $t$, $t^2$, \ldots <span class="pp">|</span> Smooth global trends (polynomials) <span class="pp">|</span></span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Truncated powers** (order 1) | $1$, $t$, $(t-\xi)_+$ where $(t-\xi)_+=\max(t-\xi,0)$ | A **kink / change of slope** at a knot $\xi$ <span class="pp">|</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>By the end of class, you should be able to:</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Interpret $A=U\Sigma V^{\mathsf{T}}$ conceptually.</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Construct a rank-$k$ approximation computationally.</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Compare singular-value decay for an image/frame and a frame-difference matrix.</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Encode three frames either independently or as $F_1$, $D_2$, $D_3$.</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Compare reconstruction error and storage for the two approaches.</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Formulate a capstone question involving accuracy, storage, runtime, and resource use.</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>Same LS projection onto $C(A)$ either way — you just changed the subspace by changing the basis. Higher-order truncated powers $(t-\xi)_+^k$ exist; we only need the picture that “turn on after $\xi$” can beat a global polynomial when the data bend once.</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>*(Objectives 3–6 are launched today and carried in the [capstone packet](../projects/capstone.qmd).)*</span>
 <span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>**Neural networks (one honest sentence).** A **ReLU** unit is the truncated-linear ray $(z)_+=\max(z,0)$. With a **bias**, $\operatorname{ReLU}(t-\xi)=\max(t-\xi,0)$ is exactly our order-$1$ truncated power with knot $\xi$ — the bias **chooses where the ray starts**. In a network those knots / directions are **data-driven** (learned), then combined with coefficients, just as we combine columns of $A$ in least squares. Stacking enough such ReLU features is a standard route to **universal approximation**: rich enough ramp bases can approximate a wide class of nice functions. We will not prove that theorem; the takeaway is that “choose a basis, fit coefficients” is the same skeleton — monomials, fixed knots, or learned ReLU biases.</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>**Where this shows up in the news.** Large language models such as ChatGPT are built from **neural networks**. The “**T**” in GPT stands for **Transformer** — a particular network architecture (attention layers stacked deep), not a different kind of mathematics. Same broad idea: learned features + linear combinations at enormous scale. We will not study Transformers in this course.</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a><span class="fu">## Warm-up (after quiz)</span></span>
 <span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>**Positive semidefinite / definite (Boyd / class notes).** A symmetric matrix $P$ is **positive semidefinite (PSD)** if $x^{\mathsf{T}}Px\ge 0$ for all $x$; **positive definite (PD)** if $x^{\mathsf{T}}Px&gt;0$ for all $x\neq 0$.</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>For any $A$:</span>
-<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>x^{\mathsf{T}}(A^{\mathsf{T}}A)x = \lVert Ax\rVert^2 \ge 0,</span>
-<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>so $A^{\mathsf{T}}A$ is always $\underline{\hspace{2.8cm}}$. It is **positive definite** precisely when $Ax=0\Rightarrow x=0$, i.e. when $A$ has $\underline{\hspace{2.8cm}}$ columns — then the normal equations have a unique solution.</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>A grayscale image (or one video frame) is an $m\times n$ matrix of pixel intensities.</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>(a) Roughly how many numbers store the full matrix?</span>
 <span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space-line.qmd &gt;}}</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worked in class</span></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>(b) If most “information” lived in a few patterns, why might a factored low-rank form save storage?</span>
 <span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>**W1.** Tiny fit by hand / software. Four campus shuttle wait times (minutes) at hours $t=1,2,3,4$ after 8am:</span>
-<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>b=(6,\,7,\,10,\,11).</span>
-<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>Model a line $b\approx x_1 + x_2 t$ with</span>
-<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>A=\begin{bmatrix}</span>
-<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>1&amp;1<span class="sc">\\</span>1&amp;2<span class="sc">\\</span>1&amp;3<span class="sc">\\</span>1&amp;4</span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>\end{bmatrix}.</span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>(a) Form $A^{\mathsf{T}}A$ and $A^{\mathsf{T}}b$ (or use <span class="in">`A\b`</span> / <span class="in">`lstsq`</span>).</span>
-<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>(b) Report $\hat{x}=(x_1,x_2)$ and the fitted values $\hat{b}=A\hat{x}$.</span>
-<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>(c) Compute $r$ and RMS. In one sentence: is a linear trend reasonable here?</span>
-<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
-<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>**Expected (for checking):** $\hat{x}=(4,\,1.8)$ exactly from the normal equations; $\hat{b}=(5.8,\,7.6,\,9.4,\,11.2)$; RMS $=\sqrt{0.2}\approx 0.45$ minutes.</span>
-<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>**W2.** Orthogonality. With your $\hat{x}$ from W1, compute $A^{\mathsf{T}}r$. Should it be near $(0,0)$?</span>
-<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
-<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>**W3.** Plot story. On axes “hour $t$” vs “wait (min)”, sketch data points and the fitted line. Where is the residual for $t=1$ visible?</span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fill in</span></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>**SVD (conceptual).** Every real $m\times n$ matrix factors as</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>A = U\Sigma V^{\mathsf{T}},</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>where the columns of $U$ and $V$ are orthonormal (left / right **singular vectors**) and $\Sigma$ is rectangular “diagonal” with nonnegative **singular values**</span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>\sigma_1\ge\sigma_2\ge\cdots\ge 0</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>on its main diagonal. Think: $A$ = rotate/reflect → stretch by $\sigma_i$ → rotate/reflect.</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space-sketch.qmd &gt;}}</span>
-<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>**W4.** PSD identity. Expand $x^{\mathsf{T}}A^{\mathsf{T}}Ax$ for $A=\begin{bmatrix}1&amp;0<span class="sc">\\</span>1&amp;1<span class="sc">\\</span>1&amp;2\end{bmatrix}$ and a general $x=(x_1,x_2)$. Confirm it equals $<span class="sc">\|</span>Ax<span class="sc">\|</span>^2$ and is $\ge 0$.</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>**Factorizations in this course.** [Lab 3](../labs/lab-03.qmd) introduced a first useful factorization: **$A=LU$** (elimination saved as a product — built to **solve** $Ax=b$). Today’s **SVD** is a second: built from **orthonormal** directions and singular values — built to **approximate**, **compress**, and **compute least squares stably**.</span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
-<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>**W5.** PD vs PSD. Explain why $A^{\mathsf{T}}A$ fails to be positive definite if the two columns of $A$ are equal. What goes wrong for uniqueness of $\hat{x}$?</span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>**Orthonormal payoff ([Lecture 14](lecture-14.qmd)).** “Orthonormal” still means $q_i^{\mathsf{T}}q_j=0$ for $i\neq j$ and $\|q_i\|=1$. The SVD **hands you** orthonormal bases (columns of $U$ and of $V$). That is why those bases were worth defining earlier: coordinates via inner products, and this factorization, both use them.</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
-<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>**W6.** Truncated power vs monomials. Five samples $t=1,2,3,4,5$ with responses</span>
-<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>b=(2,\,2.2,\,2.4,\,5,\,7)</span>
-<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>(almost flat, then steeper after $t=3$).</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>**Two jobs for SVD.** (1) **Stable LS:** the LS solution is still $\hat{b}=\operatorname{proj}_{C(A)}(b)$ ([Lectures 30](lecture-30.qmd)–[31](lecture-31.qmd)); SVD is a reliable way to **compute** $\hat{x}$ (software’s `lstsq` often uses this family). (2) **Compression:** keep only the largest $\sigma_i$ for a rank-$k$ picture (capstone).</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>**Callback — eigenvectors ([Lectures 28](lecture-28.qmd)–[29](lecture-29.qmd), [Lab 5](../labs/lab-05.qmd)).** Eigenvectors name directions that $A$ only **rescales** ($Av=\lambda v$); the largest $|\lambda|$ wins the long run. Singular vectors / singular values name directions that $A$ **stretches** the most ($\sigma_1\ge\sigma_2\ge\cdots$). Different jobs, same “**keep the dominant directions**” instinct: Lab 5’s $\lambda=1$ mode vs today’s keep-large-$\sigma_i$ compression. (For square symmetric cases the two stories are closely related; we do not need that theorem to use either tool.)</span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>(a) Build the **line** model: columns $1$ and $t$. (Optional: glance at RMS after <span class="in">`lstsq`</span>.)</span>
-<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>(b) Build a **truncated-power** model with knot $\xi=3$:</span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>**Rank-$k$ approximation.** Keep the largest $k$ singular values (and matching singular-vector columns); set the rest to zero. The truncated product</span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>A=\begin{bmatrix}</span>
-<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>1&amp;1&amp;0<span class="sc">\\</span></span>
-<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>1&amp;2&amp;0<span class="sc">\\</span></span>
-<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>1&amp;3&amp;0<span class="sc">\\</span></span>
-<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>1&amp;4&amp;1<span class="sc">\\</span></span>
-<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>1&amp;5&amp;2</span>
-<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>\end{bmatrix}</span>
-<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>(columns $1$, $t$, $(t-3)_+$). Solve for $\hat{x}$ and compare RMS to the line. Which subspace matches the kink better?</span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>A_k = U_k\Sigma_k V_k^{\mathsf{T}}</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>is the best rank-$k$ approximation in the usual 2-norm / Frobenius sense (details in the slides / capstone). Same idea as “keep the important orthonormal directions.”</span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>**Software sketch** (lab / capstone):</span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
-<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a><span class="fu">## Your turn</span></span>
-<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>**Y1.** Using the W1 data, suppose software returns $\hat{x}=(4,\,1.8)$. Compute $\hat{b}_1=x_1+x_2\cdot 1$ and the first residual $r_1=b_1-\hat{b}_1$.</span>
-<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
-<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>**Y2.** True or false: $A^{\mathsf{T}}A$ is always positive definite for every $A$.</span>
-<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Task <span class="pp">|</span> Octave <span class="pp">|</span> Python <span class="pp">|</span></span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|--------|--------|</span></span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> SVD <span class="pp">|</span> <span class="in">`[U,S,V] = svd(A)`</span> <span class="pp">|</span> <span class="in">`U, S, Vt = np.linalg.svd(A, full_matrices=False)`</span> <span class="pp">|</span></span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Rank-$k$ rebuild <span class="pp">|</span> use first $k$ columns / $\sigma$'s <span class="pp">|</span> <span class="in">`U[:,:k] @ np.diag(S[:k]) @ Vt[:k,:]`</span> <span class="pp">|</span></span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Least squares <span class="pp">|</span> <span class="in">`A\b`</span> <span class="pp">|</span> <span class="in">`np.linalg.lstsq(A,b,rcond=None)[0]`</span> <span class="pp">|</span></span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>**Y3.** Why check $A^{\mathsf{T}}r\approx 0$ after a least-squares solve?</span>
-<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>**Capstone launch (one question).** For a short clip of frames: when is it better to compress each frame alone versus encode $F_1$ and differences $D_2=F_2-F_1$, $D_3=F_3-F_2$? Trade off **accuracy**, **storage**, **runtime**, and **resource use** — including the cost of computing the SVD itself. Full prompts live in the <span class="co">[</span><span class="ot">capstone packet</span><span class="co">](../projects/capstone.qmd)</span>; studio is Mon Dec 7.</span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>**Y4.** A fit has RMS $=0.02$ °C for outdoor temperature data that typically varies by $10$ °C across the day. Useful model, or not? One sentence.</span>
-<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space-line.qmd &gt;}}</span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>**Y5.** In one sentence: what does switching from monomials to a truncated-power column change — the LS geometry, or the model subspace $C(A)$?</span>
-<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worked in class (short)</span></span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>::: {.content-visible unless-format="pdf"}</span>
-<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
-<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a><span class="fu">## Answers (Your turn only)</span></span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>**W1.** Read $\Sigma$. Suppose a $4\times 3$ matrix has singular values $\sigma=(10,\,2,\,0.1)$. What is $\operatorname{rank}(A)$ (numerically “full” vs tiny)? For a rank-$1$ approximation, which $\sigma$ do you keep?</span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/answers-lecture-32.qmd &gt;}}</span>
-<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-format="pdf"}</span>
-<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>\newpage</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>**W2.** Orthonormal check (Lecture 14 vocabulary). If $u_1,u_2$ are two columns of $U$, what should $u_1^{\mathsf{T}}u_2$ and $<span class="sc">\|</span>u_1<span class="sc">\|</span>$ be?</span>
 <span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a><span class="fu">## Answers (Your turn)</span></span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/answers-lecture-32.qmd &gt;}}</span>
-<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>**W3.** Storage cartoon. Full $m\times n$ needs $mn$ entries. A rank-$k$ factorization stores about $k(m+n+1)$ numbers. When is $k(m+n+1)\ll mn$?</span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>**W4.** Frames vs differences (launch). Three frames $F_1,F_2,F_3$. Plan A: compress each. Plan B: compress $F_1$, $D_2=F_2-F_1$, $D_3=F_3-F_2$. In one sentence each: when might Plan B win on storage? What must you still check (error / runtime)?</span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a><span class="fu">## Your turn</span></span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>**Y1.** In $A=U\Sigma V^{\mathsf{T}}$, what do the singular values measure conceptually (one phrase)?</span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>**Y2.** True or false: computing an SVD is always “free,” so low-rank multiplication is always faster overall.</span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a>**Y3.** One sentence: how does the SVD connect to Monday’s least-squares picture (projection onto $C(A)$) without changing what $\hat{x}$ means?</span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a>**Y4.** One sentence: how is “keep the largest singular values” like “the largest $|\lambda|$ wins” from the eigen week / Lab 5?</span>
+<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-243"><a href="#cb1-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-244"><a href="#cb1-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-245"><a href="#cb1-245" aria-hidden="true" tabindex="-1"></a>**Y5.** Write one capstone question you care about (accuracy, storage, runtime, or resource use) for frames vs frame-differences.</span>
+<span id="cb1-246"><a href="#cb1-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-247"><a href="#cb1-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-248"><a href="#cb1-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space.qmd &gt;}}</span>
+<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-253"><a href="#cb1-253" aria-hidden="true" tabindex="-1"></a>::: {.content-visible unless-format="pdf"}</span>
+<span id="cb1-254"><a href="#cb1-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-255"><a href="#cb1-255" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb1-256"><a href="#cb1-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-257"><a href="#cb1-257" aria-hidden="true" tabindex="-1"></a><span class="fu">## Answers (Your turn only)</span></span>
+<span id="cb1-258"><a href="#cb1-258" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-259"><a href="#cb1-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-260"><a href="#cb1-260" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-261"><a href="#cb1-261" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/answers-lecture-32.qmd &gt;}}</span>
+<span id="cb1-262"><a href="#cb1-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-263"><a href="#cb1-263" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-264"><a href="#cb1-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-265"><a href="#cb1-265" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-266"><a href="#cb1-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-267"><a href="#cb1-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-268"><a href="#cb1-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-269"><a href="#cb1-269" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-format="pdf"}</span>
+<span id="cb1-270"><a href="#cb1-270" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-271"><a href="#cb1-271" aria-hidden="true" tabindex="-1"></a>\newpage</span>
+<span id="cb1-272"><a href="#cb1-272" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-273"><a href="#cb1-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-274"><a href="#cb1-274" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-275"><a href="#cb1-275" aria-hidden="true" tabindex="-1"></a><span class="fu">## Answers (Your turn)</span></span>
+<span id="cb1-276"><a href="#cb1-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-277"><a href="#cb1-277" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-278"><a href="#cb1-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-279"><a href="#cb1-279" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/answers-lecture-32.qmd &gt;}}</span>
+<span id="cb1-280"><a href="#cb1-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-281"><a href="#cb1-281" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 

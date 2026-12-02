@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>lecture-25 – MATH 107 - Introduction to Linear Algebra</title>
+<title>Lecture 25 — Determinants, geometry, and invertibility – MATH 107 - Introduction to Linear Algebra</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-166690b9c768161ed89deb9505a7d440.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a6eb0e7c36c29d26bda086c6bca192a7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -156,6 +156,7 @@ window.Quarto = {
   <li><a href="#warm-up" id="toc-warm-up" class="nav-link" data-scroll-target="#warm-up">Warm-up</a></li>
   <li><a href="#fill-in" id="toc-fill-in" class="nav-link" data-scroll-target="#fill-in">Fill in</a></li>
   <li><a href="#worked-in-class" id="toc-worked-in-class" class="nav-link" data-scroll-target="#worked-in-class">Worked in class</a></li>
+  <li><a href="#your-turn" id="toc-your-turn" class="nav-link" data-scroll-target="#your-turn">Your turn</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="lecture-25.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
 </nav>
@@ -181,7 +182,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">2026-10-19</p>
+      <p class="date-modified">October 19, 2026</p>
     </div>
   </div>
     
@@ -243,6 +244,33 @@ A\text{ invertible}\quad\Longleftrightarrow\quad \det A \neq \underline{\hspace{
 <li><p><span class="math inline">\(\det\begin{bmatrix}2&amp;1\\4&amp;2\end{bmatrix}\)</span></p></li>
 </ol>
 <p><strong>W2.</strong> Area scaling. Let <span class="math inline">\(A=\begin{bmatrix}0&amp;-2\\1&amp;0\end{bmatrix}\)</span>. Compute <span class="math inline">\(\det A\)</span>. Where do <span class="math inline">\(e_1\)</span> and <span class="math inline">\(e_2\)</span> go? What area does the unit square map to?</p>
+<p><strong>W3.</strong> Zero determinant. Explain, in one sentence each, why <span class="math inline">\(\det\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}=0\)</span> means (i) noninvertible and (ii) the image of the unit square has area zero.</p>
+<p><strong>W4.</strong> Link to Monday. For invertible <span class="math inline">\(2\times 2\)</span> <span class="math inline">\(A\)</span>, the formula for <span class="math inline">\(A^{-1}\)</span> has <span class="math inline">\(\det A\)</span> in the denominator. What goes wrong if <span class="math inline">\(\det A=0\)</span>?</p>
+<p><strong>W5.</strong> Characteristic preview. For <span class="math inline">\(A=\begin{bmatrix}2&amp;0\\0&amp;3\end{bmatrix}\)</span>, expand <span class="math inline">\(\det(A-\lambda I)\)</span> as a quadratic in <span class="math inline">\(\lambda\)</span>. (No need to “solve eigenvalues” yet — just form the polynomial.)</p>
+</section>
+<section id="your-turn" class="level2">
+<h2 class="anchored" data-anchor-id="your-turn">Your turn</h2>
+<p><strong>Y1.</strong> Compute <span class="math inline">\(\det\begin{bmatrix}4&amp;-1\\2&amp;3\end{bmatrix}\)</span> and <span class="math inline">\(\det\begin{bmatrix}-1&amp;0&amp;0\\2&amp;5&amp;0\\3&amp;1&amp;2\end{bmatrix}\)</span>.</p>
+<p><strong>Y2.</strong> Let <span class="math inline">\(A=\operatorname{diag}(2,-1)\)</span>. What is <span class="math inline">\(|\det A|\)</span>? Interpret as area scaling of the unit square.</p>
+<p><strong>Y3.</strong> True or false: if <span class="math inline">\(\det A=0\)</span> for square <span class="math inline">\(A\)</span>, then <span class="math inline">\(Ax=b\)</span> has either no solution or infinitely many solutions for every <span class="math inline">\(b\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answers (Your turn only)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Y1. <span class="math inline">\(\det\begin{bmatrix}4&amp;-1\\2&amp;3\end{bmatrix}=12-(-2)=14\)</span>. Lower triangular: <span class="math inline">\(\det=(-1)(5)(2)=-10\)</span>.</p>
+<p>Y2. <span class="math inline">\(|\det A|=|(2)(-1)|=2\)</span>: the unit square is mapped to a rectangle of area <span class="math inline">\(2\)</span> (stretched by <span class="math inline">\(2\)</span> horizontally and reflected/flipped vertically).</p>
+<p>Y3. <strong>True.</strong> Singular means no unique solution for any <span class="math inline">\(b\)</span>: if <span class="math inline">\(b\in C(A)\)</span> there are infinitely many solutions; otherwise none.</p>
+</div>
+</div>
+</div>
 
 
 <!-- -->
