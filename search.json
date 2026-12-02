@@ -40,5 +40,635 @@
     "title": "MATH 107: Introduction to Linear Algebra",
     "section": "What you’ll learn",
     "text": "What you’ll learn\nBy the end of the course you should be able to:\n\nInterpret matrices, vectors, and complex numbers, both algebraically and geometrically.\nSolve systems of linear equations using row-reduction techniques by hand and with software.\nFind eigenvalues and eigenvectors of a matrix by hand for a \\(2\\times 2\\) matrix and with software for general cases.\nUnderstand and apply eigenvalues and eigenvectors to solve problems.\nRecognize special types of matrices and their properties, such as triangular, symmetric, and positive definite matrices.\nCommunicate in the language of linear algebra, including linear combination, subspace, span, independence, basis, and dimension.\nWrite or adapt programs to implement linear algebra concepts, such as matrix arithmetic, vectors, and plotting.\nApply linear algebra to real-world problems.\nLearn independently as well as collaboratively. Develop study techniques that include pre- and post-reading of class materials and be able to critically analyze and implement solutions in a team setting.\n\nDaily objectives for each meeting are on the lectures page."
+  },
+  {
+    "objectID": "lectures/lecture-30.html",
+    "href": "lectures/lecture-30.html",
+    "title": "",
+    "section": "",
+    "text": "Code\ntitle: “Lecture 30 — When \\(Ax=b\\) has no exact solution”\nsubtitle: “Mon Nov 30”\ndate-modified: 2026-11-18\nformat:\nhtml: default\npdf: default\nDownload PDF\nLast updated: November 18, 2026.\nBoyd video (optional): Lecture 33 — least squares · ENGR108 playlist (Boyd)\nTextbook: Boyd & Vandenberghe, VMLS (PDF)\nReading: Boyd 12.1. Related objectives: Lectures. Schedule.\nBring paper. Warm-up while attendance is taken, then fill-in notes, board examples, and Your turn.\nLook ahead: Wednesday turns the projection picture into normal equations, software fits, and positive definiteness; Friday’s quiz / lab / SVD launch are on the schedule."
+  },
+  {
+    "objectID": "lectures/lecture-30.html#learning-objectives",
+    "href": "lectures/lecture-30.html#learning-objectives",
+    "title": "",
+    "section": "Learning objectives",
+    "text": "Learning objectives\nBy the end of class, you should be able to:\n\nRecognize an inconsistent overdetermined system.\nFormulate the least-squares objective \\(\\min_x \\lVert Ax-b\\rVert\\).\nInterpret \\(\\hat{b}=A\\hat{x}\\) as the orthogonal projection of \\(b\\) onto \\(C(A)\\).\nInterpret the residual \\(r=b-\\hat{b}\\) as orthogonal to \\(C(A)\\) at a minimizer.\nDistinguish an exact solution from a best approximate solution."
+  },
+  {
+    "objectID": "lectures/lecture-30.html#warm-up",
+    "href": "lectures/lecture-30.html#warm-up",
+    "title": "",
+    "section": "Warm-up",
+    "text": "Warm-up\nConsider the overdetermined system \\(Ax=b\\) with\n\\[\nA=\\begin{bmatrix}1&0\\\\1&1\\\\1&2\\end{bmatrix},\\qquad\nb=\\begin{bmatrix}1\\\\2\\\\2\\end{bmatrix}.\n\\]\n\nHow many equations? How many unknowns? Is \\(A\\) tall, wide, or square?\nSuppose someone guesses \\(x=(1,0.5)\\). Compute \\(Ax\\) and \\(Ax-b\\). Is \\(x\\) an exact solution?"
+  },
+  {
+    "objectID": "lectures/lecture-30.html#fill-in",
+    "href": "lectures/lecture-30.html#fill-in",
+    "title": "",
+    "section": "Fill in",
+    "text": "Fill in\nOverdetermined / inconsistent. When there are more independent equations than unknowns, \\(Ax=b\\) often has \\(\\underline{\\hspace{2.0cm}}\\) exact solution. The right-hand side \\(b\\) may lie outside the column space \\(C(A)\\).\nLeast-squares idea. Instead of insisting on \\(Ax=b\\), choose \\(\\hat{x}\\) to make \\(A\\hat{x}\\) as close as possible to \\(b\\):\n\\[\n\\hat{x}\\;=\\;\\arg\\min_x\\;\\lVert Ax-b\\rVert.\n\\]\nThe vector \\(\\hat{b}=A\\hat{x}\\) is the \\(\\underline{\\hspace{2.4cm}}\\) attainable right-hand side in \\(C(A)\\).\nProjection picture. Among all vectors in the subspace \\(C(A)\\), the closest one to \\(b\\) is the orthogonal projection of \\(b\\) onto \\(C(A)\\). Least squares is exactly that geometry in disguise:\n\\[\n\\hat{b}\\;=\\;\\operatorname{proj}_{C(A)}(b),\\qquad\n\\hat{b}=A\\hat{x}\\text{ for some }\\hat{x}.\n\\]\n(So \\(\\hat{x}\\) are the coordinates of that projection in the columns of \\(A\\).)\nRecall — orthogonal vectors (Lecture 4). Two vectors \\(u,v\\) are orthogonal when their inner product is zero: \\(u^{\\mathsf{T}}v=0\\) (a right angle). Same vocabulary as early in the semester; now one vector is the residual and the other lives in \\(C(A)\\).\nResidual. The residual is\n\\[\nr = b - A\\hat{x} = b - \\hat{b}\n\\]\n(some texts write \\(A\\hat{x}-b\\); same length \\(\\|r\\|\\)). At a minimizer, \\(r\\) is \\(\\underline{\\hspace{2.0cm}}\\) to every vector in \\(C(A)\\): for every column \\(a_j\\) of \\(A\\),\n\\[\na_j^{\\mathsf{T}}r = \\underline{\\hspace{1.0cm}}.\n\\]\n(That stack of \\(n\\) equations is \\(A^{\\mathsf{T}}r=0\\) — Wednesday’s bridge to the normal equations.)\nExact vs approximate.\nSituation | Meaning |\n|———–|———|\nExact solution | \\(Ax=b\\) for some \\(x\\) \\(\\Leftrightarrow\\) \\(b\\in\\underline{\\hspace{1.6cm}}\\) \\(\\Leftrightarrow\\) \\(\\hat{b}=b\\) |\nLeast-squares solution | \\(\\hat{b}=\\operatorname{proj}_{C(A)}(b)\\); residual may be \\(\\underline{\\hspace{1.2cm}}\\) |\nIf an exact solution exists, it is also a least-squares solution (residual zero — \\(b\\) already lives in \\(C(A)\\))."
+  },
+  {
+    "objectID": "lectures/lecture-30.html#worked-in-class",
+    "href": "lectures/lecture-30.html#worked-in-class",
+    "title": "",
+    "section": "Worked in class",
+    "text": "Worked in class\nW1. Inconsistent check. For the warm-up \\(A\\) and \\(b\\), argue that no \\(x=(x_1,x_2)\\) can satisfy all three equations simultaneously. (Hint: equations 1–2 force \\(x_2=1\\); plug into equation 3.)\nW2. Objective value. With the same \\(A,b\\) and trial \\(x=(1,0.5)\\), compute \\(\\|Ax-b\\|\\) (Euclidean). Is this the minimum? (You need not prove optimality yet — just evaluate the objective.)\nW3. Projection sketch. Sketch (in \\(\\mathbb{R}^3\\) as a cartoon, or think in words): \\(C(A)\\) is a plane (or line) through the origin; \\(b\\) is off the plane; \\(\\hat{b}=\\operatorname{proj}_{C(A)}(b)\\) is the foot of the perpendicular. Label \\(r=b-\\hat{b}\\) and mark the right angle between \\(r\\) and the plane — same “\\(u^{\\mathsf{T}}v=0\\)” idea as Lecture 4, now between \\(r\\) and every direction in \\(C(A)\\).\nW4. Exact case. Change \\(b\\) to \\(b'=(1,2,3)\\). Show that \\(x=(1,1)\\) solves \\(Ax=b'\\) exactly. What is the residual? What is \\(\\operatorname{proj}_{C(A)}(b')\\) in this case?\nW5. Language check. In one sentence each: (i) “no exact solution,” (ii) “\\(\\hat{b}\\) is the projection of \\(b\\) onto \\(C(A)\\).”"
+  },
+  {
+    "objectID": "lectures/lecture-30.html#your-turn",
+    "href": "lectures/lecture-30.html#your-turn",
+    "title": "",
+    "section": "Your turn",
+    "text": "Your turn\nY1. Let\n\\[\nA=\\begin{bmatrix}1&1\\\\0&1\\\\1&0\\end{bmatrix},\\qquad\nb=\\begin{bmatrix}3\\\\1\\\\1\\end{bmatrix},\\qquad\nx=\\begin{bmatrix}1\\\\1\\end{bmatrix}.\n\\]\nCompute \\(Ax\\) and \\(r=b-Ax\\). Is \\(x\\) an exact solution? What is \\(\\|r\\|\\)?\nY2. True or false, with a one-line reason: if \\(Ax=b\\) is inconsistent, then no vector \\(\\hat{x}\\) can make \\(\\|A\\hat{x}-b\\|\\) finite.\nY3. In words: why do we call \\(\\hat{b}=A\\hat{x}\\) the orthogonal projection of \\(b\\) onto \\(C(A)\\)?\nY4. A \\(4\\times 2\\) matrix \\(A\\) has linearly independent columns, and \\(b\\notin C(A)\\). Can \\(Ax=b\\) have an exact solution? Can it have a least-squares solution? What is \\(\\operatorname{proj}_{C(A)}(b)\\) equal to in that case — \\(b\\), or something else?\n\n\n\n\n\n\nNoteAnswers (Your turn only)\n\n\n\n\n\nY1. \\(Ax=(2,1,1)\\); \\(r=(1,0,0)\\); not exact. \\(\\|r\\|=1\\).\nY2. False. The residual norm is always finite; least squares still chooses an \\(\\hat{x}\\) that minimizes it (even when the minimum is positive).\nY3. It is the unique closest point in \\(C(A)\\) to \\(b\\), and the error \\(b-\\hat{b}\\) is orthogonal to every vector in \\(C(A)\\) in the Lecture 4 sense (\\(u^{\\mathsf{T}}v=0\\)) — that is the definition of orthogonal projection onto \\(C(A)\\).\nY4. Exact: no (\\(b\\notin C(A)\\)). Least squares: yes. Here \\(\\operatorname{proj}_{C(A)}(b)=\\hat{b}=A\\hat{x}\\neq b\\) (something else — the foot of the perpendicular in \\(C(A)\\))."
+  },
+  {
+    "objectID": "lectures/lecture-31.html",
+    "href": "lectures/lecture-31.html",
+    "title": "",
+    "section": "",
+    "text": "Code\ntitle: “Lecture 31 — Least squares, data fitting, and positive definiteness”\nsubtitle: “Wed Dec 2”\ndate-modified: 2026-11-18\nformat:\nhtml: default\npdf: default\nDownload PDF\nLast updated: November 18, 2026.\nBoyd video (optional): Lecture 34 — least squares examples · Lecture 29 — least-squares data fitting · ENGR108 playlist (Boyd)\nTextbook: Boyd & Vandenberghe, VMLS (PDF)\nReading: Boyd 12.2–12.4 and 13.1, class notes on symmetric and positive-definite matrices, and Lachniet Ch. 2 (least-squares / data-fitting exercises). Related objectives: Lectures. Schedule.\nBring paper and a laptop if you have one. Warm-up, fill-in, a small real dataset on the board/software, then Your turn. Full least-squares software practice is on Friday (see the schedule)."
+  },
+  {
+    "objectID": "lectures/lecture-31.html#learning-objectives",
+    "href": "lectures/lecture-31.html#learning-objectives",
+    "title": "",
+    "section": "Learning objectives",
+    "text": "Learning objectives\nBy the end of class, you should be able to:\n\nCompute a least-squares solution with Octave or Python.\nPlot observed and fitted values.\nInterpret residuals and an RMS error in context.\nCheck the residual’s orthogonality to the columns of \\(A\\).\nEvaluate whether a fitted model is useful rather than merely reporting coefficients.\nRecognize that choosing different basis columns for \\(A\\) (monomials vs a truncated-power / knot basis) changes the model, not the LS geometry.\nRecognize that \\(A^{\\mathsf{T}}A\\) is symmetric positive semidefinite, explain \\(x^{\\mathsf{T}}A^{\\mathsf{T}}Ax=\\lVert Ax\\rVert^2\\), and recognize that \\(A^{\\mathsf{T}}A\\) is positive definite when \\(A\\) has linearly independent columns."
+  },
+  {
+    "objectID": "lectures/lecture-31.html#warm-up",
+    "href": "lectures/lecture-31.html#warm-up",
+    "title": "",
+    "section": "Warm-up",
+    "text": "Warm-up\nMonday: \\(\\hat{b}=A\\hat{x}=\\operatorname{proj}_{C(A)}(b)\\), so the residual \\(r=b-\\hat{b}\\) is orthogonal to every column of \\(A\\) in the Lecture 4 sense: each \\(a_j^{\\mathsf{T}}r=0\\). Stacked, that is \\(A^{\\mathsf{T}}r=0\\), which rearranges to the normal equations\n\\[\nA^{\\mathsf{T}}A\\,\\hat{x}=A^{\\mathsf{T}}b.\n\\]\n\nIf \\(A\\) is \\(m\\times n\\) with \\(m&gt;n\\), what size is \\(A^{\\mathsf{T}}A\\)? Why is that nicer than solving \\(Ax=b\\) directly?\nTrue or false: \\(A^{\\mathsf{T}}A\\) is always symmetric."
+  },
+  {
+    "objectID": "lectures/lecture-31.html#fill-in",
+    "href": "lectures/lecture-31.html#fill-in",
+    "title": "",
+    "section": "Fill in",
+    "text": "Fill in\nFrom projection to algebra (no calculus). “\\(r\\perp C(A)\\)” means \\(A^{\\mathsf{T}}r=0\\). Substitute \\(r=b-A\\hat{x}\\) to get \\(A^{\\mathsf{T}}A\\hat{x}=A^{\\mathsf{T}}b\\). So the normal equations are the algebraic form of the projection picture — we never need derivatives of \\(\\|Ax-b\\|^2\\); the Lecture 4 right-angle condition is enough.\nNormal equations / software. Solving \\(A^{\\mathsf{T}}A\\hat{x}=A^{\\mathsf{T}}b\\) (when \\(A\\) has independent columns) gives the unique least-squares \\(\\hat{x}\\). In practice we often call a solver instead of forming \\(A^{\\mathsf{T}}A\\) by hand:\nTask | Octave | Python |\n|——|——–|——–|\nLeast-squares \\(\\hat{x}\\) | xhat = A \\ b | xhat = np.linalg.lstsq(A, b, rcond=None)[0] |\nFitted values | bhat = A*xhat | bhat = A @ xhat |\nResidual | r = b - bhat | r = b - bhat |\nRMS | rms = norm(r)/sqrt(m) | rms = np.linalg.norm(r)/np.sqrt(m) |\nOrthogonality check. At a least-squares solution, \\(A^{\\mathsf{T}}r \\approx \\underline{\\hspace{1.0cm}}\\) (numerical noise ok).\nRMS. Root-mean-square residual \\(\\mathrm{RMS}=\\|r\\|/\\sqrt{m}\\) reports a typical per-equation error in the same units as \\(b\\).\nUseful vs coefficients. Always ask: do fitted values track the data? Is RMS small in context? Blindly quoting \\(\\hat{x}\\) is not enough.\nBasis choice = columns of \\(A\\) (Lecture 14 vocabulary). A “nice” curve is often approximated by a finite combination of basis functions. Two useful choices:\nBasis idea | Typical columns of \\(A\\) (one row per sample \\(t_i\\)) | Good for |\n|————|—————————————————–|———-|\nMonomials | \\(1\\), \\(t\\), \\(t^2\\), | Smooth global trends (polynomials) |\nTruncated powers (order 1) | \\(1\\), \\(t\\), \\((t-\\xi)_+\\) where \\((t-\\xi)_+=\\max(t-\\xi,0)\\) | A kink / change of slope at a knot \\(\\xi\\) |\nSame LS projection onto \\(C(A)\\) either way — you just changed the subspace by changing the basis. Higher-order truncated powers \\((t-\\xi)_+^k\\) exist; we only need the picture that “turn on after \\(\\xi\\)” can beat a global polynomial when the data bend once.\nNeural networks (one honest sentence). A ReLU unit is the truncated-linear ray \\((z)_+=\\max(z,0)\\). With a bias, \\(\\operatorname{ReLU}(t-\\xi)=\\max(t-\\xi,0)\\) is exactly our order-\\(1\\) truncated power with knot \\(\\xi\\) — the bias chooses where the ray starts. In a network those knots / directions are data-driven (learned), then combined with coefficients, just as we combine columns of \\(A\\) in least squares. Stacking enough such ReLU features is a standard route to universal approximation: rich enough ramp bases can approximate a wide class of nice functions. We will not prove that theorem; the takeaway is that “choose a basis, fit coefficients” is the same skeleton — monomials, fixed knots, or learned ReLU biases.\nWhere this shows up in the news. Large language models such as ChatGPT are built from neural networks. The “T” in GPT stands for Transformer — a particular network architecture (attention layers stacked deep), not a different kind of mathematics. Same broad idea: learned features + linear combinations at enormous scale. We will not study Transformers in this course.\nPositive semidefinite / definite (Boyd / class notes). A symmetric matrix \\(P\\) is positive semidefinite (PSD) if \\(x^{\\mathsf{T}}Px\\ge 0\\) for all \\(x\\); positive definite (PD) if \\(x^{\\mathsf{T}}Px&gt;0\\) for all \\(x\\neq 0\\).\nFor any \\(A\\):\n\\[\nx^{\\mathsf{T}}(A^{\\mathsf{T}}A)x = \\lVert Ax\\rVert^2 \\ge 0,\n\\]\nso \\(A^{\\mathsf{T}}A\\) is always \\(\\underline{\\hspace{2.8cm}}\\). It is positive definite precisely when \\(Ax=0\\Rightarrow x=0\\), i.e. when \\(A\\) has \\(\\underline{\\hspace{2.8cm}}\\) columns — then the normal equations have a unique solution."
+  },
+  {
+    "objectID": "lectures/lecture-31.html#worked-in-class",
+    "href": "lectures/lecture-31.html#worked-in-class",
+    "title": "",
+    "section": "Worked in class",
+    "text": "Worked in class\nW1. Tiny fit by hand / software. Four campus shuttle wait times (minutes) at hours \\(t=1,2,3,4\\) after 8am:\n\\[\nb=(6,\\,7,\\,10,\\,11).\n\\]\nModel a line \\(b\\approx x_1 + x_2 t\\) with\n\\[\nA=\\begin{bmatrix}\n1&1\\\\1&2\\\\1&3\\\\1&4\n\\end{bmatrix}.\n\\]\n\nForm \\(A^{\\mathsf{T}}A\\) and \\(A^{\\mathsf{T}}b\\) (or use A\\b / lstsq).\nReport \\(\\hat{x}=(x_1,x_2)\\) and the fitted values \\(\\hat{b}=A\\hat{x}\\).\nCompute \\(r\\) and RMS. In one sentence: is a linear trend reasonable here?\n\nExpected (for checking): \\(\\hat{x}=(4,\\,1.8)\\) exactly from the normal equations; \\(\\hat{b}=(5.8,\\,7.6,\\,9.4,\\,11.2)\\); RMS \\(=\\sqrt{0.2}\\approx 0.45\\) minutes.\nW2. Orthogonality. With your \\(\\hat{x}\\) from W1, compute \\(A^{\\mathsf{T}}r\\). Should it be near \\((0,0)\\)?\nW3. Plot story. On axes “hour \\(t\\)” vs “wait (min)”, sketch data points and the fitted line. Where is the residual for \\(t=1\\) visible?\nW4. PSD identity. Expand \\(x^{\\mathsf{T}}A^{\\mathsf{T}}Ax\\) for \\(A=\\begin{bmatrix}1&0\\\\1&1\\\\1&2\\end{bmatrix}\\) and a general \\(x=(x_1,x_2)\\). Confirm it equals \\(\\|Ax\\|^2\\) and is \\(\\ge 0\\).\nW5. PD vs PSD. Explain why \\(A^{\\mathsf{T}}A\\) fails to be positive definite if the two columns of \\(A\\) are equal. What goes wrong for uniqueness of \\(\\hat{x}\\)?\nW6. Truncated power vs monomials. Five samples \\(t=1,2,3,4,5\\) with responses\n\\[\nb=(2,\\,2.2,\\,2.4,\\,5,\\,7)\n\\]\n(almost flat, then steeper after \\(t=3\\)).\n\nBuild the line model: columns \\(1\\) and \\(t\\). (Optional: glance at RMS after lstsq.)\nBuild a truncated-power model with knot \\(\\xi=3\\):\n\n\\[\nA=\\begin{bmatrix}\n1&1&0\\\\\n1&2&0\\\\\n1&3&0\\\\\n1&4&1\\\\\n1&5&2\n\\end{bmatrix}\n\\]\n(columns \\(1\\), \\(t\\), \\((t-3)_+\\)). Solve for \\(\\hat{x}\\) and compare RMS to the line. Which subspace matches the kink better?"
+  },
+  {
+    "objectID": "lectures/lecture-31.html#your-turn",
+    "href": "lectures/lecture-31.html#your-turn",
+    "title": "",
+    "section": "Your turn",
+    "text": "Your turn\nY1. Using the W1 data, suppose software returns \\(\\hat{x}=(4,\\,1.8)\\). Compute \\(\\hat{b}_1=x_1+x_2\\cdot 1\\) and the first residual \\(r_1=b_1-\\hat{b}_1\\).\nY2. True or false: \\(A^{\\mathsf{T}}A\\) is always positive definite for every \\(A\\).\nY3. Why check \\(A^{\\mathsf{T}}r\\approx 0\\) after a least-squares solve?\nY4. A fit has RMS \\(=0.02\\) °C for outdoor temperature data that typically varies by \\(10\\) °C across the day. Useful model, or not? One sentence.\nY5. In one sentence: what does switching from monomials to a truncated-power column change — the LS geometry, or the model subspace \\(C(A)\\)?\n\n\n\n\n\n\nNoteAnswers (Your turn only)\n\n\n\n\n\nY1. \\(\\hat{b}_1=4+1.8=5.8\\); \\(r_1=6-5.8=0.2\\).\nY2. False. \\(A^{\\mathsf{T}}A\\) is always PSD, but PD only when \\(A\\) has linearly independent columns (equivalently \\(\\ker A=\\{0\\}\\)).\nY3. It is the normal-equation / geometric check that the residual is orthogonal to \\(C(A)\\) — evidence that \\(\\hat{x}\\) really is a least-squares critical point (up to roundoff).\nY4. Useful in context: RMS \\(\\ll\\) the natural scale of the data, so typical pointwise error is tiny compared with day-scale variation.\nY5. The LS geometry is the same (project \\(b\\) onto \\(C(A)\\)); what changes is the choice of subspace — different basis columns mean a different \\(C(A)\\)."
+  },
+  {
+    "objectID": "syllabus.html",
+    "href": "syllabus.html",
+    "title": "Course Syllabus",
+    "section": "",
+    "text": "Download this page as PDF"
+  },
+  {
+    "objectID": "syllabus.html#course-information",
+    "href": "syllabus.html#course-information",
+    "title": "Course Syllabus",
+    "section": "Course Information",
+    "text": "Course Information\nCourse Number: MATH 107\nCourse Title: Introduction to Linear Algebra\nClass Number: 42493\nSection: 1\nSession: Regular Academic Session\nUnits: 3\nSemester: Fall 2026\nMode of Instruction: Face to Face Instruction ONLY\nGeneral Education: GE Area 2 — Mathematics\n\nLecture\nDays/Time: Monday, Wednesday, Friday, 10:00–10:50 a.m.\nLocation: FR 201\n\n\nFinal Exam\nWednesday, December 16, 2026, 10:20 a.m.–12:10 p.m., FR 201.\n\n\nInstructor Information\nTeacher: Dr. Rosanna Overholser\nEmail: rho3@humboldt.edu\nOffice Location: BSS 334\nOffice Phone: 707-826-4022\nOffice Hours: Thursdays 11:00–11:50 a.m. in BSS 334; Wednesdays 12:30–2:30 p.m. in the Learning Center (first floor of the library); or by appointment.\nPlease use your Cal Poly Humboldt email account to contact me and check both Canvas and your Cal Poly Humboldt email regularly for course communications."
+  },
+  {
+    "objectID": "syllabus.html#course-description-catalog-description",
+    "href": "syllabus.html#course-description-catalog-description",
+    "title": "Course Syllabus",
+    "section": "Course Description (Catalog Description)",
+    "text": "Course Description (Catalog Description)\nEuclidean spaces, matrices and matrix arithmetic, solving systems of equations, and eigenvalues and eigenvectors. Emphasis on applications and use of computation.\nDivision: Lower Division.\nWeekly: Lecture 3 hrs.\nInstruction Mode: Face to face only.\nPrerequisite: (MATH 101 and MATH 101T) or MATH 102 or ALEKS PPL assessment score 78–100 or appropriate high school coursework. All prerequisite courses must be passed with a grade of C− or higher. See Math Placement and ALEKS PPL for details.\nNote: if you plan to use MATH 107 as a prerequisite for another MATH, DATA, or STAT course, you must have a grade of C− or better in this course.\n\nCourse Learning Outcomes\nBy the end of this course, students will be able to:\n\nInterpret matrices, vectors, and complex numbers, both algebraically and geometrically.\nSolve systems of linear equations using row-reduction techniques by hand and with software.\nFind eigenvalues and eigenvectors of a matrix by hand for a \\(2\\times 2\\) matrix and with software for general cases.\nUnderstand and apply eigenvalues and eigenvectors to solve problems.\nRecognize special types of matrices and their properties, such as triangular, symmetric, and positive definite matrices.\nCommunicate in the language of linear algebra, including linear combination, subspace, span, independence, basis, and dimension.\nWrite or adapt programs to implement linear algebra concepts, such as matrix arithmetic, vectors, and plotting.\nApply linear algebra to real-world problems.\nLearn independently as well as collaboratively. Develop study techniques that include pre- and post-reading of class materials and be able to critically analyze and implement solutions in a team setting.\n\nDaily learning objectives for each meeting are on Lectures.\n\n\nGeneral Education & Institutional Learning Outcomes\nThis course fulfills Lower Division General Education Area 2 (Mathematics) and supports Cal Poly Humboldt’s Institutional Learning Outcomes related to quantitative reasoning, critical thinking, and communication."
+  },
+  {
+    "objectID": "syllabus.html#course-materials-workload",
+    "href": "syllabus.html#course-materials-workload",
+    "title": "Course Syllabus",
+    "section": "Course Materials & Workload",
+    "text": "Course Materials & Workload\nMATH 107 includes three weekly lecture meetings. Some Fridays (and a few other days) include a lab, quiz, or exam as marked on the schedule.\nIn this 3-unit course, students should expect to spend approximately 9 hours per week on course-related work, including time in class (3 hours) and time outside of class on reading, practice, labs, and exam preparation (6 hours).\n\nRequired Materials\nCourse website: Canvas and https://roverhol.github.io/math107\nTextbooks (free):\n\nStephen Boyd and Lieven Vandenberghe, Introduction to Applied Linear Algebra: Vectors, Matrices, and Least Squares (VMLS).\nGilbert Strang, Introduction to Linear Algebra: selected free MIT samples only (§3.5, §6.1, and SVD slides), so you do not need to buy it.\n\nSoftware: Octave or Python (pick one for the term). Lab hubs have both versions; see Resources and Lab 0.\n\nOther Technology: A scientific calculator for in-class assessments and regular access to a computer with reliable internet. Bring a laptop on lab days, or let me know a day ahead that I should bring one for you to use. Please bring paper and a pen or pencil to class each day.\n\n\nAccess & Affordability\nStudents who do not have personal access to required technology may use computers either in campus labs or checked out from the library. Calculators are also available for check out from the library’s front desk. If you want to get a free used computer, please check to see if our campus’s Reusable Office Supply Exchange (ROSE) has one available.\n\n\nFees\nThere are no additional course fees beyond standard tuition and registration fees."
+  },
+  {
+    "objectID": "syllabus.html#course-feedback-assessment",
+    "href": "syllabus.html#course-feedback-assessment",
+    "title": "Course Syllabus",
+    "section": "Course Feedback & Assessment",
+    "text": "Course Feedback & Assessment\nStudents will receive feedback and complete assessments in a variety of ways:\n\nClass participation in daily in-class activities\nComputational labs (Octave or Python; about every two weeks). Credit is an in-class one-pager with instructor initials; see Lab 0 on the course site.\nIn-class quizzes (ten quizzes, first 10 minutes of class; the lowest two scores are dropped)\nTwo midterms (Friday, October 2 and Friday, November 13, in class)\nA final exam (Wednesday, December 16, 10:20 a.m.–12:10 p.m., FR 201)\nA capstone project (end of the semester)\n\n\n\nGrading\n\n\n\nComponent\nWeight\n\n\n\n\nParticipation / in-class work\n5%\n\n\nLabs\n10%\n\n\nQuizzes\n25%\n\n\nTwo midterms\n35%\n\n\nCapstone\n10%\n\n\nFinal\n15%\n\n\nTotal\n100%\n\n\n\nFinal letter grades will be assigned based on overall performance according to the following:\nA: 93–100% A−: 90–92% B+: 87–89% B: 83–86% B−: 80–82% C+: 77–79% C: 73–76% C−: 70–72% D: 60–69% F: 0–59%\nNote:\n\nGrade Mode: Letter grade by default. Students may elect Credit/No Credit grading according to university deadlines and procedures.\nA minimum grade of C− is required for the course to count as a prerequisite for other MATH or DATA classes.\nIf you stop attending class and stop doing assignments without communicating with me, you will receive a grade of WU (Withdrawal Unsatisfactory). Please communicate with me early if you are having difficulties: it’s possible that I can help you get back on track, or help you obtain a more appropriate grade (W or I) for your situation.\n\n\n\nAttendance & Participation\nRegular attendance and active participation are required because they are essential for the success of everyone in this course. Up to 10 days may be missed without penalty to your course grade: these days should be reserved for use in times of illness or other obligations.\nIf you must miss class, you are responsible for obtaining notes from me or a classmate and keeping up with course material."
+  },
+  {
+    "objectID": "syllabus.html#late-or-missed-work-policies",
+    "href": "syllabus.html#late-or-missed-work-policies",
+    "title": "Course Syllabus",
+    "section": "Late or Missed Work Policies",
+    "text": "Late or Missed Work Policies\nThe policies for late or missed work are as follows:\n\nLecture attendance is required, but I know that sometimes you will need to miss class due to illness or other emergencies. Each student may miss up to 10 lecture days without penalty and without contacting me. Reserve these days for emergencies. In my experience, it is rare for a student to succeed if they regularly miss class or are absent for more than two weeks, so if you find yourself in that situation, please communicate with me and your advisor so we can help you find a solution.\nQuizzes are in the first 10 minutes of class. The lowest two quiz scores are dropped. If you must miss a quiz due to illness or another emergency, please contact me to arrange a makeup.\nLabs are credited in class on the dates on the schedule: complete the hub exercises, handwrite the one-pager, and get initials. After a week, missed lab credit is not made up except by arrangement (e.g. illness).\nCapstone work is due on the dates on the schedule. Late project work cannot be turned in due to the end of the semester and course grades being due. If you are unable to complete the project in time, you should consider whether your situation is such that an Incomplete grade is appropriate. This would give you more time to complete the course.\nMidterms and the final exam are required. If you need to miss a midterm due to illness or another emergency, communicate with me as soon as possible to reschedule.\n\nNote: Technology issues (internet access, device failure, software problems) are not automatically considered valid excuses for late or missed work; students are expected to plan accordingly.\n\n\nAI Policy\nMuch of your course grade will be based on work you produce in class (quizzes and exams) without having the option of using AI as a resource.\nOutside of in-class assessments, you may use AI, such as NotebookLM or ChatGPT, to help you learn the material or to get unstuck on labs or the capstone.\nFor work that you do at home that is turned in for a grade I have two requirements:\n\nIf you used AI, acknowledge this briefly in the document (you don’t need to state in detail how you used AI or give your prompts, just the name of the AI service you used).\nBe responsible for the correctness and appropriateness of all (AI-assisted or not) materials you turn in.\n\nI may use AI to assist me in my delivery of the course material, such as asking whether an assignment is appropriate for a college-level course or whether the wording of a quiz question could be improved. I will not use AI to grade your work or use an AI detection tool to check your work."
+  },
+  {
+    "objectID": "syllabus.html#course-topics-schedule",
+    "href": "syllabus.html#course-topics-schedule",
+    "title": "Course Syllabus",
+    "section": "Course Topics & Schedule",
+    "text": "Course Topics & Schedule\n\nTopics (Approximate Order)\n\nVectors as representations; arithmetic, linear combinations, and inner products\nLinear and affine functions; norms, angle, neighbors, and clustering\nLinear dependence, span, and bases\nMatrices, \\(Ax\\), transformations, and linear systems\nDynamics, simulation, products, powers, and computational cost\nInverses, rank, and determinants\nEigenvectors and eigenvalues\nLeast squares, fitting, and SVD\nAccuracy, memory, runtime, and communication\n\n\n\nSummary of Schedule and Important Dates\nNote: The schedule has a detailed list of the course. Please check it regularly for updates.\n\n\n\nDate\nEvent\n\n\n\n\nAugust 24\nFirst class\n\n\nAugust 28\nLab 0\n\n\nSeptember 4\nQuiz 1\n\n\nSeptember 7\nLabor Day (no class)\n\n\nOctober 2\nMidterm 1\n\n\nNovember 11\nVeterans Day (no class)\n\n\nNovember 13\nMidterm 2\n\n\nNovember 23–27\nFall break (no class)\n\n\nDecember 9\nCapstone gallery\n\n\nDecember 11\nFinal review (last class meeting)\n\n\nDecember 16\nFinal exam, 10:20 a.m.–12:10 p.m., FR 201\n\n\n\nAdd/drop and other university deadlines follow the Cal Poly Humboldt academic calendar."
+  },
+  {
+    "objectID": "syllabus.html#university-policies-resources",
+    "href": "syllabus.html#university-policies-resources",
+    "title": "Course Syllabus",
+    "section": "University Policies & Resources",
+    "text": "University Policies & Resources\nStudents are responsible for reviewing the Cal Poly Humboldt Syllabus Addendum, which includes policies and resources related to:\n\nAcademic honesty\nDisability accommodations\nEmergency procedures\nTitle IX\nStudent conduct and support services\n\n\nAccommodations\nStudents who wish to request disability-related accommodations should contact the Student Disability Resource Center (SDRC) as early as possible and then email me (Rosanna Overholser, rho3@humboldt.edu) your letter of accommodation.\n\n\nClassroom & Online Conduct\nStandards of respectful and professional behavior apply to all course interactions, including in-person classes, assignments, and email communication."
+  },
+  {
+    "objectID": "syllabus.html#changes-to-the-syllabus",
+    "href": "syllabus.html#changes-to-the-syllabus",
+    "title": "Course Syllabus",
+    "section": "Changes to the Syllabus",
+    "text": "Changes to the Syllabus\nThis syllabus is subject to change. Any changes will be communicated through Canvas announcements."
+  },
+  {
+    "objectID": "syllabus.html#license",
+    "href": "syllabus.html#license",
+    "title": "Course Syllabus",
+    "section": "License",
+    "text": "License\nUnless otherwise noted, these materials are CC BY-NC 4.0."
+  },
+  {
+    "objectID": "schedule.html",
+    "href": "schedule.html",
+    "title": "Schedule",
+    "section": "",
+    "text": "Download this page as PDF\nMonday, Wednesday, Friday, 10:00–10:50 a.m. in FR 201. Short titles link to that day’s lecture. Assessment names link to the due-date page. Learning objectives live on Lectures, not here. Quizzes and Labs 1–6 meet on Fridays (midterms too, when scheduled). Lab 0 is Week 1 only; there is no lab on Midterm 2 Friday or during fall break. Friday Dec 4 is project launch (SVD + Quiz 11 + capstone); Lab 6 (Fit and Compress) is the same-day LS + SVD warm-up.\n\n\n\nWeek\nMonday\nWednesday\nFriday\n\n\n\n\n1\nAug 24First day\nAug 26Vectors\nAug 28ArithmeticLab 0Lab 0 ticket\n\n\n2\nAug 31Combinations\nSep 2Inner product\nSep 4Linear functionsQuiz 1\n\n\n3\nSep 7Labor Day — no class\nSep 9Applications\nSep 11NormsQuiz 2\n\n\n4\nSep 14Angle\nSep 16Neighbors\nSep 18ClusteringQuiz 3\n\n\n5\nSep 21Dependence\nSep 23Span\nSep 25BasisQuiz 4\n\n\n6\nSep 28Neighbors practice\nSep 30MT1 prep\nOct 2Midterm 1\n\n\n7\nOct 5Matrices\nOct 7\\(Ax\\)\nOct 9TransformsQuiz 5\n\n\n8\nOct 12No class\nOct 14Transforms (start)\nOct 16Transforms (finish)Quiz 6Lab 1\n\n\n9\nOct 19Systems\nOct 21RREF & dynamics\nOct 23Quiz 7 (Canvas)Lab 2 (RREF)\n\n\n10\nOct 26Lab 2 / RREF catch-up\nOct 28Products\nOct 30Quiz 8Lab 3 (cost, LU, \\([A\\mid I]\\) peek)\n\n\n11\nNov 2Lab 3 continued\nNov 4L24 Inverses / rank\nNov 6L25 DeterminantsQuiz 9Lab 4\n\n\n12\nNov 9L26 Review\nNov 11Veterans Day — no class\nNov 13L27 Midterm 2\n\n\n13\nNov 16Det review\nNov 18Eigenpairs\nNov 20EigenbehaviorQuiz 10Lab 5\n\n\n14\nNov 23Fall break — no class\nNov 25Fall break — no class\nNov 27Fall break — no class\n\n\n15\nNov 30Least squares\nDec 2Fitting\nDec 4SVDQuiz 11Project launch\n\n\n16\nDec 7StudioCapstone\nDec 9GalleryCapstone\nDec 11Final review\n\n\n17\n\nDec 16Final exam10:20 a.m.–12:10 p.m., FR 201\n\n\n\n\nCatch-up. Oct 12 was no class; Lecture 20 ran Oct 14–16. Oct 23–26: Lab 2 / RREF practice (plus Quiz 7 on Canvas Oct 23). Wed Oct 28 is Lecture 23 (products + short \\(A^k\\) bridge). Fri Oct 30 is Quiz 8 + Lab 3 only (cost / LU / \\([A\\mid I]\\) peek / powers — not a numbered lecture). Mon Nov 2 continued Lab 3. Wed Nov 4 is Lecture 24 (inverses + rank / solvability). Then L25–L27 are determinants → review → Midterm 2.\n\n\n\n\n\nReuseCreative Commons Attribution-NonCommercial 4.0 International(View License)"
+  },
+  {
+    "objectID": "assessments.html",
+    "href": "assessments.html",
+    "title": "Assessments",
+    "section": "",
+    "text": "Download this page as PDF"
+  },
+  {
+    "objectID": "assessments.html#source-key",
+    "href": "assessments.html#source-key",
+    "title": "Assessments",
+    "section": "Source key",
+    "text": "Source key\n\n\n\n\n\n\n\nCode\nSource\n\n\n\n\nB 3.10\nBoyd and Vandenberghe, Exercise 3.10\n\n\nS 6.1 #10\nStrang, Section 6.1, Problem 10\n\n\nL Ch. 2 Ex. 3\nLachniet, Introduction to GNU Octave (3rd ed., 2020), Chapter 2, Exercise 3\n\n\nC\nCourse-created bridge or lab checkpoint\n\n\n\nA “prompt” can be one selected part of a multi-part textbook exercise."
+  },
+  {
+    "objectID": "assessments.html#clo-coverage",
+    "href": "assessments.html#clo-coverage",
+    "title": "Assessments",
+    "section": "CLO coverage",
+    "text": "CLO coverage\nOfficial course learning outcomes are assessed more than once; nothing important is a single-day checklist item.\n\n\n\nRequired outcome\nWhere it is developed and assessed\n\n\n\n\nInterpret vectors, matrices, and complex numbers algebraically and geometrically\nWeeks 1–3, 7, and 13\n\n\nSolve systems by row reduction by hand and with software\nLectures 21–22 and Lab 2; Midterm 2; cumulative final\n\n\nFind \\(2\\times 2\\) eigenpairs by hand and general eigenpairs with software\nNovember 18 and Lab 5\n\n\nApply eigenvalues and eigenvectors\nDynamics in Week 9, explained in Week 13; Markov/normal-mode applications\n\n\nRecognize triangular, symmetric, and positive-definite matrices\nOctober 5, November 6, and December 2\n\n\nUse linear combination, subspace, span, independence, basis, and dimension\nWeeks 1 and 5, revisited in Weeks 8 and 11\n\n\nWrite or adapt programs involving matrices, vectors, and plotting\nLabs 0–6 and the capstone, with steadily reduced scaffolding\n\n\nApply linear algebra to real-world problems\nEvery lab and most class examples\n\n\nLearn independently and collaboratively\nPractice banks, low-stakes quizzes, paired work, lab studio, and capstone presentation\n\n\nILO/GEAR quantitative reasoning in context\nInterpretation questions throughout; least-squares and capstone conclusions\n\n\n\n\nQuiz dates\nFriday quizzes cover only the prior instructional week (skip midterm week and fall break when choosing that week). Same-day lecture/lab topics are not on that day’s quiz.\n\n\n\nQuiz\nDate\nFocus (prior week)\n\n\n\n\nQuiz 1\nFri Sep 4\nVectors, arithmetic, Lab 0 (Week 1)\n\n\nQuiz 2\nFri Sep 11\nCombinations, inner product, linear functions (Week 2)\n\n\nQuiz 3\nFri Sep 18\nApplications and norms (Week 3)\n\n\nQuiz 4\nFri Sep 25\nAngle, nearest neighbors, and clustering (Week 4)\n\n\nQuiz 5\nFri Oct 9\nDependence, span, and basis (Week 5)\n\n\nQuiz 6\nFri Oct 16\nMatrices and \\(Ax\\) (Week 7 / Lectures 18–19)\n\n\nQuiz 7\nFri Oct 23\nTransforms only (Lecture 20). Online in Canvas.\n\n\nQuiz 8\nFri Oct 30\nSystems, elimination, RREF, dynamics, and iteration (Lectures 21–23)\n\n\nQuiz 9\nFri Nov 6\nRREF and one-step dynamics (Lecture 22)\n\n\nQuiz 10\nFri Nov 20\nInverses, rank, and determinants (Lectures 24–25)\n\n\nQuiz 11\nFri Dec 4\nEigenvalues and Lab 5 (Week 13 / Lectures 28–29)\n\n\n\nNot on a dedicated quiz (assessed on Midterm 2, the final, and/or the capstone): same-day lecture/lab topics on quiz Fridays; Week 15 least squares / SVD. Use the Midterm 2 practice packet, final practice packet, and capstone packet as appropriate."
+  },
+  {
+    "objectID": "lectures.html",
+    "href": "lectures.html",
+    "title": "Lectures",
+    "section": "",
+    "text": "Download this page as PDF\nDaily reading is listed with each meeting. Free Strang/MIT files and the Lachniet Octave PDF are collected on Resources.\nWeeks 1–4 outlines are posted. Lectures through Week 4 stay one class day later than the original calendar (Lecture 01 began Wednesday, August 26). Week 5 order: dependence → span → basis + Quiz 4. Week 6: neighbors practice (Mon) → Midterm 1 prep → Midterm 1 on Friday, October 2 (exam not posted). Week 7: matrices → \\(Ax\\) → transforms + Quiz 5 (basis). Quizzes and Labs 1–6 meet on Fridays (Lab 0 is Week 1 only; no lab on Midterm 2 Friday or fall break)."
+  },
+  {
+    "objectID": "lectures.html#week-1",
+    "href": "lectures.html#week-1",
+    "title": "Lectures",
+    "section": "Week 1",
+    "text": "Week 1"
+  },
+  {
+    "objectID": "lectures.html#mon-aug-24-first-day",
+    "href": "lectures.html#mon-aug-24-first-day",
+    "title": "Lectures",
+    "section": "Mon Aug 24 — First day",
+    "text": "Mon Aug 24 — First day\nNo lecture outline. Class started Wednesday, August 26 with Lecture 01."
+  },
+  {
+    "objectID": "lectures.html#lecture-01",
+    "href": "lectures.html#lecture-01",
+    "title": "Lectures",
+    "section": "Wed Aug 26 — Why linear algebra? Vectors as representations",
+    "text": "Wed Aug 26 — Why linear algebra? Vectors as representations\nLecture 01 page\nReading: Boyd 1.1\nBy the end of class, you should be able to:\n\nIdentify objects that can be represented as vectors.\nInterpret vector entries, units, and indexing in context.\nDistinguish scalars from vectors.\nTranslate a small data, position, signal, or measurement problem into vector form."
+  },
+  {
+    "objectID": "lectures.html#lecture-02",
+    "href": "lectures.html#lecture-02",
+    "title": "Lectures",
+    "section": "Fri Aug 28 — Vector arithmetic and geometry",
+    "text": "Fri Aug 28 — Vector arithmetic and geometry\nLecture 02 page\nReading: Boyd 1.2–1.3\nBy the end of class, you should be able to:\n\nAdd, subtract, and scale vectors.\nInterpret those operations geometrically.\nPlot vectors in \\(\\mathbb{R}^2\\) and recognize corresponding operations in \\(\\mathbb{R}^3\\).\nCheck whether an answer has sensible dimensions and units."
+  },
+  {
+    "objectID": "lectures.html#week-2",
+    "href": "lectures.html#week-2",
+    "title": "Lectures",
+    "section": "Week 2",
+    "text": "Week 2"
+  },
+  {
+    "objectID": "lectures.html#lecture-03",
+    "href": "lectures.html#lecture-03",
+    "title": "Lectures",
+    "section": "Mon Aug 31 — Linear combinations",
+    "text": "Mon Aug 31 — Linear combinations\nLecture 03 page\nReading: Linear combinations (class notes), Lab 0, and Lachniet Ch. 1 (Getting Started).\nNo prior coding assumed. Lachniet is one PDF on Resources; chapters are listed here.\nBy the end of class, you should be able to:\n\nForm and interpret linear combinations.\nExplain the meaning of coefficients in context.\nEnter, index, and modify vectors in Octave or Python.\nPerform vector arithmetic and create a basic plot.\nModify supplied code and explain its output or error message."
+  },
+  {
+    "objectID": "lectures.html#lecture-04",
+    "href": "lectures.html#lecture-04",
+    "title": "Lectures",
+    "section": "Wed Sep 2 — Inner product",
+    "text": "Wed Sep 2 — Inner product\nLecture 04 page\nReading: Boyd 1.4; Boyd 1.1 stack and slice (Quiz 1 prep)\nBy the end of class, you should be able to:\n\nCompute a dot product.\nInterpret it as a weighted sum.\nInterpret its sign and magnitude as alignment.\nRecognize orthogonal vectors from a zero dot product."
+  },
+  {
+    "objectID": "lectures.html#lecture-05",
+    "href": "lectures.html#lecture-05",
+    "title": "Lectures",
+    "section": "Fri Sep 4 — Linear and affine functions",
+    "text": "Fri Sep 4 — Linear and affine functions\nLecture 05 page\nReading: Boyd 2.1 and 2.3\nBoyd’s calculus-dependent Taylor-approximation material is optional.\nBy the end of class, you should be able to:\n\nDistinguish linear from affine functions in examples.\nTest superposition numerically on simple functions.\nConstruct a function \\(a^{\\mathsf{T}}x+b\\) for a contextual quantity.\nEvaluate a model by hand and computationally."
+  },
+  {
+    "objectID": "lectures.html#week-3",
+    "href": "lectures.html#week-3",
+    "title": "Lectures",
+    "section": "Week 3",
+    "text": "Week 3"
+  },
+  {
+    "objectID": "lectures.html#mon-sep-7-labor-day-no-class",
+    "href": "lectures.html#mon-sep-7-labor-day-no-class",
+    "title": "Lectures",
+    "section": "Mon Sep 7 — Labor Day — no class",
+    "text": "Mon Sep 7 — Labor Day — no class"
+  },
+  {
+    "objectID": "lectures.html#lecture-06",
+    "href": "lectures.html#lecture-06",
+    "title": "Lectures",
+    "section": "Wed Sep 9 — Linear functions in applications",
+    "text": "Wed Sep 9 — Linear functions in applications\nLecture 06 page\nReading: Applications of linear and affine models\nBy the end of class, you should be able to:\n\nModel a score, cost, prediction, or aggregate quantity.\nInterpret model coefficients and intercepts.\nCompare outputs from competing models.\nState a reasonable limitation or assumption of a linear model."
+  },
+  {
+    "objectID": "lectures.html#lecture-07",
+    "href": "lectures.html#lecture-07",
+    "title": "Lectures",
+    "section": "Fri Sep 11 — Norm, distance, RMS, and variation",
+    "text": "Fri Sep 11 — Norm, distance, RMS, and variation\nLecture 07 page\nReading: Boyd 3.1–3.3\nBy the end of class, you should be able to:\n\nCompute vector norms and distances.\nInterpret norm and distance geometrically and contextually.\nRelate norm to RMS and, where appropriate, variation around an average.\nUse software to calculate distances in dimensions too large for hand computation."
+  },
+  {
+    "objectID": "lectures.html#week-4",
+    "href": "lectures.html#week-4",
+    "title": "Lectures",
+    "section": "Week 4",
+    "text": "Week 4"
+  },
+  {
+    "objectID": "lectures.html#lecture-08",
+    "href": "lectures.html#lecture-08",
+    "title": "Lectures",
+    "section": "Mon Sep 14 — Angle and similarity",
+    "text": "Mon Sep 14 — Angle and similarity\nLecture 08 page\nReading: Boyd 3.4\nBy the end of class, you should be able to:\n\nCompute cosine similarity or an angle between vectors.\nDistinguish closeness in position from similarity in direction.\nChoose an appropriate similarity measure for a stated purpose.\nExplain why normalization may change a comparison."
+  },
+  {
+    "objectID": "lectures.html#lecture-09",
+    "href": "lectures.html#lecture-09",
+    "title": "Lectures",
+    "section": "Wed Sep 16 — Nearest neighbors",
+    "text": "Wed Sep 16 — Nearest neighbors\nLecture 09 page\nReading: Boyd §3.2 nearest neighbor; exercises 3.10–3.11, 3.24\nPossible contexts: species measurements, geographic sites, songs, or sensor readings. (Boyd Ch. 4 begins clustering; NN is Chapter 3.)\nBy the end of class, you should be able to:\n\nFormulate a nearest-neighbor question using vectors.\nFind a nearest neighbor in a small dataset by hand.\nExplain how feature scale can affect the answer.\nJustify a choice of distance or similarity measure."
+  },
+  {
+    "objectID": "lectures.html#lecture-10",
+    "href": "lectures.html#lecture-10",
+    "title": "Lectures",
+    "section": "Fri Sep 18 — Clustering and \\(k\\)-means",
+    "text": "Fri Sep 18 — Clustering and \\(k\\)-means\nLecture 10 page\nReading: Boyd 4.1–4.3\nSame day as Quiz 3.\nBy the end of class, you should be able to:\n\nExplain the goal of clustering.\nCompute one assignment/update iteration of \\(k\\)-means.\nInterpret a centroid as a vector.\nRecognize that clustering output depends on representation, scaling, and initialization."
+  },
+  {
+    "objectID": "lectures.html#week-5",
+    "href": "lectures.html#week-5",
+    "title": "Lectures",
+    "section": "Week 5",
+    "text": "Week 5"
+  },
+  {
+    "objectID": "lectures.html#lecture-12",
+    "href": "lectures.html#lecture-12",
+    "title": "Lectures",
+    "section": "Mon Sep 21 — Linear dependence as redundancy",
+    "text": "Mon Sep 21 — Linear dependence as redundancy\nLecture 12 page\nReading: Boyd 5.1\nBy the end of class, you should be able to:\n\nRecognize simple dependent and independent collections.\nConstruct a dependence relationship.\nInterpret dependence as redundant information.\nExplain why redundancy matters in data, measurement, and computation."
+  },
+  {
+    "objectID": "lectures.html#lecture-13",
+    "href": "lectures.html#lecture-13",
+    "title": "Lectures",
+    "section": "Wed Sep 23 — Span, independence, and subspaces",
+    "text": "Wed Sep 23 — Span, independence, and subspaces\nLecture 13 page\nReading: Traditional vocabulary supplement to Boyd\nBy the end of class, you should be able to:\n\nDefine span using linear combinations.\nDetermine whether a vector lies in a simple span.\nInterpret spans geometrically as lines, planes, or higher-dimensional collections.\nRecognize basic subspaces and distinguish them from shifted lines or planes."
+  },
+  {
+    "objectID": "lectures.html#lecture-14",
+    "href": "lectures.html#lecture-14",
+    "title": "Lectures",
+    "section": "Fri Sep 25 — Basis, dimension, and orthonormal vectors + Quiz 4",
+    "text": "Fri Sep 25 — Basis, dimension, and orthonormal vectors + Quiz 4\nLecture 14 page · Quiz 4\nReading: Boyd 5.2–5.3\nQuiz 4 is Week 4 material (Lectures 08–10: angle, neighbors, clustering) — not basis.\nBy the end of class, you should be able to:\n\nExplain what a basis accomplishes.\nIdentify a basis and dimension in simple examples.\nUse linear combination, span, subspace, independence, basis, and dimension accurately.\nRecognize an orthonormal collection.\nExplain why orthonormal coordinates are convenient for measurement and reconstruction."
+  },
+  {
+    "objectID": "lectures.html#week-6",
+    "href": "lectures.html#week-6",
+    "title": "Lectures",
+    "section": "Week 6",
+    "text": "Week 6"
+  },
+  {
+    "objectID": "lectures.html#lecture-11",
+    "href": "lectures.html#lecture-11",
+    "title": "Lectures",
+    "section": "Mon Sep 28 — Neighbors practice",
+    "text": "Mon Sep 28 — Neighbors practice\nLecture 11 page · Syntax reference\nReading: Lachniet Ch. 1; Lectures 08–10. No new Boyd section.\nUngraded software practice on distances and nearest neighbors. Quiz 4 was Friday, September 25. Graded Lab 1 is Friday, October 16.\nBy the end of class, you should be able to:\n\nLoad and inspect a dataset represented by vectors.\nCompute many distances with Octave or Python.\nAdapt supplied code to identify nearest observations or clusters.\nValidate computational output on a small hand-checkable subset.\nInterpret results in the original context."
+  },
+  {
+    "objectID": "lectures.html#lecture-15",
+    "href": "lectures.html#lecture-15",
+    "title": "Lectures",
+    "section": "Wed Sep 30 — Midterm 1 prep",
+    "text": "Wed Sep 30 — Midterm 1 prep\nLecture 15 page\nReading: Midterm 1 study guide and practice (no new Boyd section; no separate lecture notes)\nEntire class is prep with those packets. Midterm 1 is Friday (Lecture 16); the exam itself is not posted online.\nBy the end of class, you should be able to:\n\nConnect distance, similarity, span, and independence.\nSelect an appropriate vector tool for a new problem.\nMove between algebraic, geometric, computational, and contextual representations.\nDiagnose and explain common errors.\nIdentify gaps and make a targeted study plan before Friday."
+  },
+  {
+    "objectID": "lectures.html#lecture-16",
+    "href": "lectures.html#lecture-16",
+    "title": "Lectures",
+    "section": "Fri Oct 2 — Midterm 1",
+    "text": "Fri Oct 2 — Midterm 1\nLecture 16 page\nReading: Midterm 1 (in class; exam not posted)\nEntire class period. Prep materials stay on Lecture 15.\nBy the end of class, you should be able to:\n\nCompute with vectors and linear functions.\nInterpret vector operations in context.\nAnalyze distance, similarity, span, and independence.\nSelect and communicate an appropriate method."
+  },
+  {
+    "objectID": "lectures.html#week-7",
+    "href": "lectures.html#week-7",
+    "title": "Lectures",
+    "section": "Week 7",
+    "text": "Week 7"
+  },
+  {
+    "objectID": "lectures.html#lecture-18",
+    "href": "lectures.html#lecture-18",
+    "title": "Lectures",
+    "section": "Mon Oct 5 — Matrices as data and structured objects",
+    "text": "Mon Oct 5 — Matrices as data and structured objects\nLecture 18 page\nReading: Boyd 6.1–6.3\nBy the end of class, you should be able to:\n\nIdentify matrix dimensions, rows, columns, and entries.\nRepresent datasets, networks, images, or systems as matrices.\nPerform matrix addition, scaling, and transposition.\nRecognize zero, identity, diagonal, triangular, symmetric, and sparse matrices.\nExplain one practical consequence of matrix structure."
+  },
+  {
+    "objectID": "lectures.html#lecture-19",
+    "href": "lectures.html#lecture-19",
+    "title": "Lectures",
+    "section": "Wed Oct 7 — Matrix-vector multiplication",
+    "text": "Wed Oct 7 — Matrix-vector multiplication\nLecture 19 page\nReading: Boyd 6.4\nConnect directly back to Week 1 linear combinations.\nBy the end of class, you should be able to:\n\nCompute \\(Ax\\) by hand for a small matrix.\nInterpret \\(Ax\\) as a linear combination of the columns of \\(A\\).\nInterpret \\(A\\) as an input-output transformation.\nExplain how the dimensions of \\(A\\) determine the input and output spaces."
+  },
+  {
+    "objectID": "lectures.html#lecture-20",
+    "href": "lectures.html#lecture-20",
+    "title": "Lectures",
+    "section": "Fri Oct 9 — Quiz 5; transforming space taught Oct 14–16",
+    "text": "Fri Oct 9 — Quiz 5; transforming space taught Oct 14–16\nLecture 20 page · Quiz 5\nReading: Boyd 7.1–7.2 and Lachniet Ch. 2 (matrices and linear-algebra computations).\nQuiz 5 is basis (Lecture 14), not transforms. The transform lecture itself was taught October 14 and 16. It is on Quiz 7, which is online in Canvas on October 23. Lab 2 that day is Gaussian elimination.\nBy the end of class, you should be able to:\n\nPredict the effect of scaling, reflection, shear, and rotation matrices.\nApply matrices to many 2D or 3D points at once.\nPlot and compare original and transformed objects.\nAdapt a short program that implements a transformation.\nInterpret a matrix as a coordinate or physical-space transformation."
+  },
+  {
+    "objectID": "lectures.html#week-8",
+    "href": "lectures.html#week-8",
+    "title": "Lectures",
+    "section": "Week 8",
+    "text": "Week 8"
+  },
+  {
+    "objectID": "lectures.html#mon-oct-12-no-class",
+    "href": "lectures.html#mon-oct-12-no-class",
+    "title": "Lectures",
+    "section": "Mon Oct 12 — No class",
+    "text": "Mon Oct 12 — No class\nNo meeting."
+  },
+  {
+    "objectID": "lectures.html#lecture-20-start",
+    "href": "lectures.html#lecture-20-start",
+    "title": "Lectures",
+    "section": "Wed Oct 14 — Transforming space, started",
+    "text": "Wed Oct 14 — Transforming space, started\nContinued Friday. Notes: Lecture 20. Objectives are on the Oct 9 Lecture 20 block."
+  },
+  {
+    "objectID": "lectures.html#fri-oct-16-transforming-space-finished-quiz-6-lab-1",
+    "href": "lectures.html#fri-oct-16-transforming-space-finished-quiz-6-lab-1",
+    "title": "Lectures",
+    "section": "Fri Oct 16 — Transforming space, finished + Quiz 6 + Lab 1",
+    "text": "Fri Oct 16 — Transforming space, finished + Quiz 6 + Lab 1\nLecture 20 · Quiz 6 · Lab 1\nQuiz 6 is matrices and \\(Ax\\) (Lectures 18–19), not transforms and not Lab 1. Transforms are on Quiz 7."
+  },
+  {
+    "objectID": "lectures.html#week-9",
+    "href": "lectures.html#week-9",
+    "title": "Lectures",
+    "section": "Week 9",
+    "text": "Week 9"
+  },
+  {
+    "objectID": "lectures.html#lecture-21",
+    "href": "lectures.html#lecture-21",
+    "title": "Lectures",
+    "section": "Mon Oct 19 — Systems, \\(Ax=b\\), and elimination",
+    "text": "Mon Oct 19 — Systems, \\(Ax=b\\), and elimination\nLecture 21 page\nReading: Boyd 8.3, plus Gaussian elimination (class notes) and Lachniet Ch. 2.\nOne meeting for the old systems lecture and the old elimination lecture.\nBy the end of class, you should be able to:\n\nTranslate equations into \\(Ax=b\\) and classify the system as square, overdetermined, or underdetermined.\nInterpret \\(Ax=b\\) as asking whether \\(b\\) is in the span of the columns, and anticipate no solution, one solution, or infinitely many.\nMatch each elementary row operation with its matrix, use those matrices to eliminate, and solve a small system by back substitution.\nExplain why those row operations preserve the solution set."
+  },
+  {
+    "objectID": "lectures.html#lecture-22",
+    "href": "lectures.html#lecture-22",
+    "title": "Lectures",
+    "section": "Wed Oct 21 — RREF and linear dynamical systems",
+    "text": "Wed Oct 21 — RREF and linear dynamical systems\nLecture 22 page\nReading: RREF (class notes), Lachniet Ch. 2, and Boyd 9.1–9.3.\nOne meeting for RREF and the first dynamics lecture. Iteration and long-run pattern names are Lecture 23 on Friday.\nBy the end of class, you should be able to:\n\nRead a reduced row echelon form: name pivot and free variables and write a parametric solution.\nTell inconsistent, unique, and infinitely many solutions apart from that form.\nWrite an evolving system as \\(x_{t+1}=Ax_t\\) and build the transition matrix from a flow description.\nCompute and interpret the next state or two."
+  },
+  {
+    "objectID": "lectures.html#week-10",
+    "href": "lectures.html#week-10",
+    "title": "Lectures",
+    "section": "Week 10",
+    "text": "Week 10"
+  },
+  {
+    "objectID": "lectures.html#mon-oct-26-lab-2-rref-catch-up",
+    "href": "lectures.html#mon-oct-26-lab-2-rref-catch-up",
+    "title": "Lectures",
+    "section": "Mon Oct 26 — Lab 2 / RREF catch-up",
+    "text": "Mon Oct 26 — Lab 2 / RREF catch-up\nContinuation of Lab 2 / RREF practice as needed."
+  },
+  {
+    "objectID": "lectures.html#lecture-23",
+    "href": "lectures.html#lecture-23",
+    "title": "Lectures",
+    "section": "Wed Oct 28 — From row operations to matrix products",
+    "text": "Wed Oct 28 — From row operations to matrix products\nLecture 23 page\nReading: Boyd 10.1; review RREF and one-step dynamics from Lecture 22.\nBuilds on elementary matrices (already used on augmented systems) and extends matrix–vector multiplication to matrix–matrix products, with a short dynamics bridge.\nBy the end of class, you should be able to:\n\nApply an elementary matrix to an augmented matrix and read the solution set (including a parametric form).\nClassify unique / none / infinitely many from RREF and write infinite families with a parameter \\(t\\).\nBuild a transition matrix from a two-compartment flow (rows = to, columns = from) and compute one step \\(x_1=Ax_0\\).\nExplain why two steps need \\(A(Ax_0)\\) / \\(A^2\\), and compute a small product \\(AB\\) by hand.\nGive an example with \\(AB\\neq BA\\), and compute \\(A^2\\) and a small power \\(A^n x\\)."
+  },
+  {
+    "objectID": "lectures.html#lab-3-friday",
+    "href": "lectures.html#lab-3-friday",
+    "title": "Lectures",
+    "section": "Fri Oct 30 — Quiz 8 + Lab 3",
+    "text": "Fri Oct 30 — Quiz 8 + Lab 3\nQuiz 8 · Lab 3\nReading: Lab 3; optional Boyd complexity remarks.\nFriday is not a numbered lecture. Quiz 8 is systems / elimination. Lab 3 carries cost / solve / powers syntax and a \\([A\\mid I]\\) peek toward Wednesday’s inverse.\nBy the end of Lab 3, you should be able to:\n\nDistinguish storage, processing work (operation count), and wall-clock time.\nCount ops on a small elimination and see the \\(O(n^3)\\) pattern.\nEnter \\(A,b\\), solve, check residual, and compute matrix powers in Octave/NumPy.\nPackage elimination as \\(A=LU\\) (first useful factorization; contrast with \\([A\\mid I]\\) for \\(A^{-1}\\)).\nPreview \\([A\\mid I]\\) toward Wednesday’s inverse."
+  },
+  {
+    "objectID": "lectures.html#week-11",
+    "href": "lectures.html#week-11",
+    "title": "Lectures",
+    "section": "Week 11",
+    "text": "Week 11"
+  },
+  {
+    "objectID": "lectures.html#mon-nov-2-lab-3-continued-not-a-numbered-lecture",
+    "href": "lectures.html#mon-nov-2-lab-3-continued-not-a-numbered-lecture",
+    "title": "Lectures",
+    "section": "Mon Nov 2 — Lab 3 continued (not a numbered lecture)",
+    "text": "Mon Nov 2 — Lab 3 continued (not a numbered lecture)\nLab 3\nMore work on Lab 3 (cost / LU / solve / \\([A\\mid I]\\) peek). No new lecture number today."
+  },
+  {
+    "objectID": "lectures.html#lecture-24",
+    "href": "lectures.html#lecture-24",
+    "title": "Lectures",
+    "section": "Wed Nov 4 — Inverses, rank, and solvability",
+    "text": "Wed Nov 4 — Inverses, rank, and solvability\nLecture 24 page\nReading: Boyd 11.1–11.3; class notes + selected Strang §3.5 (rank, \\(C(A)\\), \\(N(A)\\)); Lab 3 peek.\nWhy in this course: Inverse = undo map when \\(A\\) is square and full rank. \\(C(A)\\) / \\(N(A)\\) / rank = solvability and uniqueness language for general \\(A\\) (including rectangular / singular). Not a four-subspaces theory unit.\nBy the end of class, you should be able to:\n\nExplain why reducing \\([A\\mid I]\\) to \\([I\\mid B]\\) gives \\(B=A^{-1}\\), and use an inverse to solve \\(Ax=b\\).\nInterpret \\(C(A)\\) as possible outputs and \\(N(A)\\) as inputs sent to zero.\nFind rank from pivots and use \\(\\dim N(A)=n-\\operatorname{rank}(A)\\).\nExplain when \\(Ax=b\\) is solvable and when a solution is unique.\nDistinguish square invertibility from full column rank for a tall matrix."
+  },
+  {
+    "objectID": "lectures.html#lecture-25",
+    "href": "lectures.html#lecture-25",
+    "title": "Lectures",
+    "section": "Fri Nov 6 — Determinants, geometry, and invertibility + Quiz 9 + Lab 4",
+    "text": "Fri Nov 6 — Determinants, geometry, and invertibility + Quiz 9 + Lab 4\nLecture 25 page · Quiz 9 · Lab 4\nReading: Determinants (class notes); Lab 4 practices inverses / rank / determinants in software.\nQuiz 9 is Lecture 22 only (RREF / one-step dynamics), not today’s determinants and not Lab 4.\nBy the end of class, you should be able to:\n\nCompute determinants of \\(2\\times 2\\) and simple triangular matrices.\nInterpret determinant magnitude as area or volume scaling.\nConnect determinant zero with lost dimension and noninvertibility.\nRecognize the determinant of a triangular matrix from its diagonal.\nConnect determinants to the coming characteristic equation."
+  },
+  {
+    "objectID": "lectures.html#week-12",
+    "href": "lectures.html#week-12",
+    "title": "Lectures",
+    "section": "Week 12",
+    "text": "Week 12"
+  },
+  {
+    "objectID": "lectures.html#lecture-26",
+    "href": "lectures.html#lecture-26",
+    "title": "Lectures",
+    "section": "Mon Nov 9 — Midterm 2 review and synthesis",
+    "text": "Mon Nov 9 — Midterm 2 review and synthesis\nLecture 26 page\nReading: Unit II review\nFull review day.\nBy the end of class, you should be able to:\n\nConnect transformations, systems, dynamics, rank, inverses, and determinants.\nCompare hand and computational solution methods.\nInterpret software output instead of merely reporting it.\nSolve a new application requiring more than one concept."
+  },
+  {
+    "objectID": "lectures.html#wed-nov-11-veterans-day-no-class",
+    "href": "lectures.html#wed-nov-11-veterans-day-no-class",
+    "title": "Lectures",
+    "section": "Wed Nov 11 — Veterans Day — no class",
+    "text": "Wed Nov 11 — Veterans Day — no class"
+  },
+  {
+    "objectID": "lectures.html#lecture-27",
+    "href": "lectures.html#lecture-27",
+    "title": "Lectures",
+    "section": "Fri Nov 13 — Midterm 2",
+    "text": "Fri Nov 13 — Midterm 2\nLecture 27 page\nReading: Midterm 2 (in class)\nBy the end of class, you should be able to:\n\nAnalyze matrices as transformations and models.\nSolve and interpret systems.\nUse matrix products, powers, rank, inverses, and determinants appropriately.\nInterpret computational results in context."
+  },
+  {
+    "objectID": "lectures.html#week-13",
+    "href": "lectures.html#week-13",
+    "title": "Lectures",
+    "section": "Week 13",
+    "text": "Week 13"
+  },
+  {
+    "objectID": "lectures.html#mon-nov-16-determinants-review-no-new-numbered-lecture",
+    "href": "lectures.html#mon-nov-16-determinants-review-no-new-numbered-lecture",
+    "title": "Lectures",
+    "section": "Mon Nov 16 — Determinants review (no new numbered lecture)",
+    "text": "Mon Nov 16 — Determinants review (no new numbered lecture)\nIn-class determinants review after Midterm 2. Eigenpairs begin Wednesday.\nArc: Wed L28 name + find eigenpairs by hand (\\(2\\times 2\\), triangular \\(3\\times 3\\)) → Fri L29 + Lab 5 discover the long-run mix by iteration, then explain (\\(\\lambda=1\\) wins)."
+  },
+  {
+    "objectID": "lectures.html#lecture-28",
+    "href": "lectures.html#lecture-28",
+    "title": "Lectures",
+    "section": "Wed Nov 18 — Eigenpairs: geometry and the characteristic equation",
+    "text": "Wed Nov 18 — Eigenpairs: geometry and the characteristic equation\nLecture 28 page\nReading: Strang §6.1 — \\(Ax=\\lambda x\\) and \\(\\det(A-\\lambda I)=0\\).\nBy the end of class, you should be able to:\n\nExplain geometrically what makes \\(v\\) an eigenvector.\nVerify a proposed eigenpair by checking \\(Av=\\lambda v\\).\nDerive why eigenvalues solve \\(\\det(A-\\lambda I)=0\\) using invertibility / null space / determinants.\nFind eigenpairs of a \\(2\\times 2\\) matrix by a clear step-by-step process (easy factoring or quadratic).\nFind eigenvalues of a triangular \\(3\\times 3\\) by the diagonal-product shortcut."
+  },
+  {
+    "objectID": "lectures.html#lecture-29",
+    "href": "lectures.html#lecture-29",
+    "title": "Lectures",
+    "section": "Fri Nov 20 — Why did the system behave that way? + Quiz 10 + Lab 5",
+    "text": "Fri Nov 20 — Why did the system behave that way? + Quiz 10 + Lab 5\nLecture 29 page · Quiz 10 · Lab 5\nReading: Strang §6.1, Lab 5, and Lachniet Ch. 5 (eigenvalues/eigenvectors).\nNormal modes appear as an application demo (not a differential-equations course). Quiz 10 is Week 11 (inverses / rank / determinants), not today’s eigen lab.\nBy the end of class, you should be able to:\n\nCompute eigenvalues and eigenvectors of a general matrix with software.\nVerify \\(Av\\approx\\lambda v\\) numerically.\nUse dominant eigenbehavior to explain a simulated system.\nInterpret complex eigenvalues as rotation/oscillation behavior.\nExplore a symmetric-matrix or normal-mode example and observe orthogonal eigenvectors."
+  },
+  {
+    "objectID": "lectures.html#week-15",
+    "href": "lectures.html#week-15",
+    "title": "Lectures",
+    "section": "Week 15",
+    "text": "Week 15"
+  },
+  {
+    "objectID": "lectures.html#lecture-30",
+    "href": "lectures.html#lecture-30",
+    "title": "Lectures",
+    "section": "Mon Nov 30 — When \\(Ax=b\\) has no exact solution",
+    "text": "Mon Nov 30 — When \\(Ax=b\\) has no exact solution\nLecture 30 page\nReading: Boyd 12.1\nBy the end of class, you should be able to:\n\nRecognize an inconsistent overdetermined system.\nFormulate the least-squares objective \\(\\min_x \\lVert Ax-b\\rVert\\).\nInterpret \\(\\hat{b}=A\\hat{x}\\) as the orthogonal projection of \\(b\\) onto \\(C(A)\\).\nInterpret the residual as orthogonal to \\(C(A)\\) at a minimizer.\nDistinguish an exact solution from a best approximate solution."
+  },
+  {
+    "objectID": "lectures.html#lecture-31",
+    "href": "lectures.html#lecture-31",
+    "title": "Lectures",
+    "section": "Wed Dec 2 — Least squares, data fitting, and positive definiteness",
+    "text": "Wed Dec 2 — Least squares, data fitting, and positive definiteness\nLecture 31 page\nReading: Boyd 12.2–12.4 and 13.1, class notes on symmetric and positive-definite matrices, and Lachniet Ch. 2 (least-squares / data-fitting exercises).\nPositive definiteness is from Boyd and class notes. Friday is project launch with Lecture 32 (SVD) and Lab 6 (Fit and Compress); Quiz 11 is Week 13 (eigenvalues), not least squares.\nBy the end of class, you should be able to:\n\nCompute a least-squares solution with Octave or Python.\nPlot observed and fitted values.\nInterpret residuals and an RMS error in context.\nCheck the residual’s orthogonality to the columns of \\(A\\).\nEvaluate whether a fitted model is useful rather than merely reporting coefficients.\nSee basis choice (monomials vs truncated powers) as choosing columns of \\(A\\) / the model subspace.\nRecognize that \\(A^{\\mathsf{T}}A\\) is symmetric positive semidefinite, explain \\(x^{\\mathsf{T}}A^{\\mathsf{T}}Ax=\\lVert Ax\\rVert^2\\), and recognize that \\(A^{\\mathsf{T}}A\\) is positive definite when \\(A\\) has linearly independent columns."
+  },
+  {
+    "objectID": "lectures.html#lecture-32",
+    "href": "lectures.html#lecture-32",
+    "title": "Lectures",
+    "section": "Fri Dec 4 — SVD, Quiz 11, and project launch",
+    "text": "Fri Dec 4 — SVD, Quiz 11, and project launch\nLecture 32 page · Quiz 11 · Capstone / project launch\nReading: Selected slides from the Strang/MIT SVD slides (not all 17 pages), capstone launch, Lachniet Ch. 5 (SVD) and Ch. 7 (image compression). Same-day software: Lab 6 (Fit and Compress — LS + truncated SVD).\nQuiz 11 is Week 13 eigenvalues, not today’s SVD. The period is quiz + SVD + Lab 6 + project launch; the day title is project launch.\nBy the end of class, you should be able to:\n\nInterpret \\(A=U\\Sigma V^{\\mathsf{T}}\\) conceptually.\nConstruct a rank-\\(k\\) approximation computationally.\nCompare singular-value decay for an image/frame and a frame-difference matrix.\nEncode three frames either independently or as \\(F_1\\), \\(D_2\\), \\(D_3\\).\nCompare reconstruction error and storage for the two approaches.\nFormulate a capstone question involving accuracy, storage, runtime, and resource use."
+  },
+  {
+    "objectID": "lectures.html#week-16",
+    "href": "lectures.html#week-16",
+    "title": "Lectures",
+    "section": "Week 16",
+    "text": "Week 16"
+  },
+  {
+    "objectID": "lectures.html#lecture-33",
+    "href": "lectures.html#lecture-33",
+    "title": "Lectures",
+    "section": "Mon Dec 7 — Capstone studio",
+    "text": "Mon Dec 7 — Capstone studio\nLecture 33 page\nReading: Capstone (no new mathematics)\nBy the end of class, you should be able to:\n\nImplement and validate a low-rank computational strategy.\nMeasure approximation error, storage, and runtime.\nSeparate one-time factorization cost from repeated-use cost.\nCompare theoretical operation/storage counts with empirical measurements.\nDebug and refine an analysis collaboratively while retaining individual understanding."
+  },
+  {
+    "objectID": "lectures.html#lecture-34",
+    "href": "lectures.html#lecture-34",
+    "title": "Lectures",
+    "section": "Wed Dec 9 — Capstone presentations / gallery walk",
+    "text": "Wed Dec 9 — Capstone presentations / gallery walk\nLecture 34 page\nReading: Capstone presentations\nPair lightning talks or gallery walk.\nBy the end of class, you should be able to:\n\nExplain the problem and why SVD or another linear-algebra tool was appropriate.\nPresent quantitative evidence about accuracy and cost.\nDefend a choice of rank or representation.\nEvaluate classmates’ methods constructively.\nCommunicate the practical value and limitations of the result."
+  },
+  {
+    "objectID": "lectures.html#lecture-35",
+    "href": "lectures.html#lecture-35",
+    "title": "Lectures",
+    "section": "Fri Dec 11 — Cumulative final review",
+    "text": "Fri Dec 11 — Cumulative final review\nLecture 35 page\nReading: Cumulative review\nNo routine quiz or new content.\nBy the end of class, you should be able to:\n\nConnect vectors, systems, transformations, dynamics, eigenvectors, least squares, and SVD.\nSelect an appropriate method for a new situation.\nDecide what should be done by hand and what should be delegated to software.\nInterpret mathematical and computational results.\nCreate a targeted final-exam study plan."
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources",
+    "section": "",
+    "text": "Download this page as PDF\nDaily reading assignments are listed with each meeting on Lectures."
+  },
+  {
+    "objectID": "resources.html#python-google-colab",
+    "href": "resources.html#python-google-colab",
+    "title": "Resources",
+    "section": "Python / Google Colab",
+    "text": "Python / Google Colab\nIf you choose Python, use Google Colab for lab work (hosted Jupyter; no local install). Exercises appear on each lab hub next to the Octave versions.\n\n\n\nRole\nTool\nLink\n\n\n\n\nWhere we write and run Python\nGoogle Colab\ncolab.google\n\n\nOrganize and prepare tabular data\nPolars\nGetting started\n\n\nVectors, matrices, and linear algebra\nNumPy\nBeginner guide; later, linear algebra\n\n\nVisualize and communicate results\nPlotnine\nIntroductory guide\n\n\n\nPolars is for real tables: reading files, selecting columns, filtering, transforming, and handing numerical columns to NumPy. NumPy is for arrays, indexing, and later solve, eig, lstsq, svd, norms, and determinants. Plotnine is for scatterplots, line plots, fitted relationships, residual plots, clustering graphics, and other standard figures; it uses a grammar-of-graphics syntax and works directly with Polars DataFrames.\nAs with Lachniet, these pages support syntax. The lab hub and in-class one-pager are the assigned work."
+  },
+  {
+    "objectID": "license.html",
+    "href": "license.html",
+    "title": "License",
+    "section": "",
+    "text": "Unless otherwise noted, all materials on this website are licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.\n\n\nYou are free to:\n\nShare — copy and redistribute the material in any medium or format\nAdapt — remix, transform, and build upon the material\n\nUnder the following terms:\n\nAttribution — You must give appropriate credit to Dr. Rosanna Overholser, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.\nNonCommercial — You may not use the material for commercial purposes.\n\nNo additional restrictions — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.\n\n\n\nWhen using or adapting these materials, please provide attribution in the following format:\n\nThis work is based on materials by Dr. Rosanna Overholser for MATH 107: Introduction to Linear Algebra, licensed under CC BY-NC 4.0.\n\n\n\n\nThe page-banner photograph, Best of Humboldt, is by Cal Poly Humboldt on Flickr and is all rights reserved. It is not covered by the CC BY-NC license for these course materials.\n\n\n\nProgramming practice lists selected exercises from Jeffrey Lachniet, Introduction to GNU Octave (3rd ed., 2020), licensed CC BY-SA 4.0. Direct adaptations of that text must keep attribution and share-alike terms. Other remixed materials will be noted with their original source and license. When remixing these materials, you must comply with both this license and the original source license.\n\n\n\nIf you have questions about using these materials or need clarification on the license terms, please contact Dr. Rosanna Overholser at rho3@humboldt.edu."
+  },
+  {
+    "objectID": "license.html#creative-commons-attribution-noncommercial-4.0-international-cc-by-nc-4.0",
+    "href": "license.html#creative-commons-attribution-noncommercial-4.0-international-cc-by-nc-4.0",
+    "title": "License",
+    "section": "",
+    "text": "Unless otherwise noted, all materials on this website are licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.\n\n\nYou are free to:\n\nShare — copy and redistribute the material in any medium or format\nAdapt — remix, transform, and build upon the material\n\nUnder the following terms:\n\nAttribution — You must give appropriate credit to Dr. Rosanna Overholser, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.\nNonCommercial — You may not use the material for commercial purposes.\n\nNo additional restrictions — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.\n\n\n\nWhen using or adapting these materials, please provide attribution in the following format:\n\nThis work is based on materials by Dr. Rosanna Overholser for MATH 107: Introduction to Linear Algebra, licensed under CC BY-NC 4.0.\n\n\n\n\nThe page-banner photograph, Best of Humboldt, is by Cal Poly Humboldt on Flickr and is all rights reserved. It is not covered by the CC BY-NC license for these course materials.\n\n\n\nProgramming practice lists selected exercises from Jeffrey Lachniet, Introduction to GNU Octave (3rd ed., 2020), licensed CC BY-SA 4.0. Direct adaptations of that text must keep attribution and share-alike terms. Other remixed materials will be noted with their original source and license. When remixing these materials, you must comply with both this license and the original source license.\n\n\n\nIf you have questions about using these materials or need clarification on the license terms, please contact Dr. Rosanna Overholser at rho3@humboldt.edu."
   }
 ]
