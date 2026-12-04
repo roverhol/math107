@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>lab-06 – MATH 107 - Introduction to Linear Algebra</title>
+<title>Lab 6 — Line Fitting, Least Squares, and the Pseudoinverse – MATH 107 - Introduction to Linear Algebra</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-166690b9c768161ed89deb9505a7d440.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-50eb5b89b0de81519140945548e2bba6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -153,9 +153,17 @@ window.Quarto = {
    
   <ul>
   <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives">Learning objectives</a></li>
-  <li><a href="#math-connections" id="toc-math-connections" class="nav-link" data-scroll-target="#math-connections">Math connections</a></li>
   <li><a href="#key-syntax-this-lab" id="toc-key-syntax-this-lab" class="nav-link" data-scroll-target="#key-syntax-this-lab">Key syntax (this lab)</a></li>
-  <li><a href="#ops-strip" id="toc-ops-strip" class="nav-link" data-scroll-target="#ops-strip">Ops strip</a></li>
+  <li><a href="#part-1-review-two-points-one-exact-line-x-a-1b" id="toc-part-1-review-two-points-one-exact-line-x-a-1b" class="nav-link" data-scroll-target="#part-1-review-two-points-one-exact-line-x-a-1b">Part 1 — Review: Two points, one exact line (<span class="math inline">\(x = A^{-1}b\)</span>)</a>
+  <ul class="collapse">
+  <li><a href="#column-space-view-of-the-same-problem" id="toc-column-space-view-of-the-same-problem" class="nav-link" data-scroll-target="#column-space-view-of-the-same-problem">Column-space view of the same problem</a></li>
+  </ul></li>
+  <li><a href="#part-2-three-points-no-exact-line-least-squares-hatx-amathsfta-1amathsftb" id="toc-part-2-three-points-no-exact-line-least-squares-hatx-amathsfta-1amathsftb" class="nav-link" data-scroll-target="#part-2-three-points-no-exact-line-least-squares-hatx-amathsfta-1amathsftb">Part 2 — Three points, no exact line: Least squares (<span class="math inline">\(\hat{x} = (A^{\mathsf{T}}A)^{-1}A^{\mathsf{T}}b\)</span>)</a></li>
+  <li><a href="#part-3-dependent-columns-pseudoinverse-and-svd-hatx-a-b" id="toc-part-3-dependent-columns-pseudoinverse-and-svd-hatx-a-b" class="nav-link" data-scroll-target="#part-3-dependent-columns-pseudoinverse-and-svd-hatx-a-b">Part 3 — Dependent columns: Pseudoinverse and SVD (<span class="math inline">\(\hat{x} = A^+ b\)</span>)</a>
+  <ul class="collapse">
+  <li><a href="#the-idea-svd-and-the-pseudoinverse-a" id="toc-the-idea-svd-and-the-pseudoinverse-a" class="nav-link" data-scroll-target="#the-idea-svd-and-the-pseudoinverse-a">The idea: SVD and the pseudoinverse <span class="math inline">\(A^+\)</span></a></li>
+  </ul></li>
+  <li><a href="#one-pager" id="toc-one-pager" class="nav-link" data-scroll-target="#one-pager">One-pager</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="lab-06.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
 </nav>
@@ -168,8 +176,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Lab 6 — Fit and Compress</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-<p class="subtitle lead">Friday, December 4 (~20 min)</p>
+<div class="quarto-title-block"><div><h1 class="title">Lab 6 — Line Fitting, Least Squares, and the Pseudoinverse</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">Friday, December 4</p>
 </div>
 
 
@@ -181,7 +189,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">2026-10-29</p>
+      <p class="date-modified">December 4, 2026</p>
     </div>
   </div>
     
@@ -193,62 +201,199 @@ window.Quarto = {
 
 
 <p><a href="lab-06.pdf">Download PDF</a></p>
-<p>Last updated: October 29, 2026.</p>
-<p>Friday, December 4 is <strong>project launch</strong> (<a href="../projects/capstone.html">capstone</a>) with <a href="../lectures/lecture-33.html">Lecture 33</a> (SVD) and <a href="../quizzes/quiz-11.html">Quiz 11</a>. This lab is the same-day LS + truncated-SVD software warm-up — fine to meet SVD in lecture and practice it here. Quiz 11 is Week 13 eigenvalues — <strong>not</strong> this lab.</p>
-<p><strong>Credit:</strong> Lab points are for effort in class, not for a Canvas file upload. Preview the <a href="../labs/lab-06-ticket.html">one-pager</a>; write on the hard copy handed out in class.</p>
+<p>Last updated: December 4, 2026.</p>
+<p>This lab is a brief conceptual and software introduction to <strong>line fitting via least squares</strong> and <strong>SVD / the pseudoinverse</strong>, using the minimum syntax needed in Octave or Python. Some sketches are drawn by hand on the page rather than plotted by code.</p>
+<p><strong>Credit:</strong> Lab points are for effort, not for a Canvas file upload. Preview the <a href="../labs/lab-06-ticket.html">one-pager</a>; write on the hard copy handed out in class.</p>
 <section id="learning-objectives" class="level2">
 <h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
 <ol type="1">
-<li>Solve a small least-squares / fit problem in software.</li>
-<li>Run a truncated SVD on a small matrix and rebuild a rank-<span class="math inline">\(k\)</span> approximation.</li>
-<li>Compute residual size and storage count <span class="math inline">\(k(m+n+1)\)</span> for two values of <span class="math inline">\(k\)</span>.</li>
+<li>Set up a line-fitting problem as <span class="math inline">\(Ax = b\)</span> and solve three progressively harder cases:
+<ul>
+<li><strong>Exact (square, independent columns):</strong> <span class="math inline">\(x = A^{-1}b\)</span>, residual <span class="math inline">\(r = Ax - b = 0\)</span>.</li>
+<li><strong>Overdetermined (tall, independent columns):</strong> <span class="math inline">\(\hat{x} = (A^{\mathsf{T}}A)^{-1}A^{\mathsf{T}}b\)</span>, residual <span class="math inline">\(r = A\hat{x} - b\)</span> small (minimized).</li>
+<li><strong>Dependent columns:</strong> <span class="math inline">\(\hat{x} = A^+ b\)</span> via the <strong>pseudoinverse</strong> (built from the <strong>SVD</strong>).</li>
+</ul></li>
+<li>Connect the <strong>data-space</strong> picture (points and a line) to the <strong>column-space</strong> picture (<span class="math inline">\(C(A)\)</span>, <span class="math inline">\(b\)</span>, and the right-angle projection).</li>
+<li>Compute the pseudoinverse <span class="math inline">\(A^+\)</span> and the SVD of <span class="math inline">\(A\)</span> in Octave or Python.</li>
 </ol>
-</section>
-<section id="math-connections" class="level2">
-<h2 class="anchored" data-anchor-id="math-connections">Math connections</h2>
-<p>Least squares (<a href="../lectures/lecture-31.html">Lectures 38</a>–<a href="../lectures/lecture-32.html">39</a>); SVD and the orthonormal / LS bridge (<a href="../lectures/lecture-33.html">Lecture 33</a>); warm-up for the image-compression capstone.</p>
 </section>
 <section id="key-syntax-this-lab" class="level2">
 <h2 class="anchored" data-anchor-id="key-syntax-this-lab">Key syntax (this lab)</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 27%">
-<col style="width: 36%">
-<col style="width: 36%">
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 68%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Task</th>
 <th>Octave</th>
-<th>Python</th>
+<th>Python (<code>import numpy as np</code>)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Least squares</td>
-<td><code>A\b</code> (overdetermined)</td>
-<td><code>np.linalg.lstsq(A,b,rcond=None)</code></td>
+<td>Transpose</td>
+<td><code>A'</code></td>
+<td><code>A.T</code></td>
 </tr>
 <tr class="even">
-<td>Full SVD</td>
-<td><code>[U,S,V]=svd(A)</code></td>
-<td><code>U,s,Vt=np.linalg.svd(A,full_matrices=False)</code></td>
+<td>Inverse solve (<span class="math inline">\(A^{-1}b\)</span>)</td>
+<td><code>inv(A)*b</code></td>
+<td><code>np.linalg.inv(A) @ b</code></td>
 </tr>
 <tr class="odd">
-<td>Rank-<span class="math inline">\(k\)</span> rebuild</td>
-<td><code>U(:,1:k)*S(1:k,1:k)*V(:,1:k)'</code></td>
-<td><code>U[:,:k] @ np.diag(s[:k]) @ Vt[:k,:]</code></td>
+<td>Normal equations <span class="math inline">\((A^{\mathsf{T}}A)^{-1}A^{\mathsf{T}}b\)</span></td>
+<td><code>inv(A'*A)*A'*b</code></td>
+<td><code>np.linalg.inv(A.T @ A) @ A.T @ b</code></td>
 </tr>
 <tr class="even">
-<td>Frobenius norm</td>
-<td><code>norm(A-Ak,'fro')</code></td>
-<td><code>np.linalg.norm(A-Ak,'fro')</code></td>
+<td>Residual <span class="math inline">\(r = Ax - b\)</span></td>
+<td><code>r = A*x - b</code></td>
+<td><code>r = A @ x - b</code></td>
+</tr>
+<tr class="odd">
+<td>Pseudoinverse solve (<span class="math inline">\(A^+b\)</span>)</td>
+<td><code>pinv(A)*b</code></td>
+<td><code>np.linalg.pinv(A) @ b</code></td>
+</tr>
+<tr class="even">
+<td>SVD</td>
+<td><code>[U, S, V] = svd(A)</code></td>
+<td><code>U, s, Vt = np.linalg.svd(A)</code></td>
 </tr>
 </tbody>
 </table>
+<hr>
 </section>
-<section id="ops-strip" class="level2">
-<h2 class="anchored" data-anchor-id="ops-strip">Ops strip</h2>
+<section id="part-1-review-two-points-one-exact-line-x-a-1b" class="level2">
+<h2 class="anchored" data-anchor-id="part-1-review-two-points-one-exact-line-x-a-1b">Part 1 — Review: Two points, one exact line (<span class="math inline">\(x = A^{-1}b\)</span>)</h2>
+<p>Start with two data points in the <span class="math inline">\((t, y)\)</span>-plane: <span class="math inline">\((-3, -4)\)</span> and <span class="math inline">\((3, 2)\)</span>.</p>
+<p>We want a line <span class="math inline">\(y = c + mt\)</span> passing through both points. Plugging each point into <span class="math inline">\(y = c + mt\)</span> gives two equations in the unknown vector <span class="math inline">\(x = \begin{bmatrix} c \\ m \end{bmatrix}\)</span>: <span class="math display">\[
+\begin{aligned}
+1\cdot c + (-3)\cdot m &amp;= -4 \\
+1\cdot c + 3\cdot m &amp;= 2
+\end{aligned}
+\qquad\Longleftrightarrow\qquad
+\underbrace{\begin{bmatrix} 1 &amp; -3 \\ 1 &amp; 3 \end{bmatrix}}_{A}
+\underbrace{\begin{bmatrix} c \\ m \end{bmatrix}}_{x}
+=
+\underbrace{\begin{bmatrix} -4 \\ 2 \end{bmatrix}}_{b}.
+\]</span> Here <span class="math inline">\(A\)</span> holds the <span class="math inline">\(1\)</span>’s and <span class="math inline">\(t\)</span>-values, <span class="math inline">\(x\)</span> holds the intercept <span class="math inline">\(c\)</span> and slope <span class="math inline">\(m\)</span>, and <span class="math inline">\(b\)</span> holds the <span class="math inline">\(y\)</span>-values.</p>
+<p><strong>Sketch 1 (data space).</strong> Plot the two points <span class="math inline">\((-3, -4)\)</span> and <span class="math inline">\((3, 2)\)</span> below. (Leave room to add the line once we solve for <span class="math inline">\(c\)</span> and <span class="math inline">\(m\)</span>.)</p>
+<p><strong>C6.1 (review).</strong> Because <span class="math inline">\(A\)</span> is square (<span class="math inline">\(2\times 2\)</span>) with linearly independent columns, <span class="math inline">\(A^{-1}\)</span> exists and <span class="math inline">\(b\)</span> is in the column space <span class="math inline">\(C(A)\)</span>. Compute <span class="math inline">\(x = A^{-1}b\)</span> and check the residual <span class="math inline">\(r = Ax - b\)</span>. Then add the line <span class="math inline">\(y = c + mt\)</span> to Sketch 1 above.</p>
+<p><strong>Octave:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode octave code-with-copy"><code class="sourceCode octave"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> [<span class="fl">1</span> <span class="op">-</span><span class="fl">3</span><span class="op">;</span> <span class="fl">1</span> <span class="fl">3</span>]<span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> [<span class="op">-</span><span class="fl">4</span><span class="op">;</span> <span class="fl">2</span>]<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="fu">inv</span>(A) <span class="op">*</span> b</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> A <span class="op">*</span> x <span class="op">-</span> b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Python:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">1.0</span>, <span class="op">-</span><span class="fl">3.0</span>],</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">1.0</span>,  <span class="fl">3.0</span>]])</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="op">-</span><span class="fl">4.0</span>, <span class="fl">2.0</span>])</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linalg.inv(A) <span class="op">@</span> b</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> A <span class="op">@</span> x <span class="op">-</span> b</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"x ="</span>, x)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"r ="</span>, r)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Expected:</strong> <span class="math inline">\(x = \begin{bmatrix} -1 \\ 1 \end{bmatrix}\)</span> (line <span class="math inline">\(y = -1 + t\)</span>) and <span class="math inline">\(r = \begin{bmatrix} 0 \\ 0 \end{bmatrix}\)</span>.</p>
+<section id="column-space-view-of-the-same-problem" class="level3">
+<h3 class="anchored" data-anchor-id="column-space-view-of-the-same-problem">Column-space view of the same problem</h3>
+<p>Now view <span class="math inline">\(Ax = b\)</span> in <strong>column space</strong>: <span class="math inline">\(Ax = c\,a_1 + m\,a_2\)</span> is a linear combination of the columns of <span class="math inline">\(A\)</span>, where <span class="math inline">\(a_1 = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span> and <span class="math inline">\(a_2 = \begin{bmatrix} -3 \\ 3 \end{bmatrix}\)</span>. Because <span class="math inline">\(a_1\)</span> and <span class="math inline">\(a_2\)</span> are independent in <span class="math inline">\(\mathbb{R}^2\)</span>, <span class="math inline">\(C(A)\)</span> is all of <span class="math inline">\(\mathbb{R}^2\)</span>, and <span class="math inline">\(x = (-1, 1)\)</span> gives the exact recipe to reach <span class="math inline">\(b\)</span>: <span class="math inline">\(b = (-1)a_1 + (1)a_2\)</span>.</p>
+<p><strong>Sketch 2 (column space in <span class="math inline">\(\mathbb{R}^2\)</span>).</strong> Draw the column vectors <span class="math inline">\(a_1\)</span>, <span class="math inline">\(a_2\)</span> (and a representative line of combinations), mark the point/arrow <span class="math inline">\(b = (-4, 2)\)</span>, and label how <span class="math inline">\(x = (-1, 1)\)</span> builds <span class="math inline">\(b\)</span> from <span class="math inline">\(a_1\)</span> and <span class="math inline">\(a_2\)</span>.</p>
+<hr>
+</section>
+</section>
+<section id="part-2-three-points-no-exact-line-least-squares-hatx-amathsfta-1amathsftb" class="level2">
+<h2 class="anchored" data-anchor-id="part-2-three-points-no-exact-line-least-squares-hatx-amathsfta-1amathsftb">Part 2 — Three points, no exact line: Least squares (<span class="math inline">\(\hat{x} = (A^{\mathsf{T}}A)^{-1}A^{\mathsf{T}}b\)</span>)</h2>
+<p>Now add a third point that is slightly off the line <span class="math inline">\(y = -1 + t\)</span>: take <span class="math inline">\((0, 1)\)</span>.</p>
+<p><strong>Sketch 3 (data space).</strong> Plot all three points <span class="math inline">\((-3, -4)\)</span>, <span class="math inline">\((3, 2)\)</span>, and <span class="math inline">\((0, 1)\)</span> below. Notice they do <strong>not</strong> lie on a single line.</p>
+<p>Adding this third point adds a third row to <span class="math inline">\(Ax = b\)</span>: <span class="math display">\[
+A = \begin{bmatrix} 1 &amp; -3 \\ 1 &amp; 3 \\ 1 &amp; 0 \end{bmatrix}, \qquad
+x = \begin{bmatrix} c \\ m \end{bmatrix}, \qquad
+b = \begin{bmatrix} -4 \\ 2 \\ 1 \end{bmatrix}.
+\]</span></p>
+<p><strong>Why can’t we use <code>inv(A)</code>?</strong> First, <span class="math inline">\(A\)</span> is <span class="math inline">\(3\times 2\)</span> — <strong>not square</strong>, so <span class="math inline">\(A^{-1}\)</span> does not exist. Second, <span class="math inline">\(b\)</span> is no longer in <span class="math inline">\(C(A)\)</span>, so <span class="math inline">\(Ax = b\)</span> has no exact solution.</p>
+<p><strong>The normal-equations trick:</strong> Multiply both sides on the left by <span class="math inline">\(A^{\mathsf{T}}\)</span> to make a <strong>square</strong> (<span class="math inline">\(2\times 2\)</span>) matrix <span class="math inline">\(A^{\mathsf{T}}A\)</span>: <span class="math display">\[
+A^{\mathsf{T}}A\,\hat{x} = A^{\mathsf{T}}b
+\qquad\Longrightarrow\qquad
+\hat{x} = (A^{\mathsf{T}}A)^{-1}A^{\mathsf{T}}b.
+\]</span> This works <strong>only when <span class="math inline">\(A^{\mathsf{T}}A\)</span> is invertible</strong> — which happens if and only if the <strong>columns of <span class="math inline">\(A\)</span> are linearly independent</strong>.</p>
+<p><strong>What does <span class="math inline">\(\hat{x}\)</span> do?</strong> It turns out <span class="math inline">\(\hat{x}\)</span> minimizes the sum of squared residuals <span class="math inline">\(\|r\|^2 = \|A\hat{x} - b\|^2\)</span> (take <strong>STAT 333</strong> to see the full derivation!). Geometrically, <span class="math inline">\(\hat{b} = A\hat{x}\)</span> is the <strong>closest point in <span class="math inline">\(C(A)\)</span> to <span class="math inline">\(b\)</span></strong>, so the residual <span class="math inline">\(r = A\hat{x} - b\)</span> meets <span class="math inline">\(C(A)\)</span> at a <strong>right angle</strong>.</p>
+<p><strong>Sketch 4 (column-space right-triangle cartoon).</strong> Draw <span class="math inline">\(C(A)\)</span> as a line (or plane) through the origin, put <span class="math inline">\(b\)</span> off <span class="math inline">\(C(A)\)</span>, drop the perpendicular to <span class="math inline">\(\hat{b} = A\hat{x}\)</span>, and label the right angle and residual <span class="math inline">\(r = A\hat{x} - b\)</span>.</p>
+<p><strong>C6.2 (least squares).</strong> Compute <span class="math inline">\(\hat{x} = (A^{\mathsf{T}}A)^{-1}A^{\mathsf{T}}b\)</span> and the residual <span class="math inline">\(r = A\hat{x} - b\)</span> in Octave or Python. Add the fitted line to Sketch 3.</p>
+<p><strong>Octave:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode octave code-with-copy"><code class="sourceCode octave"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> [<span class="fl">1</span> <span class="op">-</span><span class="fl">3</span><span class="op">;</span> <span class="fl">1</span> <span class="fl">3</span><span class="op">;</span> <span class="fl">1</span> <span class="fl">0</span>]<span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> [<span class="op">-</span><span class="fl">4</span><span class="op">;</span> <span class="fl">2</span><span class="op">;</span> <span class="fl">1</span>]<span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>xhat <span class="op">=</span> <span class="fu">inv</span>(A<span class="op">'</span> <span class="op">*</span> A) <span class="op">*</span> A<span class="op">'</span> <span class="op">*</span> b</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> A <span class="op">*</span> xhat <span class="op">-</span> b</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">norm</span>(r)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Python:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">1.0</span>, <span class="op">-</span><span class="fl">3.0</span>],</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">1.0</span>,  <span class="fl">3.0</span>],</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">1.0</span>,  <span class="fl">0.0</span>]])</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="op">-</span><span class="fl">4.0</span>, <span class="fl">2.0</span>, <span class="fl">1.0</span>])</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>xhat <span class="op">=</span> np.linalg.inv(A.T <span class="op">@</span> A) <span class="op">@</span> A.T <span class="op">@</span> b</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> A <span class="op">@</span> xhat <span class="op">-</span> b</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"xhat ="</span>, xhat)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"r ="</span>, r, <span class="st">"  ||r|| ="</span>, np.linalg.norm(r))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Expected:</strong> <span class="math inline">\(\hat{x} = \begin{bmatrix} -1/3 \\ 1 \end{bmatrix} \approx \begin{bmatrix} -0.333 \\ 1 \end{bmatrix}\)</span>, <span class="math inline">\(r = \begin{bmatrix} 2/3 \\ 2/3 \\ -4/3 \end{bmatrix}\)</span>, <span class="math inline">\(\|r\| \approx 1.633\)</span>.</p>
+<hr>
+</section>
+<section id="part-3-dependent-columns-pseudoinverse-and-svd-hatx-a-b" class="level2">
+<h2 class="anchored" data-anchor-id="part-3-dependent-columns-pseudoinverse-and-svd-hatx-a-b">Part 3 — Dependent columns: Pseudoinverse and SVD (<span class="math inline">\(\hat{x} = A^+ b\)</span>)</h2>
+<p>What if the <strong>columns of <span class="math inline">\(A\)</span> are not linearly independent</strong>?</p>
+<p>Consider two measurements taken at the same <span class="math inline">\(t = 3\)</span>: <span class="math inline">\((3, 4)\)</span> and <span class="math inline">\((3, 2)\)</span>.</p>
+<p><strong>Sketch 5 (data space).</strong> Plot the two points <span class="math inline">\((3, 4)\)</span> and <span class="math inline">\((3, 2)\)</span> below. Notice they lie on a vertical line <span class="math inline">\(t = 3\)</span> — no single function <span class="math inline">\(y = c + mt\)</span> can pass through both, and infinitely many lines pass through the midpoint <span class="math inline">\((3, 3)\)</span>!</p>
+<p>Setting up <span class="math inline">\(Ax = b\)</span> gives a <span class="math inline">\(2\times 2\)</span> matrix whose second column is <span class="math inline">\(3\times\)</span> the first column: <span class="math display">\[
+A = \begin{bmatrix} 1 &amp; 3 \\ 1 &amp; 3 \end{bmatrix}, \qquad
+x = \begin{bmatrix} c \\ m \end{bmatrix}, \qquad
+b = \begin{bmatrix} 4 \\ 2 \end{bmatrix}.
+\]</span></p>
+<p>Because both columns are multiples of <span class="math inline">\(\begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span>, the column space <span class="math inline">\(C(A)\)</span> is literally the <strong>diagonal line</strong> <span class="math inline">\(y_1 = y_2\)</span> in <span class="math inline">\(\mathbb{R}^2\)</span>, and <span class="math inline">\(b = (4, 2)\)</span> lies <strong>off</strong> that line.</p>
+<p><strong>Sketch 6 (exact column-space picture in <span class="math inline">\(\mathbb{R}^2\)</span>).</strong> Draw the diagonal line <span class="math inline">\(C(A)\)</span> (<span class="math inline">\(y_1 = y_2\)</span>), mark the point/arrow <span class="math inline">\(b = (4, 2)\)</span>, and drop the perpendicular from <span class="math inline">\(b\)</span> to <span class="math inline">\(C(A)\)</span> to find the closest point <span class="math inline">\(\hat{b} = (3, 3)\)</span>. Label the right angle and the residual <span class="math inline">\(r = \hat{b} - b = (-1, 1)\)</span>.</p>
+<p><strong>C6.3a (watch normal equations fail).</strong> Try computing <code>inv(A'*A)*A'*b</code> (Octave) or <code>np.linalg.inv(A.T @ A) @ A.T @ b</code> (Python) for this <span class="math inline">\(A\)</span> and <span class="math inline">\(b\)</span>. Record the warning or error you get — <span class="math inline">\(A^{\mathsf{T}}A\)</span> is <strong>singular</strong> (not invertible) because the columns of <span class="math inline">\(A\)</span> are dependent.</p>
+<section id="the-idea-svd-and-the-pseudoinverse-a" class="level3">
+<h3 class="anchored" data-anchor-id="the-idea-svd-and-the-pseudoinverse-a">The idea: SVD and the pseudoinverse <span class="math inline">\(A^+\)</span></h3>
+<p>Even when the columns of <span class="math inline">\(A\)</span> are dependent, there is still a unique <strong>closest point</strong> <span class="math inline">\(\hat{b} \in C(A)\)</span> found by dropping the right-angle perpendicular from <span class="math inline">\(b\)</span> to <span class="math inline">\(C(A)\)</span> (just like in Sketch 6).</p>
+<p>To compute a clean solution <span class="math inline">\(\hat{x}\)</span> without inverting <span class="math inline">\(A^{\mathsf{T}}A\)</span>, we use the <strong>Singular Value Decomposition (SVD)</strong>: <span class="math display">\[
+A = U \Sigma V^{\mathsf{T}},
+\]</span> where <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> have orthonormal columns and <span class="math inline">\(\Sigma\)</span> is diagonal with <strong>singular values</strong> <span class="math inline">\(\sigma_1 \ge \sigma_2 \ge \dots \ge 0\)</span>. Dependent columns show up as a <strong>zero singular value</strong> (<span class="math inline">\(\sigma_i = 0\)</span>).</p>
+<p>The <strong>pseudoinverse</strong> <span class="math inline">\(A^+\)</span> simply reciprocates every <strong>nonzero</strong> singular value and leaves the zeros as zero: <span class="math display">\[
+A^+ = V \Sigma^+ U^{\mathsf{T}}, \qquad \hat{x} = A^+ b.
+\]</span> It works for <strong>any</strong> matrix <span class="math inline">\(A\)</span> (square, tall, wide, independent or dependent columns) and always picks the shortest vector <span class="math inline">\(\hat{x}\)</span> that hits the closest point <span class="math inline">\(\hat{b} \in C(A)\)</span>.</p>
+<p><strong>C6.3b (pseudoinverse).</strong> Compute <span class="math inline">\(\hat{x} = A^+ b\)</span> and the residual <span class="math inline">\(r = A\hat{x} - b\)</span>.</p>
+<p><strong>Octave:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode octave code-with-copy"><code class="sourceCode octave"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> [<span class="fl">1</span> <span class="fl">3</span><span class="op">;</span> <span class="fl">1</span> <span class="fl">3</span>]<span class="op">;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> [<span class="fl">4</span><span class="op">;</span> <span class="fl">2</span>]<span class="op">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>xhat <span class="op">=</span> <span class="fu">pinv</span>(A) <span class="op">*</span> b</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> A <span class="op">*</span> xhat <span class="op">-</span> b</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">norm</span>(r)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Python:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">1.0</span>, <span class="fl">3.0</span>],</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">1.0</span>, <span class="fl">3.0</span>]])</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">4.0</span>, <span class="fl">2.0</span>])</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>xhat <span class="op">=</span> np.linalg.pinv(A) <span class="op">@</span> b</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> A <span class="op">@</span> xhat <span class="op">-</span> b</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"xhat ="</span>, xhat)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"r ="</span>, r, <span class="st">"  ||r|| ="</span>, np.linalg.norm(r))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Expected:</strong> <span class="math inline">\(\hat{x} = \begin{bmatrix} 0.3 \\ 0.9 \end{bmatrix}\)</span> (checks <span class="math inline">\(c + 3m = 3\)</span>, so <span class="math inline">\(A\hat{x} = \begin{bmatrix} 3 \\ 3 \end{bmatrix} = \hat{b}\)</span>), <span class="math inline">\(r = \begin{bmatrix} -1 \\ 1 \end{bmatrix}\)</span>, <span class="math inline">\(\|r\| = \sqrt{2} \approx 1.414\)</span>.</p>
+<p><strong>C6.4 (SVD).</strong> Compute the SVD of this same <span class="math inline">\(A\)</span> and inspect the singular values. Notice that <span class="math inline">\(\sigma_2 = 0\)</span> confirms the columns of <span class="math inline">\(A\)</span> are dependent.</p>
+<p><strong>Octave:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode octave code-with-copy"><code class="sourceCode octave"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>[U<span class="op">,</span> S<span class="op">,</span> V] <span class="op">=</span> <span class="fu">svd</span>(A)<span class="op">;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">diag</span>(S)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Python:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>U, s, Vt <span class="op">=</span> np.linalg.svd(A)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"singular values ="</span>, s)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Expected:</strong> singular values <span class="math inline">\(\sigma_1 = \sqrt{20} \approx 4.472\)</span> and <span class="math inline">\(\sigma_2 = 0\)</span> (up to floating-point noise like <code>1e-16</code>).</p>
+<hr>
+</section>
+</section>
+<section id="one-pager" class="level2">
+<h2 class="anchored" data-anchor-id="one-pager">One-pager</h2>
+<p>Preview the <a href="../labs/lab-06-ticket.html">Lab 6 ticket</a>; write on the hard copy in class.</p>
 
 
 <!-- -->
@@ -712,83 +857,256 @@ window.Quarto = {
     }
   });
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Lab 6 — Fit and Compress"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Friday, December 4 (~20 min)"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">date-modified:</span><span class="co"> 2026-10-29</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf: default</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>::: {.content-visible unless-format="pdf"}</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Download PDF</span><span class="co">](lab-06.pdf)</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>Last updated: October 29, 2026.</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>Friday, December 4 is **project launch** ([capstone](../projects/capstone.qmd)) with [Lecture 33](../lectures/lecture-33.qmd) (SVD) and [Quiz 11](../quizzes/quiz-11.qmd). This lab is the same-day LS + truncated-SVD software warm-up — fine to meet SVD in lecture and practice it here. Quiz 11 is Week 13 eigenvalues — **not** this lab.</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>**Credit:** Lab points are for effort in class, not for a Canvas file upload. Preview the <span class="co">[</span><span class="ot">one-pager</span><span class="co">](lab-06-ticket.qmd)</span>; write on the hard copy handed out in class.</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## Learning objectives</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Solve a small least-squares / fit problem in software.</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Run a truncated SVD on a small matrix and rebuild a rank-$k$ approximation.</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Compute residual size and storage count $k(m+n+1)$ for two values of $k$.</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="fu">## Math connections</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>Least squares (<span class="co">[</span><span class="ot">Lectures 38</span><span class="co">](../lectures/lecture-31.qmd)</span>–<span class="co">[</span><span class="ot">39</span><span class="co">](../lectures/lecture-32.qmd)</span>); SVD and the orthonormal / LS bridge (<span class="co">[</span><span class="ot">Lecture 33</span><span class="co">](../lectures/lecture-33.qmd)</span>); warm-up for the image-compression capstone.</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## Key syntax (this lab)</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Task <span class="pp">|</span> Octave <span class="pp">|</span> Python <span class="pp">|</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|--------|--------|</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Least squares <span class="pp">|</span> <span class="in">`A\b`</span> (overdetermined) <span class="pp">|</span> <span class="in">`np.linalg.lstsq(A,b,rcond=None)`</span> <span class="pp">|</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Full SVD <span class="pp">|</span> <span class="in">`[U,S,V]=svd(A)`</span> <span class="pp">|</span> <span class="in">`U,s,Vt=np.linalg.svd(A,full_matrices=False)`</span> <span class="pp">|</span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Rank-$k$ rebuild <span class="pp">|</span> <span class="in">`U(:,1:k)*S(1:k,1:k)*V(:,1:k)'`</span> <span class="pp">|</span> <span class="in">`U[:,:k] @ np.diag(s[:k]) @ Vt[:k,:]`</span> <span class="pp">|</span></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Frobenius norm <span class="pp">|</span> <span class="in">`norm(A-Ak,'fro')`</span> <span class="pp">|</span> <span class="in">`np.linalg.norm(A-Ak,'fro')`</span> <span class="pp">|</span></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="fu">## Ops strip</span></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>Fit a line $y\approx c_1+c_2 t$ to points $(t,y)=(0,1)$, $(1,2)$, $(2,2)$.</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>**C6.0.** Build $A=\begin{bmatrix}1&amp;0<span class="sc">\\</span>1&amp;1<span class="sc">\\</span>1&amp;2\end{bmatrix}$ and $b=(1,2,2)$. Solve for $\hat c$ with least squares (<span class="in">`A\b`</span> / <span class="in">`lstsq`</span>). Print $\hat c$ and the residual $<span class="sc">\|</span>A\hat c-b<span class="sc">\|</span>$.</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>**Expected:** $\hat c=(7/6,1/2)$ (about $(1.167,0.5)$); residual about $0.408$.</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>**C6.0b (bridge).** Compute the SVD of this same $A$. Spot-check that the first two left singular vectors (columns of $U$) look orthonormal: products $\approx 0$ off-diagonal, norms $\approx 1$ (Lecture 14 vocabulary; Lecture 33 bridge). No need to rebuild $\hat c$ by hand from $\Sigma$ — just notice SVD is the orthonormal toolkit behind a sturdy LS solve.</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>**Expected:** $u_i^{\mathsf{T}}u_j\approx 0$ ($i\neq j$), $<span class="sc">\|</span>u_i<span class="sc">\|</span>\approx 1$.</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="fu">## Application</span></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>Work with the $4\times 4$ matrix</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>M=\begin{bmatrix}</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>4&amp;2&amp;2&amp;0<span class="sc">\\</span></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>2&amp;4&amp;0&amp;2<span class="sc">\\</span></span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>2&amp;0&amp;4&amp;2<span class="sc">\\</span></span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>0&amp;2&amp;2&amp;4</span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>\end{bmatrix}.</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>**C6.1.** Compute the SVD of $M$. List the singular values (largest to smallest).</span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>**Expected:** singular values $8,4,4,0$ (or equivalent ordering with a zero).</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>**C6.2.** Build the rank-$k=1$ approximation $M_1$ and the rank-$k=2$ approximation $M_2$. Report $<span class="sc">\|</span>M-M_k<span class="sc">\|</span>_F$ for each $k$.</span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>**Expected:** residual drops when $k$ goes from $1$ to $2$ (exact numbers depend on rounding; $k=2$ should be clearly smaller).</span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>**C6.3.** Storage: for an $m\times n$ matrix, truncated SVD stores about $k(m+n+1)$ numbers. For this $4\times4$ matrix, compute $k(m+n+1)$ for $k=1$ and $k=2$. For a $100\times 100$ grayscale image, which $k$ values stay under half of $100\cdot 100=10000$ entries?</span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>**Expected:** here $k(4+4+1)=9k$, so $9$ and $18$. For $100\times 100$, $k(201)&lt;5000$ ⇒ $k\le 24$.</span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="fu">## One-pager</span></span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>Preview the <span class="co">[</span><span class="ot">Lab 6 ticket</span><span class="co">](lab-06-ticket.qmd)</span>; write on the hard copy in class.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Lab 6 — Line Fitting, Least Squares, and the Pseudoinverse"</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Friday, December 4"</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="an">date-modified:</span><span class="co"> 2026-12-04</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf: default</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>::: {.content-visible unless-format="pdf"}</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Download PDF</span><span class="co">](lab-06.pdf)</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>Last updated: December 4, 2026.</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>This lab is a brief conceptual and software introduction to **line fitting via least squares** and **SVD / the pseudoinverse**, using the minimum syntax needed in Octave or Python. Some sketches are drawn by hand on the page rather than plotted by code.</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>**Credit:** Lab points are for effort, not for a Canvas file upload. Preview the <span class="co">[</span><span class="ot">one-pager</span><span class="co">](lab-06-ticket.qmd)</span>; write on the hard copy handed out in class.</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## Learning objectives</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Set up a line-fitting problem as $Ax = b$ and solve three progressively harder cases:</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Exact (square, independent columns):** $x = A^{-1}b$, residual $r = Ax - b = 0$.</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Overdetermined (tall, independent columns):** $\hat{x} = (A^{\mathsf{T}}A)^{-1}A^{\mathsf{T}}b$, residual $r = A\hat{x} - b$ small (minimized).</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Dependent columns:** $\hat{x} = A^+ b$ via the **pseudoinverse** (built from the **SVD**).</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Connect the **data-space** picture (points and a line) to the **column-space** picture ($C(A)$, $b$, and the right-angle projection).</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Compute the pseudoinverse $A^+$ and the SVD of $A$ in Octave or Python.</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="fu">## Key syntax (this lab)</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Task <span class="pp">|</span> Octave <span class="pp">|</span> Python (<span class="in">`import numpy as np`</span>) <span class="pp">|</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|--------|-------------------------------|</span></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Transpose <span class="pp">|</span> <span class="in">`A'`</span> <span class="pp">|</span> <span class="in">`A.T`</span> <span class="pp">|</span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Inverse solve ($A^{-1}b$) <span class="pp">|</span> <span class="in">`inv(A)*b`</span> <span class="pp">|</span> <span class="in">`np.linalg.inv(A) @ b`</span> <span class="pp">|</span></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Normal equations $(A^{\mathsf{T}}A)^{-1}A^{\mathsf{T}}b$ <span class="pp">|</span> <span class="in">`inv(A'*A)*A'*b`</span> <span class="pp">|</span> <span class="in">`np.linalg.inv(A.T @ A) @ A.T @ b`</span> <span class="pp">|</span></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Residual $r = Ax - b$ <span class="pp">|</span> <span class="in">`r = A*x - b`</span> <span class="pp">|</span> <span class="in">`r = A @ x - b`</span> <span class="pp">|</span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Pseudoinverse solve ($A^+b$) <span class="pp">|</span> <span class="in">`pinv(A)*b`</span> <span class="pp">|</span> <span class="in">`np.linalg.pinv(A) @ b`</span> <span class="pp">|</span></span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> SVD <span class="pp">|</span> <span class="in">`[U, S, V] = svd(A)`</span> <span class="pp">|</span> <span class="in">`U, s, Vt = np.linalg.svd(A)`</span> <span class="pp">|</span></span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part 1 — Review: Two points, one exact line ($x = A^{-1}b$)</span></span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>Start with two data points in the $(t, y)$-plane: $(-3, -4)$ and $(3, 2)$.</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>We want a line $y = c + mt$ passing through both points. Plugging each point into $y = c + mt$ gives two equations in the unknown vector $x = \begin{bmatrix} c <span class="sc">\\</span> m \end{bmatrix}$:</span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>\begin{aligned}</span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>1\cdot c + (-3)\cdot m &amp;= -4 <span class="sc">\\</span></span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>1\cdot c + 3\cdot m &amp;= 2</span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>\end{aligned}</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>\qquad\Longleftrightarrow\qquad</span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>\underbrace{\begin{bmatrix} 1 &amp; -3 <span class="sc">\\</span> 1 &amp; 3 \end{bmatrix}}_{A}</span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>\underbrace{\begin{bmatrix} c <span class="sc">\\</span> m \end{bmatrix}}_{x}</span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>=</span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>\underbrace{\begin{bmatrix} -4 <span class="sc">\\</span> 2 \end{bmatrix}}_{b}.</span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a>Here $A$ holds the $1$'s and $t$-values, $x$ holds the intercept $c$ and slope $m$, and $b$ holds the $y$-values.</span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a>**Sketch 1 (data space).** Plot the two points $(-3, -4)$ and $(3, 2)$ below. (Leave room to add the line once we solve for $c$ and $m$.)</span>
+<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space-sketch.qmd &gt;}}</span>
+<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a>**C6.1 (review).** Because $A$ is square ($2\times 2$) with linearly independent columns, $A^{-1}$ exists and $b$ is in the column space $C(A)$. Compute $x = A^{-1}b$ and check the residual $r = Ax - b$. Then add the line $y = c + mt$ to Sketch 1 above.</span>
+<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-66"><a href="#cb9-66" aria-hidden="true" tabindex="-1"></a>**Octave:**</span>
+<span id="cb9-67"><a href="#cb9-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-68"><a href="#cb9-68" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
+<span id="cb9-69"><a href="#cb9-69" aria-hidden="true" tabindex="-1"></a><span class="in">A = [1 -3; 1 3];</span></span>
+<span id="cb9-70"><a href="#cb9-70" aria-hidden="true" tabindex="-1"></a><span class="in">b = [-4; 2];</span></span>
+<span id="cb9-71"><a href="#cb9-71" aria-hidden="true" tabindex="-1"></a><span class="in">x = inv(A) * b</span></span>
+<span id="cb9-72"><a href="#cb9-72" aria-hidden="true" tabindex="-1"></a><span class="in">r = A * x - b</span></span>
+<span id="cb9-73"><a href="#cb9-73" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-74"><a href="#cb9-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-75"><a href="#cb9-75" aria-hidden="true" tabindex="-1"></a>**Python:**</span>
+<span id="cb9-76"><a href="#cb9-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-77"><a href="#cb9-77" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb9-78"><a href="#cb9-78" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb9-79"><a href="#cb9-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-80"><a href="#cb9-80" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">1.0</span>, <span class="op">-</span><span class="fl">3.0</span>],</span>
+<span id="cb9-81"><a href="#cb9-81" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">1.0</span>,  <span class="fl">3.0</span>]])</span>
+<span id="cb9-82"><a href="#cb9-82" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="op">-</span><span class="fl">4.0</span>, <span class="fl">2.0</span>])</span>
+<span id="cb9-83"><a href="#cb9-83" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linalg.inv(A) <span class="op">@</span> b</span>
+<span id="cb9-84"><a href="#cb9-84" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> A <span class="op">@</span> x <span class="op">-</span> b</span>
+<span id="cb9-85"><a href="#cb9-85" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"x ="</span>, x)</span>
+<span id="cb9-86"><a href="#cb9-86" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"r ="</span>, r)</span>
+<span id="cb9-87"><a href="#cb9-87" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-88"><a href="#cb9-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-89"><a href="#cb9-89" aria-hidden="true" tabindex="-1"></a>**Expected:** $x = \begin{bmatrix} -1 <span class="sc">\\</span> 1 \end{bmatrix}$ (line $y = -1 + t$) and $r = \begin{bmatrix} 0 <span class="sc">\\</span> 0 \end{bmatrix}$.</span>
+<span id="cb9-90"><a href="#cb9-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-91"><a href="#cb9-91" aria-hidden="true" tabindex="-1"></a><span class="fu">### Column-space view of the same problem</span></span>
+<span id="cb9-92"><a href="#cb9-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-93"><a href="#cb9-93" aria-hidden="true" tabindex="-1"></a>Now view $Ax = b$ in **column space**: $Ax = c\,a_1 + m\,a_2$ is a linear combination of the columns of $A$, where $a_1 = \begin{bmatrix} 1 <span class="sc">\\</span> 1 \end{bmatrix}$ and $a_2 = \begin{bmatrix} -3 <span class="sc">\\</span> 3 \end{bmatrix}$. Because $a_1$ and $a_2$ are independent in $\mathbb{R}^2$, $C(A)$ is all of $\mathbb{R}^2$, and $x = (-1, 1)$ gives the exact recipe to reach $b$: $b = (-1)a_1 + (1)a_2$.</span>
+<span id="cb9-94"><a href="#cb9-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-95"><a href="#cb9-95" aria-hidden="true" tabindex="-1"></a>**Sketch 2 (column space in $\mathbb{R}^2$).** Draw the column vectors $a_1$, $a_2$ (and a representative line of combinations), mark the point/arrow $b = (-4, 2)$, and label how $x = (-1, 1)$ builds $b$ from $a_1$ and $a_2$.</span>
+<span id="cb9-96"><a href="#cb9-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-97"><a href="#cb9-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space-sketch.qmd &gt;}}</span>
+<span id="cb9-98"><a href="#cb9-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-99"><a href="#cb9-99" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb9-100"><a href="#cb9-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-101"><a href="#cb9-101" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part 2 — Three points, no exact line: Least squares ($\hat{x} = (A^{\mathsf{T}}A)^{-1}A^{\mathsf{T}}b$)</span></span>
+<span id="cb9-102"><a href="#cb9-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-103"><a href="#cb9-103" aria-hidden="true" tabindex="-1"></a>Now add a third point that is slightly off the line $y = -1 + t$: take $(0, 1)$.</span>
+<span id="cb9-104"><a href="#cb9-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-105"><a href="#cb9-105" aria-hidden="true" tabindex="-1"></a>**Sketch 3 (data space).** Plot all three points $(-3, -4)$, $(3, 2)$, and $(0, 1)$ below. Notice they do **not** lie on a single line.</span>
+<span id="cb9-106"><a href="#cb9-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-107"><a href="#cb9-107" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space-sketch.qmd &gt;}}</span>
+<span id="cb9-108"><a href="#cb9-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-109"><a href="#cb9-109" aria-hidden="true" tabindex="-1"></a>Adding this third point adds a third row to $Ax = b$:</span>
+<span id="cb9-110"><a href="#cb9-110" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb9-111"><a href="#cb9-111" aria-hidden="true" tabindex="-1"></a>A = \begin{bmatrix} 1 &amp; -3 <span class="sc">\\</span> 1 &amp; 3 <span class="sc">\\</span> 1 &amp; 0 \end{bmatrix}, \qquad</span>
+<span id="cb9-112"><a href="#cb9-112" aria-hidden="true" tabindex="-1"></a>x = \begin{bmatrix} c <span class="sc">\\</span> m \end{bmatrix}, \qquad</span>
+<span id="cb9-113"><a href="#cb9-113" aria-hidden="true" tabindex="-1"></a>b = \begin{bmatrix} -4 <span class="sc">\\</span> 2 <span class="sc">\\</span> 1 \end{bmatrix}.</span>
+<span id="cb9-114"><a href="#cb9-114" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb9-115"><a href="#cb9-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-116"><a href="#cb9-116" aria-hidden="true" tabindex="-1"></a>**Why can't we use `inv(A)`?** First, $A$ is $3\times 2$ — **not square**, so $A^{-1}$ does not exist. Second, $b$ is no longer in $C(A)$, so $Ax = b$ has no exact solution.</span>
+<span id="cb9-117"><a href="#cb9-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-118"><a href="#cb9-118" aria-hidden="true" tabindex="-1"></a>**The normal-equations trick:** Multiply both sides on the left by $A^{\mathsf{T}}$ to make a **square** ($2\times 2$) matrix $A^{\mathsf{T}}A$:</span>
+<span id="cb9-119"><a href="#cb9-119" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb9-120"><a href="#cb9-120" aria-hidden="true" tabindex="-1"></a>A^{\mathsf{T}}A\,\hat{x} = A^{\mathsf{T}}b</span>
+<span id="cb9-121"><a href="#cb9-121" aria-hidden="true" tabindex="-1"></a>\qquad\Longrightarrow\qquad</span>
+<span id="cb9-122"><a href="#cb9-122" aria-hidden="true" tabindex="-1"></a>\hat{x} = (A^{\mathsf{T}}A)^{-1}A^{\mathsf{T}}b.</span>
+<span id="cb9-123"><a href="#cb9-123" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb9-124"><a href="#cb9-124" aria-hidden="true" tabindex="-1"></a>This works **only when $A^{\mathsf{T}}A$ is invertible** — which happens if and only if the **columns of $A$ are linearly independent**.</span>
+<span id="cb9-125"><a href="#cb9-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-126"><a href="#cb9-126" aria-hidden="true" tabindex="-1"></a>**What does $\hat{x}$ do?** It turns out $\hat{x}$ minimizes the sum of squared residuals $\|r\|^2 = \|A\hat{x} - b\|^2$ (take **STAT 333** to see the full derivation!). Geometrically, $\hat{b} = A\hat{x}$ is the **closest point in $C(A)$ to $b$**, so the residual $r = A\hat{x} - b$ meets $C(A)$ at a **right angle**.</span>
+<span id="cb9-127"><a href="#cb9-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-128"><a href="#cb9-128" aria-hidden="true" tabindex="-1"></a>**Sketch 4 (column-space right-triangle cartoon).** Draw $C(A)$ as a line (or plane) through the origin, put $b$ off $C(A)$, drop the perpendicular to $\hat{b} = A\hat{x}$, and label the right angle and residual $r = A\hat{x} - b$.</span>
+<span id="cb9-129"><a href="#cb9-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-130"><a href="#cb9-130" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space-sketch.qmd &gt;}}</span>
+<span id="cb9-131"><a href="#cb9-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-132"><a href="#cb9-132" aria-hidden="true" tabindex="-1"></a>**C6.2 (least squares).** Compute $\hat{x} = (A^{\mathsf{T}}A)^{-1}A^{\mathsf{T}}b$ and the residual $r = A\hat{x} - b$ in Octave or Python. Add the fitted line to Sketch 3.</span>
+<span id="cb9-133"><a href="#cb9-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-134"><a href="#cb9-134" aria-hidden="true" tabindex="-1"></a>**Octave:**</span>
+<span id="cb9-135"><a href="#cb9-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-136"><a href="#cb9-136" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
+<span id="cb9-137"><a href="#cb9-137" aria-hidden="true" tabindex="-1"></a><span class="in">A = [1 -3; 1 3; 1 0];</span></span>
+<span id="cb9-138"><a href="#cb9-138" aria-hidden="true" tabindex="-1"></a><span class="in">b = [-4; 2; 1];</span></span>
+<span id="cb9-139"><a href="#cb9-139" aria-hidden="true" tabindex="-1"></a><span class="in">xhat = inv(A' * A) * A' * b</span></span>
+<span id="cb9-140"><a href="#cb9-140" aria-hidden="true" tabindex="-1"></a><span class="in">r = A * xhat - b</span></span>
+<span id="cb9-141"><a href="#cb9-141" aria-hidden="true" tabindex="-1"></a><span class="in">norm(r)</span></span>
+<span id="cb9-142"><a href="#cb9-142" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-143"><a href="#cb9-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-144"><a href="#cb9-144" aria-hidden="true" tabindex="-1"></a>**Python:**</span>
+<span id="cb9-145"><a href="#cb9-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-146"><a href="#cb9-146" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb9-147"><a href="#cb9-147" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">1.0</span>, <span class="op">-</span><span class="fl">3.0</span>],</span>
+<span id="cb9-148"><a href="#cb9-148" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">1.0</span>,  <span class="fl">3.0</span>],</span>
+<span id="cb9-149"><a href="#cb9-149" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">1.0</span>,  <span class="fl">0.0</span>]])</span>
+<span id="cb9-150"><a href="#cb9-150" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="op">-</span><span class="fl">4.0</span>, <span class="fl">2.0</span>, <span class="fl">1.0</span>])</span>
+<span id="cb9-151"><a href="#cb9-151" aria-hidden="true" tabindex="-1"></a>xhat <span class="op">=</span> np.linalg.inv(A.T <span class="op">@</span> A) <span class="op">@</span> A.T <span class="op">@</span> b</span>
+<span id="cb9-152"><a href="#cb9-152" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> A <span class="op">@</span> xhat <span class="op">-</span> b</span>
+<span id="cb9-153"><a href="#cb9-153" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"xhat ="</span>, xhat)</span>
+<span id="cb9-154"><a href="#cb9-154" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"r ="</span>, r, <span class="st">"  ||r|| ="</span>, np.linalg.norm(r))</span>
+<span id="cb9-155"><a href="#cb9-155" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-156"><a href="#cb9-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-157"><a href="#cb9-157" aria-hidden="true" tabindex="-1"></a>**Expected:** $\hat{x} = \begin{bmatrix} -1/3 <span class="sc">\\</span> 1 \end{bmatrix} \approx \begin{bmatrix} -0.333 <span class="sc">\\</span> 1 \end{bmatrix}$, $r = \begin{bmatrix} 2/3 <span class="sc">\\</span> 2/3 <span class="sc">\\</span> -4/3 \end{bmatrix}$, $<span class="sc">\|</span>r<span class="sc">\|</span> \approx 1.633$.</span>
+<span id="cb9-158"><a href="#cb9-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-159"><a href="#cb9-159" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb9-160"><a href="#cb9-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-161"><a href="#cb9-161" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part 3 — Dependent columns: Pseudoinverse and SVD ($\hat{x} = A^+ b$)</span></span>
+<span id="cb9-162"><a href="#cb9-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-163"><a href="#cb9-163" aria-hidden="true" tabindex="-1"></a>What if the **columns of $A$ are not linearly independent**?</span>
+<span id="cb9-164"><a href="#cb9-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-165"><a href="#cb9-165" aria-hidden="true" tabindex="-1"></a>Consider two measurements taken at the same $t = 3$: $(3, 4)$ and $(3, 2)$.</span>
+<span id="cb9-166"><a href="#cb9-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-167"><a href="#cb9-167" aria-hidden="true" tabindex="-1"></a>**Sketch 5 (data space).** Plot the two points $(3, 4)$ and $(3, 2)$ below. Notice they lie on a vertical line $t = 3$ — no single function $y = c + mt$ can pass through both, and infinitely many lines pass through the midpoint $(3, 3)$!</span>
+<span id="cb9-168"><a href="#cb9-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-169"><a href="#cb9-169" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space-sketch.qmd &gt;}}</span>
+<span id="cb9-170"><a href="#cb9-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-171"><a href="#cb9-171" aria-hidden="true" tabindex="-1"></a>Setting up $Ax = b$ gives a $2\times 2$ matrix whose second column is $3\times$ the first column:</span>
+<span id="cb9-172"><a href="#cb9-172" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb9-173"><a href="#cb9-173" aria-hidden="true" tabindex="-1"></a>A = \begin{bmatrix} 1 &amp; 3 <span class="sc">\\</span> 1 &amp; 3 \end{bmatrix}, \qquad</span>
+<span id="cb9-174"><a href="#cb9-174" aria-hidden="true" tabindex="-1"></a>x = \begin{bmatrix} c <span class="sc">\\</span> m \end{bmatrix}, \qquad</span>
+<span id="cb9-175"><a href="#cb9-175" aria-hidden="true" tabindex="-1"></a>b = \begin{bmatrix} 4 <span class="sc">\\</span> 2 \end{bmatrix}.</span>
+<span id="cb9-176"><a href="#cb9-176" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb9-177"><a href="#cb9-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-178"><a href="#cb9-178" aria-hidden="true" tabindex="-1"></a>Because both columns are multiples of $\begin{bmatrix} 1 <span class="sc">\\</span> 1 \end{bmatrix}$, the column space $C(A)$ is literally the **diagonal line** $y_1 = y_2$ in $\mathbb{R}^2$, and $b = (4, 2)$ lies **off** that line.</span>
+<span id="cb9-179"><a href="#cb9-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-180"><a href="#cb9-180" aria-hidden="true" tabindex="-1"></a>**Sketch 6 (exact column-space picture in $\mathbb{R}^2$).** Draw the diagonal line $C(A)$ ($y_1 = y_2$), mark the point/arrow $b = (4, 2)$, and drop the perpendicular from $b$ to $C(A)$ to find the closest point $\hat{b} = (3, 3)$. Label the right angle and the residual $r = \hat{b} - b = (-1, 1)$.</span>
+<span id="cb9-181"><a href="#cb9-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-182"><a href="#cb9-182" aria-hidden="true" tabindex="-1"></a>{{&lt; include /_includes/work-space-sketch.qmd &gt;}}</span>
+<span id="cb9-183"><a href="#cb9-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-184"><a href="#cb9-184" aria-hidden="true" tabindex="-1"></a>**C6.3a (watch normal equations fail).** Try computing `inv(A'*A)*A'*b` (Octave) or `np.linalg.inv(A.T @ A) @ A.T @ b` (Python) for this $A$ and $b$. Record the warning or error you get — $A^{\mathsf{T}}A$ is **singular** (not invertible) because the columns of $A$ are dependent.</span>
+<span id="cb9-185"><a href="#cb9-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-186"><a href="#cb9-186" aria-hidden="true" tabindex="-1"></a><span class="fu">### The idea: SVD and the pseudoinverse $A^+$</span></span>
+<span id="cb9-187"><a href="#cb9-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-188"><a href="#cb9-188" aria-hidden="true" tabindex="-1"></a>Even when the columns of $A$ are dependent, there is still a unique **closest point** $\hat{b} \in C(A)$ found by dropping the right-angle perpendicular from $b$ to $C(A)$ (just like in Sketch 6).</span>
+<span id="cb9-189"><a href="#cb9-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-190"><a href="#cb9-190" aria-hidden="true" tabindex="-1"></a>To compute a clean solution $\hat{x}$ without inverting $A^{\mathsf{T}}A$, we use the **Singular Value Decomposition (SVD)**:</span>
+<span id="cb9-191"><a href="#cb9-191" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb9-192"><a href="#cb9-192" aria-hidden="true" tabindex="-1"></a>A = U \Sigma V^{\mathsf{T}},</span>
+<span id="cb9-193"><a href="#cb9-193" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb9-194"><a href="#cb9-194" aria-hidden="true" tabindex="-1"></a>where $U$ and $V$ have orthonormal columns and $\Sigma$ is diagonal with **singular values** $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$. Dependent columns show up as a **zero singular value** ($\sigma_i = 0$).</span>
+<span id="cb9-195"><a href="#cb9-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-196"><a href="#cb9-196" aria-hidden="true" tabindex="-1"></a>The **pseudoinverse** $A^+$ simply reciprocates every **nonzero** singular value and leaves the zeros as zero:</span>
+<span id="cb9-197"><a href="#cb9-197" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb9-198"><a href="#cb9-198" aria-hidden="true" tabindex="-1"></a>A^+ = V \Sigma^+ U^{\mathsf{T}}, \qquad \hat{x} = A^+ b.</span>
+<span id="cb9-199"><a href="#cb9-199" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb9-200"><a href="#cb9-200" aria-hidden="true" tabindex="-1"></a>It works for **any** matrix $A$ (square, tall, wide, independent or dependent columns) and always picks the shortest vector $\hat{x}$ that hits the closest point $\hat{b} \in C(A)$.</span>
+<span id="cb9-201"><a href="#cb9-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-202"><a href="#cb9-202" aria-hidden="true" tabindex="-1"></a>**C6.3b (pseudoinverse).** Compute $\hat{x} = A^+ b$ and the residual $r = A\hat{x} - b$.</span>
+<span id="cb9-203"><a href="#cb9-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-204"><a href="#cb9-204" aria-hidden="true" tabindex="-1"></a>**Octave:**</span>
+<span id="cb9-205"><a href="#cb9-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-206"><a href="#cb9-206" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
+<span id="cb9-207"><a href="#cb9-207" aria-hidden="true" tabindex="-1"></a><span class="in">A = [1 3; 1 3];</span></span>
+<span id="cb9-208"><a href="#cb9-208" aria-hidden="true" tabindex="-1"></a><span class="in">b = [4; 2];</span></span>
+<span id="cb9-209"><a href="#cb9-209" aria-hidden="true" tabindex="-1"></a><span class="in">xhat = pinv(A) * b</span></span>
+<span id="cb9-210"><a href="#cb9-210" aria-hidden="true" tabindex="-1"></a><span class="in">r = A * xhat - b</span></span>
+<span id="cb9-211"><a href="#cb9-211" aria-hidden="true" tabindex="-1"></a><span class="in">norm(r)</span></span>
+<span id="cb9-212"><a href="#cb9-212" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-213"><a href="#cb9-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-214"><a href="#cb9-214" aria-hidden="true" tabindex="-1"></a>**Python:**</span>
+<span id="cb9-215"><a href="#cb9-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-216"><a href="#cb9-216" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb9-217"><a href="#cb9-217" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">1.0</span>, <span class="fl">3.0</span>],</span>
+<span id="cb9-218"><a href="#cb9-218" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">1.0</span>, <span class="fl">3.0</span>]])</span>
+<span id="cb9-219"><a href="#cb9-219" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">4.0</span>, <span class="fl">2.0</span>])</span>
+<span id="cb9-220"><a href="#cb9-220" aria-hidden="true" tabindex="-1"></a>xhat <span class="op">=</span> np.linalg.pinv(A) <span class="op">@</span> b</span>
+<span id="cb9-221"><a href="#cb9-221" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> A <span class="op">@</span> xhat <span class="op">-</span> b</span>
+<span id="cb9-222"><a href="#cb9-222" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"xhat ="</span>, xhat)</span>
+<span id="cb9-223"><a href="#cb9-223" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"r ="</span>, r, <span class="st">"  ||r|| ="</span>, np.linalg.norm(r))</span>
+<span id="cb9-224"><a href="#cb9-224" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-225"><a href="#cb9-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-226"><a href="#cb9-226" aria-hidden="true" tabindex="-1"></a>**Expected:** $\hat{x} = \begin{bmatrix} 0.3 <span class="sc">\\</span> 0.9 \end{bmatrix}$ (checks $c + 3m = 3$, so $A\hat{x} = \begin{bmatrix} 3 <span class="sc">\\</span> 3 \end{bmatrix} = \hat{b}$), $r = \begin{bmatrix} -1 <span class="sc">\\</span> 1 \end{bmatrix}$, $<span class="sc">\|</span>r<span class="sc">\|</span> = \sqrt{2} \approx 1.414$.</span>
+<span id="cb9-227"><a href="#cb9-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-228"><a href="#cb9-228" aria-hidden="true" tabindex="-1"></a>**C6.4 (SVD).** Compute the SVD of this same $A$ and inspect the singular values. Notice that $\sigma_2 = 0$ confirms the columns of $A$ are dependent.</span>
+<span id="cb9-229"><a href="#cb9-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-230"><a href="#cb9-230" aria-hidden="true" tabindex="-1"></a>**Octave:**</span>
+<span id="cb9-231"><a href="#cb9-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-232"><a href="#cb9-232" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
+<span id="cb9-233"><a href="#cb9-233" aria-hidden="true" tabindex="-1"></a><span class="in">[U, S, V] = svd(A);</span></span>
+<span id="cb9-234"><a href="#cb9-234" aria-hidden="true" tabindex="-1"></a><span class="in">diag(S)</span></span>
+<span id="cb9-235"><a href="#cb9-235" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-236"><a href="#cb9-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-237"><a href="#cb9-237" aria-hidden="true" tabindex="-1"></a>**Python:**</span>
+<span id="cb9-238"><a href="#cb9-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-239"><a href="#cb9-239" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb9-240"><a href="#cb9-240" aria-hidden="true" tabindex="-1"></a>U, s, Vt <span class="op">=</span> np.linalg.svd(A)</span>
+<span id="cb9-241"><a href="#cb9-241" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"singular values ="</span>, s)</span>
+<span id="cb9-242"><a href="#cb9-242" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-243"><a href="#cb9-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-244"><a href="#cb9-244" aria-hidden="true" tabindex="-1"></a>**Expected:** singular values $\sigma_1 = \sqrt{20} \approx 4.472$ and $\sigma_2 = 0$ (up to floating-point noise like <span class="in">`1e-16`</span>).</span>
+<span id="cb9-245"><a href="#cb9-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-246"><a href="#cb9-246" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb9-247"><a href="#cb9-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-248"><a href="#cb9-248" aria-hidden="true" tabindex="-1"></a><span class="fu">## One-pager</span></span>
+<span id="cb9-249"><a href="#cb9-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-250"><a href="#cb9-250" aria-hidden="true" tabindex="-1"></a>Preview the <span class="co">[</span><span class="ot">Lab 6 ticket</span><span class="co">](lab-06-ticket.qmd)</span>; write on the hard copy in class.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
