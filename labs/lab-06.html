@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-50eb5b89b0de81519140945548e2bba6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-3260f784de257d671f2602003f17079b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -361,9 +361,16 @@ b = \begin{bmatrix} 4 \\ 2 \end{bmatrix}.
 <p>To compute a clean solution <span class="math inline">\(\hat{x}\)</span> without inverting <span class="math inline">\(A^{\mathsf{T}}A\)</span>, we use the <strong>Singular Value Decomposition (SVD)</strong>: <span class="math display">\[
 A = U \Sigma V^{\mathsf{T}},
 \]</span> where <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> have orthonormal columns and <span class="math inline">\(\Sigma\)</span> is diagonal with <strong>singular values</strong> <span class="math inline">\(\sigma_1 \ge \sigma_2 \ge \dots \ge 0\)</span>. Dependent columns show up as a <strong>zero singular value</strong> (<span class="math inline">\(\sigma_i = 0\)</span>).</p>
-<p>The <strong>pseudoinverse</strong> <span class="math inline">\(A^+\)</span> simply reciprocates every <strong>nonzero</strong> singular value and leaves the zeros as zero: <span class="math display">\[
-A^+ = V \Sigma^+ U^{\mathsf{T}}, \qquad \hat{x} = A^+ b.
-\]</span> It works for <strong>any</strong> matrix <span class="math inline">\(A\)</span> (square, tall, wide, independent or dependent columns) and always picks the shortest vector <span class="math inline">\(\hat{x}\)</span> that hits the closest point <span class="math inline">\(\hat{b} \in C(A)\)</span>.</p>
+<p>The <strong>pseudoinverse</strong> <span class="math inline">\(A^+\)</span> reciprocates every <strong>nonzero</strong> singular value and leaves the zeros as zero: <span class="math display">\[
+A^+ = V \Sigma^+ U^{\mathsf{T}}, \qquad \hat{x} = A^+ b,
+\]</span> where <span class="math inline">\(\Sigma^+\)</span> is diagonal with entries <span class="math display">\[
+(\Sigma^+)_{ii} =
+\begin{cases}
+1/\sigma_i &amp; \sigma_i \neq 0, \\
+0 &amp; \sigma_i = 0.
+\end{cases}
+\]</span></p>
+<p><strong>Why not <span class="math inline">\(1/0\)</span>?</strong> Division by zero is undefined, so <span class="math inline">\(1/\sigma_i\)</span> cannot be used when <span class="math inline">\(\sigma_i = 0\)</span>. A zero singular value means <span class="math inline">\(A\)</span> sends the direction <span class="math inline">\(v_i\)</span> to the zero vector (<span class="math inline">\(Av_i = \sigma_i u_i = 0\)</span>), so no matrix can undo that step. The pseudoinverse skips those directions by setting their entries to <span class="math inline">\(0\)</span>. This keeps <span class="math inline">\(\hat{x}\)</span> free of null-space components, so it is the shortest solution. It works for <strong>any</strong> matrix <span class="math inline">\(A\)</span> (square, tall, wide, independent or dependent columns) and always picks the shortest vector <span class="math inline">\(\hat{x}\)</span> that hits the closest point <span class="math inline">\(\hat{b} \in C(A)\)</span>.</p>
 <p><strong>C6.3b (pseudoinverse).</strong> Compute <span class="math inline">\(\hat{x} = A^+ b\)</span> and the residual <span class="math inline">\(r = A\hat{x} - b\)</span>.</p>
 <p><strong>Octave:</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode octave code-with-copy"><code class="sourceCode octave"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> [<span class="fl">1</span> <span class="fl">3</span><span class="op">;</span> <span class="fl">1</span> <span class="fl">3</span>]<span class="op">;</span></span>
@@ -1052,61 +1059,71 @@ A^+ = V \Sigma^+ U^{\mathsf{T}}, \qquad \hat{x} = A^+ b.
 <span id="cb9-193"><a href="#cb9-193" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb9-194"><a href="#cb9-194" aria-hidden="true" tabindex="-1"></a>where $U$ and $V$ have orthonormal columns and $\Sigma$ is diagonal with **singular values** $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$. Dependent columns show up as a **zero singular value** ($\sigma_i = 0$).</span>
 <span id="cb9-195"><a href="#cb9-195" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-196"><a href="#cb9-196" aria-hidden="true" tabindex="-1"></a>The **pseudoinverse** $A^+$ simply reciprocates every **nonzero** singular value and leaves the zeros as zero:</span>
+<span id="cb9-196"><a href="#cb9-196" aria-hidden="true" tabindex="-1"></a>The **pseudoinverse** $A^+$ reciprocates every **nonzero** singular value and leaves the zeros as zero:</span>
 <span id="cb9-197"><a href="#cb9-197" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb9-198"><a href="#cb9-198" aria-hidden="true" tabindex="-1"></a>A^+ = V \Sigma^+ U^{\mathsf{T}}, \qquad \hat{x} = A^+ b.</span>
+<span id="cb9-198"><a href="#cb9-198" aria-hidden="true" tabindex="-1"></a>A^+ = V \Sigma^+ U^{\mathsf{T}}, \qquad \hat{x} = A^+ b,</span>
 <span id="cb9-199"><a href="#cb9-199" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb9-200"><a href="#cb9-200" aria-hidden="true" tabindex="-1"></a>It works for **any** matrix $A$ (square, tall, wide, independent or dependent columns) and always picks the shortest vector $\hat{x}$ that hits the closest point $\hat{b} \in C(A)$.</span>
-<span id="cb9-201"><a href="#cb9-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-202"><a href="#cb9-202" aria-hidden="true" tabindex="-1"></a>**C6.3b (pseudoinverse).** Compute $\hat{x} = A^+ b$ and the residual $r = A\hat{x} - b$.</span>
-<span id="cb9-203"><a href="#cb9-203" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-204"><a href="#cb9-204" aria-hidden="true" tabindex="-1"></a>**Octave:**</span>
-<span id="cb9-205"><a href="#cb9-205" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-206"><a href="#cb9-206" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
-<span id="cb9-207"><a href="#cb9-207" aria-hidden="true" tabindex="-1"></a><span class="in">A = [1 3; 1 3];</span></span>
-<span id="cb9-208"><a href="#cb9-208" aria-hidden="true" tabindex="-1"></a><span class="in">b = [4; 2];</span></span>
-<span id="cb9-209"><a href="#cb9-209" aria-hidden="true" tabindex="-1"></a><span class="in">xhat = pinv(A) * b</span></span>
-<span id="cb9-210"><a href="#cb9-210" aria-hidden="true" tabindex="-1"></a><span class="in">r = A * xhat - b</span></span>
-<span id="cb9-211"><a href="#cb9-211" aria-hidden="true" tabindex="-1"></a><span class="in">norm(r)</span></span>
-<span id="cb9-212"><a href="#cb9-212" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-200"><a href="#cb9-200" aria-hidden="true" tabindex="-1"></a>where $\Sigma^+$ is diagonal with entries</span>
+<span id="cb9-201"><a href="#cb9-201" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb9-202"><a href="#cb9-202" aria-hidden="true" tabindex="-1"></a>(\Sigma^+)_{ii} =</span>
+<span id="cb9-203"><a href="#cb9-203" aria-hidden="true" tabindex="-1"></a>\begin{cases}</span>
+<span id="cb9-204"><a href="#cb9-204" aria-hidden="true" tabindex="-1"></a>1/\sigma_i &amp; \sigma_i \neq 0, <span class="sc">\\</span></span>
+<span id="cb9-205"><a href="#cb9-205" aria-hidden="true" tabindex="-1"></a>0 &amp; \sigma_i = 0.</span>
+<span id="cb9-206"><a href="#cb9-206" aria-hidden="true" tabindex="-1"></a>\end{cases}</span>
+<span id="cb9-207"><a href="#cb9-207" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb9-208"><a href="#cb9-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-209"><a href="#cb9-209" aria-hidden="true" tabindex="-1"></a>**Why not $1/0$?** Division by zero is undefined, so $1/\sigma_i$ cannot be used when $\sigma_i = 0$. A zero singular value means $A$ sends the direction $v_i$ to the zero vector ($Av_i = \sigma_i u_i = 0$), so no matrix can undo that step. The pseudoinverse skips those directions by setting their entries to $0$. This keeps $\hat{x}$ free of null-space components, so it is the shortest solution.</span>
+<span id="cb9-210"><a href="#cb9-210" aria-hidden="true" tabindex="-1"></a>It works for **any** matrix $A$ (square, tall, wide, independent or dependent columns) and always picks the shortest vector $\hat{x}$ that hits the closest point $\hat{b} \in C(A)$.</span>
+<span id="cb9-211"><a href="#cb9-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-212"><a href="#cb9-212" aria-hidden="true" tabindex="-1"></a>**C6.3b (pseudoinverse).** Compute $\hat{x} = A^+ b$ and the residual $r = A\hat{x} - b$.</span>
 <span id="cb9-213"><a href="#cb9-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-214"><a href="#cb9-214" aria-hidden="true" tabindex="-1"></a>**Python:**</span>
+<span id="cb9-214"><a href="#cb9-214" aria-hidden="true" tabindex="-1"></a>**Octave:**</span>
 <span id="cb9-215"><a href="#cb9-215" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-216"><a href="#cb9-216" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
-<span id="cb9-217"><a href="#cb9-217" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">1.0</span>, <span class="fl">3.0</span>],</span>
-<span id="cb9-218"><a href="#cb9-218" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">1.0</span>, <span class="fl">3.0</span>]])</span>
-<span id="cb9-219"><a href="#cb9-219" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">4.0</span>, <span class="fl">2.0</span>])</span>
-<span id="cb9-220"><a href="#cb9-220" aria-hidden="true" tabindex="-1"></a>xhat <span class="op">=</span> np.linalg.pinv(A) <span class="op">@</span> b</span>
-<span id="cb9-221"><a href="#cb9-221" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> A <span class="op">@</span> xhat <span class="op">-</span> b</span>
-<span id="cb9-222"><a href="#cb9-222" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"xhat ="</span>, xhat)</span>
-<span id="cb9-223"><a href="#cb9-223" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"r ="</span>, r, <span class="st">"  ||r|| ="</span>, np.linalg.norm(r))</span>
-<span id="cb9-224"><a href="#cb9-224" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-216"><a href="#cb9-216" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
+<span id="cb9-217"><a href="#cb9-217" aria-hidden="true" tabindex="-1"></a><span class="in">A = [1 3; 1 3];</span></span>
+<span id="cb9-218"><a href="#cb9-218" aria-hidden="true" tabindex="-1"></a><span class="in">b = [4; 2];</span></span>
+<span id="cb9-219"><a href="#cb9-219" aria-hidden="true" tabindex="-1"></a><span class="in">xhat = pinv(A) * b</span></span>
+<span id="cb9-220"><a href="#cb9-220" aria-hidden="true" tabindex="-1"></a><span class="in">r = A * xhat - b</span></span>
+<span id="cb9-221"><a href="#cb9-221" aria-hidden="true" tabindex="-1"></a><span class="in">norm(r)</span></span>
+<span id="cb9-222"><a href="#cb9-222" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-223"><a href="#cb9-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-224"><a href="#cb9-224" aria-hidden="true" tabindex="-1"></a>**Python:**</span>
 <span id="cb9-225"><a href="#cb9-225" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-226"><a href="#cb9-226" aria-hidden="true" tabindex="-1"></a>**Expected:** $\hat{x} = \begin{bmatrix} 0.3 <span class="sc">\\</span> 0.9 \end{bmatrix}$ (checks $c + 3m = 3$, so $A\hat{x} = \begin{bmatrix} 3 <span class="sc">\\</span> 3 \end{bmatrix} = \hat{b}$), $r = \begin{bmatrix} -1 <span class="sc">\\</span> 1 \end{bmatrix}$, $<span class="sc">\|</span>r<span class="sc">\|</span> = \sqrt{2} \approx 1.414$.</span>
-<span id="cb9-227"><a href="#cb9-227" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-228"><a href="#cb9-228" aria-hidden="true" tabindex="-1"></a>**C6.4 (SVD).** Compute the SVD of this same $A$ and inspect the singular values. Notice that $\sigma_2 = 0$ confirms the columns of $A$ are dependent.</span>
-<span id="cb9-229"><a href="#cb9-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-230"><a href="#cb9-230" aria-hidden="true" tabindex="-1"></a>**Octave:**</span>
-<span id="cb9-231"><a href="#cb9-231" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-232"><a href="#cb9-232" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
-<span id="cb9-233"><a href="#cb9-233" aria-hidden="true" tabindex="-1"></a><span class="in">[U, S, V] = svd(A);</span></span>
-<span id="cb9-234"><a href="#cb9-234" aria-hidden="true" tabindex="-1"></a><span class="in">diag(S)</span></span>
-<span id="cb9-235"><a href="#cb9-235" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb9-236"><a href="#cb9-236" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-237"><a href="#cb9-237" aria-hidden="true" tabindex="-1"></a>**Python:**</span>
-<span id="cb9-238"><a href="#cb9-238" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-239"><a href="#cb9-239" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
-<span id="cb9-240"><a href="#cb9-240" aria-hidden="true" tabindex="-1"></a>U, s, Vt <span class="op">=</span> np.linalg.svd(A)</span>
-<span id="cb9-241"><a href="#cb9-241" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"singular values ="</span>, s)</span>
-<span id="cb9-242"><a href="#cb9-242" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb9-243"><a href="#cb9-243" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-244"><a href="#cb9-244" aria-hidden="true" tabindex="-1"></a>**Expected:** singular values $\sigma_1 = \sqrt{20} \approx 4.472$ and $\sigma_2 = 0$ (up to floating-point noise like <span class="in">`1e-16`</span>).</span>
-<span id="cb9-245"><a href="#cb9-245" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-246"><a href="#cb9-246" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
-<span id="cb9-247"><a href="#cb9-247" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-248"><a href="#cb9-248" aria-hidden="true" tabindex="-1"></a><span class="fu">## One-pager</span></span>
-<span id="cb9-249"><a href="#cb9-249" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-250"><a href="#cb9-250" aria-hidden="true" tabindex="-1"></a>Preview the <span class="co">[</span><span class="ot">Lab 6 ticket</span><span class="co">](lab-06-ticket.qmd)</span>; write on the hard copy in class.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb9-226"><a href="#cb9-226" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb9-227"><a href="#cb9-227" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">1.0</span>, <span class="fl">3.0</span>],</span>
+<span id="cb9-228"><a href="#cb9-228" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">1.0</span>, <span class="fl">3.0</span>]])</span>
+<span id="cb9-229"><a href="#cb9-229" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="fl">4.0</span>, <span class="fl">2.0</span>])</span>
+<span id="cb9-230"><a href="#cb9-230" aria-hidden="true" tabindex="-1"></a>xhat <span class="op">=</span> np.linalg.pinv(A) <span class="op">@</span> b</span>
+<span id="cb9-231"><a href="#cb9-231" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> A <span class="op">@</span> xhat <span class="op">-</span> b</span>
+<span id="cb9-232"><a href="#cb9-232" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"xhat ="</span>, xhat)</span>
+<span id="cb9-233"><a href="#cb9-233" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"r ="</span>, r, <span class="st">"  ||r|| ="</span>, np.linalg.norm(r))</span>
+<span id="cb9-234"><a href="#cb9-234" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-235"><a href="#cb9-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-236"><a href="#cb9-236" aria-hidden="true" tabindex="-1"></a>**Expected:** $\hat{x} = \begin{bmatrix} 0.3 <span class="sc">\\</span> 0.9 \end{bmatrix}$ (checks $c + 3m = 3$, so $A\hat{x} = \begin{bmatrix} 3 <span class="sc">\\</span> 3 \end{bmatrix} = \hat{b}$), $r = \begin{bmatrix} -1 <span class="sc">\\</span> 1 \end{bmatrix}$, $<span class="sc">\|</span>r<span class="sc">\|</span> = \sqrt{2} \approx 1.414$.</span>
+<span id="cb9-237"><a href="#cb9-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-238"><a href="#cb9-238" aria-hidden="true" tabindex="-1"></a>**C6.4 (SVD).** Compute the SVD of this same $A$ and inspect the singular values. Notice that $\sigma_2 = 0$ confirms the columns of $A$ are dependent.</span>
+<span id="cb9-239"><a href="#cb9-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-240"><a href="#cb9-240" aria-hidden="true" tabindex="-1"></a>**Octave:**</span>
+<span id="cb9-241"><a href="#cb9-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-242"><a href="#cb9-242" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
+<span id="cb9-243"><a href="#cb9-243" aria-hidden="true" tabindex="-1"></a><span class="in">[U, S, V] = svd(A);</span></span>
+<span id="cb9-244"><a href="#cb9-244" aria-hidden="true" tabindex="-1"></a><span class="in">diag(S)</span></span>
+<span id="cb9-245"><a href="#cb9-245" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-246"><a href="#cb9-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-247"><a href="#cb9-247" aria-hidden="true" tabindex="-1"></a>**Python:**</span>
+<span id="cb9-248"><a href="#cb9-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-249"><a href="#cb9-249" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb9-250"><a href="#cb9-250" aria-hidden="true" tabindex="-1"></a>U, s, Vt <span class="op">=</span> np.linalg.svd(A)</span>
+<span id="cb9-251"><a href="#cb9-251" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"singular values ="</span>, s)</span>
+<span id="cb9-252"><a href="#cb9-252" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-253"><a href="#cb9-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-254"><a href="#cb9-254" aria-hidden="true" tabindex="-1"></a>**Expected:** singular values $\sigma_1 = \sqrt{20} \approx 4.472$ and $\sigma_2 = 0$ (up to floating-point noise like <span class="in">`1e-16`</span>).</span>
+<span id="cb9-255"><a href="#cb9-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-256"><a href="#cb9-256" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb9-257"><a href="#cb9-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-258"><a href="#cb9-258" aria-hidden="true" tabindex="-1"></a><span class="fu">## One-pager</span></span>
+<span id="cb9-259"><a href="#cb9-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-260"><a href="#cb9-260" aria-hidden="true" tabindex="-1"></a>Preview the <span class="co">[</span><span class="ot">Lab 6 ticket</span><span class="co">](lab-06-ticket.qmd)</span>; write on the hard copy in class.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
