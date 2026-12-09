@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-166690b9c768161ed89deb9505a7d440.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-50eb5b89b0de81519140945548e2bba6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -152,11 +152,16 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives">Learning objectives</a></li>
-  <li><a href="#math-connections" id="toc-math-connections" class="nav-link" data-scroll-target="#math-connections">Math connections</a></li>
-  <li><a href="#key-syntax-this-lab" id="toc-key-syntax-this-lab" class="nav-link" data-scroll-target="#key-syntax-this-lab">Key syntax (this lab)</a></li>
-  <li><a href="#part-a-discover-the-long-run-mix" id="toc-part-a-discover-the-long-run-mix" class="nav-link" data-scroll-target="#part-a-discover-the-long-run-mix">Part A — Discover the long-run mix</a></li>
-  <li><a href="#part-b-explain-with-eigenpairs" id="toc-part-b-explain-with-eigenpairs" class="nav-link" data-scroll-target="#part-b-explain-with-eigenpairs">Part B — Explain with eigenpairs</a></li>
+  <li><a href="#two-things-to-leave-with" id="toc-two-things-to-leave-with" class="nav-link active" data-scroll-target="#two-things-to-leave-with">Two things to leave with</a></li>
+  <li><a href="#the-model-local-wildlife-simplified" id="toc-the-model-local-wildlife-simplified" class="nav-link" data-scroll-target="#the-model-local-wildlife-simplified">The model (local wildlife, simplified)</a></li>
+  <li><a href="#key-syntax" id="toc-key-syntax" class="nav-link" data-scroll-target="#key-syntax">Key syntax</a></li>
+  <li><a href="#part-a-linear-dynamics-iterate-and-see" id="toc-part-a-linear-dynamics-iterate-and-see" class="nav-link" data-scroll-target="#part-a-linear-dynamics-iterate-and-see">Part A — Linear dynamics: iterate and see</a></li>
+  <li><a href="#part-b-computing-eigenpairs-in-software" id="toc-part-b-computing-eigenpairs-in-software" class="nav-link" data-scroll-target="#part-b-computing-eigenpairs-in-software">Part B — Computing eigenpairs in software</a>
+  <ul class="collapse">
+  <li><a href="#recipe-read-this-then-run-the-code" id="toc-recipe-read-this-then-run-the-code" class="nav-link" data-scroll-target="#recipe-read-this-then-run-the-code">Recipe (read this, then run the code)</a></li>
+  </ul></li>
+  <li><a href="#part-c-connect-eigenpairs-explain-the-dynamics" id="toc-part-c-connect-eigenpairs-explain-the-dynamics" class="nav-link" data-scroll-target="#part-c-connect-eigenpairs-explain-the-dynamics">Part C — Connect: eigenpairs explain the dynamics</a></li>
+  <li><a href="#close-kinetic-kernel-demo-after-part-c" id="toc-close-kinetic-kernel-demo-after-part-c" class="nav-link" data-scroll-target="#close-kinetic-kernel-demo-after-part-c">Close — Kinetic Kernel demo (after Part C)</a></li>
   <li><a href="#one-pager" id="toc-one-pager" class="nav-link" data-scroll-target="#one-pager">One-pager</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="lab-05.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
@@ -171,7 +176,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Lab 5 — Long-Run Mix and Eigen</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-<p class="subtitle lead">Friday, November 20 (~25–30 min)</p>
+<p class="subtitle lead">Friday, November 20 (~35–40 min)</p>
 </div>
 
 
@@ -183,7 +188,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">November 4, 2026</p>
+      <p class="date-modified">November 19, 2026</p>
     </div>
   </div>
     
@@ -195,24 +200,35 @@ window.Quarto = {
 
 
 <p><a href="lab-05.pdf">Download PDF</a></p>
-<p>Last updated: November 4, 2026.</p>
-<p>In class Friday, November 20 (same day as <a href="../lectures/lecture-30.html">Lecture 30</a> / <a href="../quizzes/quiz-10.html">Quiz 10</a>). Quiz 10 is Week 11 inverses / rank / determinants — <strong>not</strong> this lab.</p>
+<p>Last updated: November 19, 2026.</p>
+<p>In class Friday, November 20 (same day as <a href="../quizzes/quiz-10.html">Quiz 10</a>). <strong>No separate numbered lecture today.</strong> Quiz 10 is Week 11 inverses / rank / determinants — <strong>not</strong> this lab.</p>
 <p><strong>Credit:</strong> Lab points are for effort in class, not for a Canvas file upload. Preview the <a href="../labs/lab-05-ticket.html">one-pager</a>; write on the hard copy handed out in class.</p>
-<p><strong>Today’s story (discover, then explain).</strong> First iterate a campus model and notice that different starts share a long-run mix. Then use eigenvalues/vectors: that mix is the <strong><span class="math inline">\(\lambda=1\)</span> eigenvector</strong> (scaled); the other mode has <span class="math inline">\(|\lambda|&lt;1\)</span> and fades. Same ideas as <a href="../lectures/lecture-30.html">Lecture 30</a>.</p>
-<section id="learning-objectives" class="level2">
-<h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
+<section id="two-things-to-leave-with" class="level2">
+<h2 class="anchored" data-anchor-id="two-things-to-leave-with">Two things to leave with</h2>
 <ol type="1">
-<li>Iterate <span class="math inline">\(x_{t+1}=Ax_t\)</span> in software and describe a long-run pattern from two different starts.</li>
-<li>Find a steady state / eigenvector for <span class="math inline">\(\lambda=1\)</span> and scale it to a total population.</li>
-<li>Match software eigenpairs to the long-run mix and explain why other modes fade.</li>
+<li><strong>Software eigenpairs.</strong> How to ask Octave/Python for <span class="math inline">\((\lambda,v)\)</span>, how to <strong>read</strong> the output, and how to <strong>check</strong> <span class="math inline">\(Av\approx\lambda v\)</span>.<br>
+</li>
+<li><strong>Linear dynamics.</strong> What <span class="math inline">\(x_{t+1}=Ax_t\)</span> does over time, and why eigenpairs explain the long-run behavior you see in the plots.</li>
 </ol>
+<p>Hand definition from <a href="../lectures/lecture-28.html">Lecture 28</a>: <span class="math inline">\(Av=\lambda v\)</span> means “<span class="math inline">\(A\)</span> only rescales the direction <span class="math inline">\(v\)</span>.” Today that fact becomes a tool for dynamics.</p>
 </section>
-<section id="math-connections" class="level2">
-<h2 class="anchored" data-anchor-id="math-connections">Math connections</h2>
-<p><a href="../lectures/lecture-28.html">Lectures 28</a>–<a href="../lectures/lecture-30.html">30</a> (eigenvectors, characteristic equation, dominant behavior). Loop syntax from earlier labs / Lecture 22–23 dynamics.</p>
+<section id="the-model-local-wildlife-simplified" class="level2">
+<h2 class="anchored" data-anchor-id="the-model-local-wildlife-simplified">The model (local wildlife, simplified)</h2>
+<p><strong>Real setting.</strong> Bliss and Weckerly (2016) studied Roosevelt elk in the Prairie Creek drainage of Redwood National and State Parks (Humboldt County). They treat winter forage habitat as two mutually exclusive states — <strong>meadow</strong> vs <strong>forest</strong> — and estimate the probability an elk is using meadow on a survey day. For small male groups that probability is about <strong>41%</strong> meadow (so about <strong>59%</strong> forest).</p>
+<p><strong>Our toy model.</strong> The published paper estimates <em>habitat use</em>, not a weekly transition matrix. For this lab we use a simple closed <span class="math inline">\(2\times 2\)</span> transition model whose <strong>long-run meadow fraction is about 40%</strong>, matching that reported use rate. Think of a tracked group of <span class="math inline">\(1000\)</span> elk-weeks of location:</p>
+<p><span class="math display">\[
+x_t=\begin{bmatrix}m_t\\f_t\end{bmatrix}
+=\begin{bmatrix}\text{count in meadow}\\\text{count in forest}\end{bmatrix},
+\qquad
+x_{t+1}=A x_t,\qquad
+A=\begin{bmatrix}0.7&amp;0.2\\0.3&amp;0.8\end{bmatrix}.
+\]</span></p>
+<p>Columns of <span class="math inline">\(A\)</span> are “from”: of those in meadow, <span class="math inline">\(70\%\)</span> stay and <span class="math inline">\(30\%\)</span> move to forest; of those in forest, <span class="math inline">\(20\%\)</span> move to meadow and <span class="math inline">\(80\%\)</span> stay. Columns sum to <span class="math inline">\(1\)</span>, so <strong>total count is conserved</strong>.</p>
+<p>Citation (for interest; you do not need the paper in class): Bliss, L. M., &amp; Weckerly, F. W. (2016). Habitat use by male and female Roosevelt elk in northwestern California. <em>California Fish and Game</em>, 102(1), 8–16.</p>
+<p>References for the coding style: VMLS §9 (simulate a trajectory, then plot); Lachniet Ch. 4.1 (<code>eig</code>) and Ch. 4.2 (<span class="math inline">\(\lambda=1\)</span> equilibrium for a transition matrix).</p>
 </section>
-<section id="key-syntax-this-lab" class="level2">
-<h2 class="anchored" data-anchor-id="key-syntax-this-lab">Key syntax (this lab)</h2>
+<section id="key-syntax" class="level2">
+<h2 class="anchored" data-anchor-id="key-syntax">Key syntax</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -223,7 +239,7 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td>One step / loop</td>
+<td>Dynamics step</td>
 <td><code>x = A*x</code></td>
 <td><code>x = A @ x</code></td>
 </tr>
@@ -233,40 +249,237 @@ window.Quarto = {
 <td><code>lam, V = np.linalg.eig(A)</code></td>
 </tr>
 <tr class="odd">
-<td>Diagonal entries</td>
+<td>Read <span class="math inline">\(\lambda\)</span>’s</td>
 <td><code>diag(D)</code></td>
 <td><code>lam</code></td>
 </tr>
 <tr class="even">
-<td>Normalize / scale</td>
-<td><code>v/sum(v)</code></td>
-<td>same idea with NumPy</td>
+<td>Check a pair</td>
+<td><code>A*v - lam*v</code></td>
+<td><code>A @ v - lam*v</code></td>
+</tr>
+<tr class="odd">
+<td>Scale to total <span class="math inline">\(1000\)</span></td>
+<td><code>1000*v/sum(v)</code></td>
+<td><code>1000*v/np.sum(v)</code></td>
 </tr>
 </tbody>
 </table>
+<hr>
 </section>
-<section id="part-a-discover-the-long-run-mix" class="level2">
-<h2 class="anchored" data-anchor-id="part-a-discover-the-long-run-mix">Part A — Discover the long-run mix</h2>
-<p>Campus on/off counts <span class="math inline">\(x_t=\begin{bmatrix}c_t\\o_t\end{bmatrix}\)</span> with <span class="math display">\[
-A=\begin{bmatrix}0.7&amp;0.2\\0.3&amp;0.8\end{bmatrix}.
+<section id="part-a-linear-dynamics-iterate-and-see" class="level2">
+<h2 class="anchored" data-anchor-id="part-a-linear-dynamics-iterate-and-see">Part A — Linear dynamics: iterate and see</h2>
+<p><strong>Goal of Part A:</strong> understand what the system <span class="math inline">\(x_{t+1}=Ax_t\)</span> <em>does</em>, before using eigenvalues.</p>
+<p><strong>C5.0.</strong> Copy–run the starter (Octave <strong>or</strong> Python). It applies <span class="math inline">\(A\)</span> twenty times, prints a few states, and plots meadow / forest <strong>vs time</strong>.</p>
+<p>Record <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_5\)</span>, and <span class="math inline">\(x_{20}\)</span>. What does the time-plot show (rising / falling / leveling)?</p>
+<p><strong>Expected:</strong> <span class="math inline">\(x_1=(700,300)\)</span>; toward about <span class="math inline">\((400,600)\)</span> by <span class="math inline">\(t=20\)</span>. Meadow falls, forest rises, both flatten near a ~40% / 60% mix.</p>
+<p><strong>Octave</strong> (copy all):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode octave code-with-copy"><code class="sourceCode octave"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> [<span class="fl">0.7</span> <span class="fl">0.2</span><span class="op">;</span> <span class="fl">0.3</span> <span class="fl">0.8</span>]<span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>x0 <span class="op">=</span> [<span class="fl">1000</span><span class="op">;</span> <span class="fl">0</span>]<span class="op">;</span>          <span class="co">% everyone starts in meadow</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> <span class="fl">20</span><span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">zeros</span>(<span class="fl">2</span><span class="op">,</span> T<span class="op">+</span><span class="fl">1</span>)<span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>X(<span class="op">:,</span><span class="fl">1</span>) <span class="op">=</span> x0<span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="op">=</span> <span class="fl">1</span><span class="op">:</span>T</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  X(<span class="op">:,</span>t<span class="op">+</span><span class="fl">1</span>) <span class="op">=</span> A <span class="op">*</span> X(<span class="op">:,</span>t)<span class="op">;</span>   <span class="co">% the dynamics: x_{t+1} = A x_t</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>x1 <span class="op">=</span> X(<span class="op">:,</span><span class="fl">2</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>x5 <span class="op">=</span> X(<span class="op">:,</span><span class="fl">6</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>x20 <span class="op">=</span> X(<span class="op">:,</span>T<span class="op">+</span><span class="fl">1</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="fl">0</span><span class="op">:</span>T<span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">figure</span>(<span class="fl">1</span>)<span class="op">;</span> <span class="fu">clf</span><span class="op">;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(t<span class="op">,</span> X(<span class="fl">1</span><span class="op">,:</span>)<span class="op">,</span> <span class="st">'b-o'</span><span class="op">,</span> t<span class="op">,</span> X(<span class="fl">2</span><span class="op">,:</span>)<span class="op">,</span> <span class="st">'r-s'</span>)<span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">xlabel</span>(<span class="st">'t'</span>)<span class="op">;</span> <span class="fu">ylabel</span>(<span class="st">'count'</span>)<span class="op">;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">'meadow'</span><span class="op">,</span><span class="st">'forest'</span>)<span class="op">;</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span>(<span class="st">'Dynamics from x0=(1000,0)'</span>)<span class="op">;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">grid</span> on<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Python</strong> (copy all):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">0.7</span>, <span class="fl">0.2</span>],</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">0.3</span>, <span class="fl">0.8</span>]])</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>x0 <span class="op">=</span> np.array([<span class="fl">1000.0</span>, <span class="fl">0.0</span>])   <span class="co"># everyone starts in meadow</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> <span class="dv">20</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.zeros((<span class="dv">2</span>, T<span class="op">+</span><span class="dv">1</span>))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>X[:, <span class="dv">0</span>] <span class="op">=</span> x0</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(T):</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    X[:, t<span class="op">+</span><span class="dv">1</span>] <span class="op">=</span> A <span class="op">@</span> X[:, t]    <span class="co"># the dynamics: x_{t+1} = A x_t</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"x1 ="</span>, X[:, <span class="dv">1</span>])</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"x5 ="</span>, X[:, <span class="dv">5</span>])</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"x20 ="</span>, X[:, T])</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(T<span class="op">+</span><span class="dv">1</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>plt.figure(<span class="dv">1</span>)<span class="op">;</span> plt.clf()</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>plt.plot(t, X[<span class="dv">0</span>, :], <span class="st">'b-o'</span>, label<span class="op">=</span><span class="st">'meadow'</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>plt.plot(t, X[<span class="dv">1</span>, :], <span class="st">'r-s'</span>, label<span class="op">=</span><span class="st">'forest'</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'t'</span>)<span class="op">;</span> plt.ylabel(<span class="st">'count'</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>plt.legend()<span class="op">;</span> plt.grid(<span class="va">True</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Dynamics from x0=(1000,0)'</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>C5.1.</strong> Change <strong>only</strong> the start to <span class="math inline">\(x_0=(0,1000)\)</span> (everyone in forest) and re-run. What is <span class="math inline">\(x_{20}\)</span>? In one sentence: what is surprising if you only look at the two different <span class="math inline">\(x_0\)</span>’s?</p>
+<p><strong>Expected:</strong> again near <span class="math inline">\((400,600)\)</span>. Different starts can share the <strong>same long-run mix</strong>.</p>
+<p><strong>C5.1b.</strong> Plot the path in the <span class="math inline">\((m,f)\)</span>-plane (meadow vs forest). Where does it head?</p>
+<p><strong>Octave:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode octave code-with-copy"><code class="sourceCode octave"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">figure</span>(<span class="fl">2</span>)<span class="op">;</span> <span class="fu">clf</span><span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(X(<span class="fl">1</span><span class="op">,:</span>)<span class="op">,</span> X(<span class="fl">2</span><span class="op">,:</span>)<span class="op">,</span> <span class="st">'k.-'</span>)<span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">xlabel</span>(<span class="st">'meadow'</span>)<span class="op">;</span> <span class="fu">ylabel</span>(<span class="st">'forest'</span>)<span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span>(<span class="st">'State path under x -&gt; Ax'</span>)<span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span> equal<span class="op">;</span> <span class="fu">grid</span> on<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Python:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>plt.figure(<span class="dv">2</span>)<span class="op">;</span> plt.clf()</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>plt.plot(X[<span class="dv">0</span>, :], X[<span class="dv">1</span>, :], <span class="st">'k.-'</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'meadow'</span>)<span class="op">;</span> plt.ylabel(<span class="st">'forest'</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'State path under x -&gt; Ax'</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>plt.axis(<span class="st">'equal'</span>)<span class="op">;</span> plt.grid(<span class="va">True</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Checkpoint (dynamics).</strong> In one sentence: what did iterating <span class="math inline">\(x\mapsto Ax\)</span> reveal that you could not see from a single matrix–vector product?</p>
+<hr>
+</section>
+<section id="part-b-computing-eigenpairs-in-software" class="level2">
+<h2 class="anchored" data-anchor-id="part-b-computing-eigenpairs-in-software">Part B — Computing eigenpairs in software</h2>
+<p><strong>Goal of Part B:</strong> a reliable recipe for <span class="math inline">\((\lambda,v)\)</span> on the computer (Lecture 28 was by hand).</p>
+<section id="recipe-read-this-then-run-the-code" class="level3">
+<h3 class="anchored" data-anchor-id="recipe-read-this-then-run-the-code">Recipe (read this, then run the code)</h3>
+<ol type="1">
+<li>Call <code>eig</code> (syntax in the table above).<br>
+</li>
+<li><strong>Read the output:</strong> eigenvalues are <code>diag(D)</code> (Octave) or <code>lam</code> (Python). Matching eigenvectors are the <strong>columns</strong> of <code>V</code>, in the <strong>same order</strong>. Orders are <strong>not</strong> sorted — do not assume <span class="math inline">\(\lambda=1\)</span> is first.<br>
+</li>
+<li><strong>Always verify:</strong> pick a column <span class="math inline">\(v\)</span> and its <span class="math inline">\(\lambda\)</span>, compute <span class="math inline">\(Av-\lambda v\)</span>. It should be near the zero vector (floating-point noise is OK).<br>
+</li>
+<li>Scale <span class="math inline">\(v\)</span> only after you trust the pair (eigenvectors are unique up to nonzero multiple).</li>
+</ol>
+<p><strong>C5.2.</strong> Copy–run the eigen starter for the same <span class="math inline">\(A\)</span>. List both eigenvalues. Which has <span class="math inline">\(|\lambda|=1\)</span>? Which has <span class="math inline">\(|\lambda|&lt;1\)</span>?</p>
+<p><strong>Expected:</strong> <span class="math inline">\(\lambda=1\)</span> and <span class="math inline">\(\lambda=0.5\)</span> (either order).</p>
+<p><strong>Octave:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode octave code-with-copy"><code class="sourceCode octave"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>[V<span class="op">,</span> D] <span class="op">=</span> <span class="fu">eig</span>(A)<span class="op">;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>lam <span class="op">=</span> <span class="fu">diag</span>(D)    <span class="co">% eigenvalues (not sorted!)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>V                <span class="co">% column j goes with lam(j)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Python:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>lam, V <span class="op">=</span> np.linalg.eig(A)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"eigenvalues lam ="</span>, lam)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"V columns = eigenvectors:</span><span class="ch">\n</span><span class="st">"</span>, V)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># column j of V goes with lam[j]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>C5.3.</strong> Follow the recipe for the <span class="math inline">\(\lambda\approx 1\)</span> pair.</p>
+<ol type="a">
+<li>Select the column of <span class="math inline">\(V\)</span> for <span class="math inline">\(\lambda\)</span> closest to <span class="math inline">\(1\)</span>.<br>
+</li>
+<li>Print the residual <span class="math inline">\(Av-\lambda v\)</span> (near zero?).<br>
+</li>
+<li>Scale so the entries sum to <span class="math inline">\(1000\)</span>. Write the scaled vector.</li>
+</ol>
+<p><strong>Expected:</strong> residual <span class="math inline">\(\approx 0\)</span>; scaled mix <span class="math inline">\(\approx(400,600)\)</span> (a multiple of <span class="math inline">\((2,3)\)</span>) — about <strong>40% meadow / 60% forest</strong>, in line with the ~41% meadow use rate for small male groups in Bliss &amp; Weckerly.</p>
+<p><strong>Octave:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode octave code-with-copy"><code class="sourceCode octave"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>[<span class="op">~,</span> <span class="fu">j</span>] <span class="op">=</span> <span class="fu">min</span>(<span class="fu">abs</span>(lam <span class="op">-</span> <span class="fl">1</span>))<span class="op">;</span>  <span class="co">% index of lambda closest to 1</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> V(<span class="op">:,</span> <span class="fu">j</span>)<span class="op">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>lam1 <span class="op">=</span> lam(<span class="fu">j</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>residual <span class="op">=</span> A<span class="op">*</span>v <span class="op">-</span> lam1<span class="op">*</span>v      <span class="co">% must be ~0  &lt;-- the check</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>v_scaled <span class="op">=</span> <span class="fl">1000</span> <span class="op">*</span> v <span class="op">/</span> <span class="fu">sum</span>(v)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Python:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>j <span class="op">=</span> <span class="bu">int</span>(np.argmin(np.<span class="bu">abs</span>(lam <span class="op">-</span> <span class="dv">1</span>)))  <span class="co"># index of lambda closest to 1</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> V[:, j]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>lam1 <span class="op">=</span> lam[j]</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"lambda ="</span>, lam1)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"residual Av - lam v ="</span>, A <span class="op">@</span> v <span class="op">-</span> lam1 <span class="op">*</span> v)  <span class="co"># must be ~0</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>v_scaled <span class="op">=</span> <span class="dv">1000</span> <span class="op">*</span> v <span class="op">/</span> np.<span class="bu">sum</span>(v)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"scaled mix ="</span>, v_scaled)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Checkpoint (software).</strong> In one sentence: how do you know a printed <span class="math inline">\((\lambda,v)\)</span> from <code>eig</code> is trustworthy?</p>
+<hr>
+</section>
+</section>
+<section id="part-c-connect-eigenpairs-explain-the-dynamics" class="level2">
+<h2 class="anchored" data-anchor-id="part-c-connect-eigenpairs-explain-the-dynamics">Part C — Connect: eigenpairs explain the dynamics</h2>
+<p><strong>Goal of Part C:</strong> use Part B to explain Part A.</p>
+<p><strong>Why this works (keep).</strong> If <span class="math inline">\(Av=\lambda v\)</span> and you start at <span class="math inline">\(x_0=v\)</span>, then <span class="math display">\[
+x_t=A^t v=\lambda^t v.
+\]</span> So that direction only <strong>rescales</strong> each step. For today’s <span class="math inline">\(A\)</span>:</p>
+<ul>
+<li><span class="math inline">\(\lambda=1\)</span>: <span class="math inline">\(A^tv=v\)</span> — a <strong>steady</strong> mix (equilibrium).<br>
+</li>
+<li><span class="math inline">\(|\lambda|=0.5&lt;1\)</span>: that mode <strong>fades</strong> toward <span class="math inline">\(0\)</span>.</li>
+</ul>
+<p><strong>Combinations.</strong> For this <span class="math inline">\(A\)</span>, the two eigenvectors form a <strong>basis</strong> of <span class="math inline">\(\mathbb{R}^2\)</span>: any start is <span class="math inline">\(x_0=c_1 v_1+c_2 v_2\)</span>, and then <span class="math display">\[
+x_t=c_1(1)^t v_1+c_2(0.5)^t v_2.
+\]</span> After many steps the second term vanishes, so only the <span class="math inline">\(\lambda=1\)</span> mix remains (scaled to total <span class="math inline">\(1000\)</span>). That is why two different starts shared the same long-run mix.</p>
+<p><strong>Note (later courses).</strong> This “write <span class="math inline">\(x_0\)</span> in the eigenbasis and evolve each piece” story needs a full set of eigenvectors — <span class="math inline">\(A\)</span> is <strong>diagonalizable</strong>. Your Lab 5 matrices are. Some matrices are not; that case is left for a later linear algebra / dynamical systems course.</p>
+<p><strong>C5.4.</strong> Compare your scaled <span class="math inline">\(\lambda=1\)</span> vector from C5.3 to <span class="math inline">\(x_{20}\)</span> from Part A. Overlay it on the plane plot.</p>
+<p><strong>Octave:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode octave code-with-copy"><code class="sourceCode octave"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">figure</span>(<span class="fl">2</span>)<span class="op">;</span> <span class="fu">hold</span> on<span class="op">;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(v_scaled(<span class="fl">1</span>)<span class="op">,</span> v_scaled(<span class="fl">2</span>)<span class="op">,</span> <span class="st">'gp'</span><span class="op">,</span> <span class="st">'MarkerSize'</span><span class="op">,</span> <span class="fl">14</span>)<span class="op">;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">'trajectory'</span><span class="op">,</span><span class="st">'lambda=1 mix'</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Python:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>plt.figure(<span class="dv">2</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>plt.plot(v_scaled[<span class="dv">0</span>], v_scaled[<span class="dv">1</span>], <span class="st">'gp'</span>, markersize<span class="op">=</span><span class="dv">14</span>, label<span class="op">=</span><span class="st">'lambda=1 mix'</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>C5.5.</strong> Dynamics check: start <strong>exactly</strong> at the scaled mix and take a few steps. What happens? (One sentence.)</p>
+<p><strong>Octave:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode octave code-with-copy"><code class="sourceCode octave"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> v_scaled<span class="op">;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> A<span class="op">*</span>y<span class="op">;</span> y <span class="op">=</span> A<span class="op">*</span>y<span class="op">;</span> y <span class="op">=</span> A<span class="op">*</span>y   <span class="co">% still ~ v_scaled</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Python:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> v_scaled.copy()</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> A <span class="op">@</span> y</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y)   <span class="co"># still ~ v_scaled</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Expected:</strong> the state barely moves — <span class="math inline">\(\lambda=1\)</span> really is a steady state of the dynamics.</p>
+<p><strong>C5.5b.</strong> Start on a <strong>linear combination</strong> of both eigen-directions (not just one). For this <span class="math inline">\(A\)</span> you can check by hand: <span class="math display">\[
+v_1=\begin{bmatrix}2\\3\end{bmatrix}\ (\lambda=1),\qquad
+v_2=\begin{bmatrix}1\\-1\end{bmatrix}\ (\lambda=0.5).
+\]</span> Take <span class="math inline">\(c_1=200\)</span>, <span class="math inline">\(c_2=100\)</span>, so <span class="math display">\[
+x_0=200\,v_1+100\,v_2=\begin{bmatrix}500\\500\end{bmatrix}.
+\]</span> The theory says <span class="math display">\[
+x_t=200\,v_1+100\,(0.5)^t\,v_2.
 \]</span></p>
-<p><strong>C5.0.</strong> Enter <span class="math inline">\(A\)</span> and <span class="math inline">\(x_0=(1000,0)\)</span>. Print <span class="math inline">\(x_1=Ax_0\)</span>. Then iterate about <span class="math inline">\(20\)</span> steps; record <span class="math inline">\(x_5\)</span> and <span class="math inline">\(x_{20}\)</span> (or the last state). Roughly where do the populations settle?</p>
-<p><strong>Expected:</strong> <span class="math inline">\(x_1=(700,300)\)</span>; toward about <span class="math inline">\((400,600)\)</span> by <span class="math inline">\(t=20\)</span>.</p>
-<p><strong>C5.1.</strong> Restart from <span class="math inline">\(x_0=(0,1000)\)</span>. After <span class="math inline">\(20\)</span> steps, what happens? In one sentence, what is surprising if you only look at the starting point?</p>
-<p><strong>Expected:</strong> again near <span class="math inline">\((400,600)\)</span>. Different starts can head toward the same long-run mix.</p>
+<ol type="a">
+<li>Copy–run: build <span class="math inline">\(x_0\)</span>, apply <span class="math inline">\(A\)</span> a few times, and also evaluate the formula. Do they match at <span class="math inline">\(t=1,2,4\)</span>?<br>
+</li>
+<li>As <span class="math inline">\(t\)</span> grows, which term disappears? What mix do you approach?</li>
+</ol>
+<p><strong>Octave:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode octave code-with-copy"><code class="sourceCode octave"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> [<span class="fl">2</span><span class="op">;</span> <span class="fl">3</span>]<span class="op">;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>v2 <span class="op">=</span> [<span class="fl">1</span><span class="op">;</span> <span class="op">-</span><span class="fl">1</span>]<span class="op">;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>c1 <span class="op">=</span> <span class="fl">200</span><span class="op">;</span> c2 <span class="op">=</span> <span class="fl">100</span><span class="op">;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>x0 <span class="op">=</span> c1<span class="op">*</span>v1 <span class="op">+</span> c2<span class="op">*</span>v2   <span class="co">% should be [500; 500]</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> x0<span class="op">;</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="op">=</span> [<span class="fl">1</span> <span class="fl">2</span> <span class="fl">4</span>]</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  x <span class="op">=</span> A<span class="op">*</span>x<span class="op">;</span>                              <span class="co">% iterate</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  x_formula <span class="op">=</span> c1<span class="op">*</span>v1 <span class="op">+</span> c2<span class="op">*</span>(<span class="fl">0.5</span>)<span class="op">^</span>t<span class="op">*</span>v2<span class="op">;</span>   <span class="co">% theory</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fprintf</span>(<span class="st">'t=%d  Ax...=%s  formula=%s\n'</span><span class="op">,</span> t<span class="op">,</span> <span class="fu">mat2str</span>(x<span class="op">',</span><span class="fl">3</span>)<span class="op">,</span> <span class="fu">mat2str</span>(x_formula<span class="op">',</span><span class="fl">3</span>))<span class="op">;</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Python:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> np.array([<span class="fl">2.0</span>, <span class="fl">3.0</span>])</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>v2 <span class="op">=</span> np.array([<span class="fl">1.0</span>, <span class="op">-</span><span class="fl">1.0</span>])</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>c1, c2 <span class="op">=</span> <span class="fl">200.0</span>, <span class="fl">100.0</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>x0 <span class="op">=</span> c1<span class="op">*</span>v1 <span class="op">+</span> c2<span class="op">*</span>v2</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"x0 ="</span>, x0)   <span class="co"># [500, 500]</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> x0.copy()</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>]:</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> A <span class="op">@</span> x</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    x_formula <span class="op">=</span> c1<span class="op">*</span>v1 <span class="op">+</span> c2<span class="op">*</span>(<span class="fl">0.5</span>)<span class="op">**</span>t <span class="op">*</span> v2</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"t=</span><span class="sc">{</span>t<span class="sc">}</span><span class="ss">  iterate=</span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">  formula=</span><span class="sc">{</span>x_formula<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Expected:</strong> iterate matches formula; <span class="math inline">\((0.5)^t\)</span> term → <span class="math inline">\(0\)</span>; approach <span class="math inline">\(200\,v_1=(400,600)\)</span>.</p>
+<p><strong>C5.6.</strong> One or two sentences connecting Part A to Part B: why did both starts settle near the same mix?</p>
+<p><strong>C5.7.</strong> (If time.) Run <code>eig</code> on <span class="math inline">\(R=\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}\)</span>. What <span class="math inline">\(\lambda\)</span> appear? How does that match Lecture 28’s “spinning / no real eigen-direction” preview?</p>
 </section>
-<section id="part-b-explain-with-eigenpairs" class="level2">
-<h2 class="anchored" data-anchor-id="part-b-explain-with-eigenpairs">Part B — Explain with eigenpairs</h2>
-<p><strong>C5.2.</strong> Compute all eigenvalues of <span class="math inline">\(A\)</span> in software. Which one has magnitude <span class="math inline">\(1\)</span>? Which has <span class="math inline">\(|\lambda|&lt;1\)</span>?</p>
-<p><strong>Expected:</strong> <span class="math inline">\(\lambda_1=1\)</span> and <span class="math inline">\(\lambda_2=0.5\)</span> (order may differ).</p>
-<p><strong>C5.3.</strong> Find an eigenvector for <span class="math inline">\(\lambda=1\)</span> (or solve <span class="math inline">\((A-I)x=0\)</span>). Scale so the two entries sum to <span class="math inline">\(1000\)</span>. Compare to your <span class="math inline">\(x_{20}\)</span> from Part A. One sentence: why does iteration settle there?</p>
-<p><strong>Expected:</strong> a multiple of <span class="math inline">\((2,3)\)</span> — e.g.&nbsp;<span class="math inline">\((400,600)\)</span>. The long-run state is that <span class="math inline">\(\lambda=1\)</span> direction; the other mode shrinks because <span class="math inline">\(|\lambda_2|&lt;1\)</span>.</p>
-<p><strong>C5.4.</strong> (If time.) Capstone preview: SVD keeps the <strong>largest</strong> singular values. In one sentence, how is “keep the big directions” similar to “the <span class="math inline">\(\lambda=1\)</span> mode wins the long run”?</p>
-<p><strong>Expected:</strong> both pick the directions that dominate the object (image vs.&nbsp;iterated state).</p>
+<section id="close-kinetic-kernel-demo-after-part-c" class="level2">
+<h2 class="anchored" data-anchor-id="close-kinetic-kernel-demo-after-part-c">Close — Kinetic Kernel demo (after Part C)</h2>
+<p><strong>Do this at the end</strong>, not at the start (Part A is for discovering trajectories before eigenpairs).</p>
+<p>Open <a href="https://www.thekinetickernel.com/d/dynamical-systems">Where does (xAx) lead?</a> (The Kinetic Kernel).</p>
+<ol type="1">
+<li>Use the <strong>Markov</strong> preset, or enter today’s elk matrix <span class="math inline">\(A=\begin{bmatrix}0.7&amp;0.2\\0.3&amp;0.8\end{bmatrix}\)</span>.</li>
+<li>Drag two different starts (x_0) and watch the iterates — same long-run direction as Parts A–C.</li>
+<li>Turn on <strong>eigenlines / decomposition</strong>: match () (stays) and (||&lt;1) (fades) to C5.5b’s <span class="math inline">\(x_t=c_1(1)^t v_1+c_2(0.5)^t v_2\)</span>.</li>
+</ol>
+<p>Geometry warm-up from Wednesday was <a href="https://eigshow.web.app/">eigshow</a>; this demo is the dynamics sequel.</p>
 </section>
 <section id="one-pager" class="level2">
 <h2 class="anchored" data-anchor-id="one-pager">One-pager</h2>
-<p>Preview the <a href="../labs/lab-05-ticket.html">Lab 5 ticket</a>; write on the hard copy in class.</p>
+<p>Preview the <a href="../labs/lab-05-ticket.html">Lab 5 ticket</a>; write on the hard copy in class. <strong>Front:</strong> elk checklist (Parts A–C). <strong>Back (if time / take-home):</strong> two more paper-inspired <span class="math inline">\(2\times 2\)</span> stories (harbor seals; Humboldt Bay coho) plus short non-story syntax/concept drills.</p>
 
 
 <!-- -->
@@ -730,78 +943,358 @@ A=\begin{bmatrix}0.7&amp;0.2\\0.3&amp;0.8\end{bmatrix}.
     }
   });
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Lab 5 — Long-Run Mix and Eigen"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Friday, November 20 (~25–30 min)"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">date-modified:</span><span class="co"> 2026-11-04</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf: default</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>::: {.content-visible unless-format="pdf"}</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Download PDF</span><span class="co">](lab-05.pdf)</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>Last updated: November 4, 2026.</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>In class Friday, November 20 (same day as <span class="co">[</span><span class="ot">Lecture 30</span><span class="co">](../lectures/lecture-30.qmd)</span> / <span class="co">[</span><span class="ot">Quiz 10</span><span class="co">](../quizzes/quiz-10.qmd)</span>). Quiz 10 is Week 11 inverses / rank / determinants — **not** this lab.</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>**Credit:** Lab points are for effort in class, not for a Canvas file upload. Preview the <span class="co">[</span><span class="ot">one-pager</span><span class="co">](lab-05-ticket.qmd)</span>; write on the hard copy handed out in class.</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>**Today’s story (discover, then explain).** First iterate a campus model and notice that different starts share a long-run mix. Then use eigenvalues/vectors: that mix is the **$\lambda=1$ eigenvector** (scaled); the other mode has $|\lambda|&lt;1$ and fades. Same ideas as <span class="co">[</span><span class="ot">Lecture 30</span><span class="co">](../lectures/lecture-30.qmd)</span>.</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Learning objectives</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Iterate $x_{t+1}=Ax_t$ in software and describe a long-run pattern from two different starts.</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Find a steady state / eigenvector for $\lambda=1$ and scale it to a total population.</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Match software eigenpairs to the long-run mix and explain why other modes fade.</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="fu">## Math connections</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Lectures 28</span><span class="co">](../lectures/lecture-28.qmd)</span>–<span class="co">[</span><span class="ot">30</span><span class="co">](../lectures/lecture-30.qmd)</span> (eigenvectors, characteristic equation, dominant behavior). Loop syntax from earlier labs / Lecture 22–23 dynamics.</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="fu">## Key syntax (this lab)</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Task <span class="pp">|</span> Octave <span class="pp">|</span> Python <span class="pp">|</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|--------|--------|</span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> One step / loop <span class="pp">|</span> <span class="in">`x = A*x`</span> <span class="pp">|</span> <span class="in">`x = A @ x`</span> <span class="pp">|</span></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Eigenpairs <span class="pp">|</span> <span class="in">`[V,D]=eig(A)`</span> <span class="pp">|</span> <span class="in">`lam, V = np.linalg.eig(A)`</span> <span class="pp">|</span></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Diagonal entries <span class="pp">|</span> <span class="in">`diag(D)`</span> <span class="pp">|</span> <span class="in">`lam`</span> <span class="pp">|</span></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Normalize / scale <span class="pp">|</span> <span class="in">`v/sum(v)`</span> <span class="pp">|</span> same idea with NumPy <span class="pp">|</span></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part A — Discover the long-run mix</span></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>Campus on/off counts $x_t=\begin{bmatrix}c_t<span class="sc">\\</span>o_t\end{bmatrix}$ with</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>A=\begin{bmatrix}0.7&amp;0.2<span class="sc">\\</span>0.3&amp;0.8\end{bmatrix}.</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>**C5.0.** Enter $A$ and $x_0=(1000,0)$. Print $x_1=Ax_0$. Then iterate about $20$ steps; record $x_5$ and $x_{20}$ (or the last state). Roughly where do the populations settle?</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>**Expected:** $x_1=(700,300)$; toward about $(400,600)$ by $t=20$.</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>**C5.1.** Restart from $x_0=(0,1000)$. After $20$ steps, what happens? In one sentence, what is surprising if you only look at the starting point?</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>**Expected:** again near $(400,600)$. Different starts can head toward the same long-run mix.</span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part B — Explain with eigenpairs</span></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>**C5.2.** Compute all eigenvalues of $A$ in software. Which one has magnitude $1$? Which has $|\lambda|&lt;1$?</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>**Expected:** $\lambda_1=1$ and $\lambda_2=0.5$ (order may differ).</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>**C5.3.** Find an eigenvector for $\lambda=1$ (or solve $(A-I)x=0$). Scale so the two entries sum to $1000$. Compare to your $x_{20}$ from Part A. One sentence: why does iteration settle there?</span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>**Expected:** a multiple of $(2,3)$ — e.g. $(400,600)$. The long-run state is that $\lambda=1$ direction; the other mode shrinks because $|\lambda_2|&lt;1$.</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>**C5.4.** (If time.) Capstone preview: SVD keeps the **largest** singular values. In one sentence, how is “keep the big directions” similar to “the $\lambda=1$ mode wins the long run”?</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>**Expected:** both pick the directions that dominate the object (image vs. iterated state).</span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="fu">## One-pager</span></span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>Preview the <span class="co">[</span><span class="ot">Lab 5 ticket</span><span class="co">](lab-05-ticket.qmd)</span>; write on the hard copy in class.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Lab 5 — Long-Run Mix and Eigen"</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Friday, November 20 (~35–40 min)"</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="an">date-modified:</span><span class="co"> 2026-11-19</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf: default</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>::: {.content-visible unless-format="pdf"}</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Download PDF</span><span class="co">](lab-05.pdf)</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>Last updated: November 19, 2026.</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>In class Friday, November 20 (same day as <span class="co">[</span><span class="ot">Quiz 10</span><span class="co">](../quizzes/quiz-10.qmd)</span>). **No separate numbered lecture today.** Quiz 10 is Week 11 inverses / rank / determinants — **not** this lab.</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>**Credit:** Lab points are for effort in class, not for a Canvas file upload. Preview the <span class="co">[</span><span class="ot">one-pager</span><span class="co">](lab-05-ticket.qmd)</span>; write on the hard copy handed out in class.</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## Two things to leave with</span></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Software eigenpairs.** How to ask Octave/Python for $(\lambda,v)$, how to **read** the output, and how to **check** $Av\approx\lambda v$.  </span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Linear dynamics.** What $x_{t+1}=Ax_t$ does over time, and why eigenpairs explain the long-run behavior you see in the plots.</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>Hand definition from <span class="co">[</span><span class="ot">Lecture 28</span><span class="co">](../lectures/lecture-28.qmd)</span>: $Av=\lambda v$ means “$A$ only rescales the direction $v$.” Today that fact becomes a tool for dynamics.</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## The model (local wildlife, simplified)</span></span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>**Real setting.** Bliss and Weckerly (2016) studied Roosevelt elk in the Prairie Creek drainage of Redwood National and State Parks (Humboldt County). They treat winter forage habitat as two mutually exclusive states — **meadow** vs **forest** — and estimate the probability an elk is using meadow on a survey day. For small male groups that probability is about **41%** meadow (so about **59%** forest).</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>**Our toy model.** The published paper estimates *habitat use*, not a weekly transition matrix. For this lab we use a simple closed $2\times 2$ transition model whose **long-run meadow fraction is about 40%**, matching that reported use rate. Think of a tracked group of $1000$ elk-weeks of location:</span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>x_t=\begin{bmatrix}m_t<span class="sc">\\</span>f_t\end{bmatrix}</span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>=\begin{bmatrix}\text{count in meadow}<span class="sc">\\</span>\text{count in forest}\end{bmatrix},</span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a>\qquad</span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>x_{t+1}=A x_t,\qquad</span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a>A=\begin{bmatrix}0.7&amp;0.2<span class="sc">\\</span>0.3&amp;0.8\end{bmatrix}.</span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>Columns of $A$ are “from”: of those in meadow, $70\%$ stay and $30\%$ move to forest; of those in forest, $20\%$ move to meadow and $80\%$ stay. Columns sum to $1$, so **total count is conserved**.</span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>Citation (for interest; you do not need the paper in class): Bliss, L. M., &amp; Weckerly, F. W. (2016). Habitat use by male and female Roosevelt elk in northwestern California. *California Fish and Game*, 102(1), 8–16.</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>References for the coding style: VMLS §9 (simulate a trajectory, then plot); Lachniet Ch. 4.1 (<span class="in">`eig`</span>) and Ch. 4.2 ($\lambda=1$ equilibrium for a transition matrix).</span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a><span class="fu">## Key syntax</span></span>
+<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Task <span class="pp">|</span> Octave <span class="pp">|</span> Python <span class="pp">|</span></span>
+<span id="cb15-50"><a href="#cb15-50" aria-hidden="true" tabindex="-1"></a><span class="pp">|------|--------|--------|</span></span>
+<span id="cb15-51"><a href="#cb15-51" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Dynamics step <span class="pp">|</span> <span class="in">`x = A*x`</span> <span class="pp">|</span> <span class="in">`x = A @ x`</span> <span class="pp">|</span></span>
+<span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Eigenpairs <span class="pp">|</span> <span class="in">`[V,D]=eig(A)`</span> <span class="pp">|</span> <span class="in">`lam, V = np.linalg.eig(A)`</span> <span class="pp">|</span></span>
+<span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Read $\lambda$’s <span class="pp">|</span> <span class="in">`diag(D)`</span> <span class="pp">|</span> <span class="in">`lam`</span> <span class="pp">|</span></span>
+<span id="cb15-54"><a href="#cb15-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Check a pair <span class="pp">|</span> <span class="in">`A*v - lam*v`</span> <span class="pp">|</span> <span class="in">`A @ v - lam*v`</span> <span class="pp">|</span></span>
+<span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Scale to total $1000$ <span class="pp">|</span> <span class="in">`1000*v/sum(v)`</span> <span class="pp">|</span> <span class="in">`1000*v/np.sum(v)`</span> <span class="pp">|</span></span>
+<span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-57"><a href="#cb15-57" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb15-58"><a href="#cb15-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-59"><a href="#cb15-59" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part A — Linear dynamics: iterate and see</span></span>
+<span id="cb15-60"><a href="#cb15-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-61"><a href="#cb15-61" aria-hidden="true" tabindex="-1"></a>**Goal of Part A:** understand what the system $x_{t+1}=Ax_t$ *does*, before using eigenvalues.</span>
+<span id="cb15-62"><a href="#cb15-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-63"><a href="#cb15-63" aria-hidden="true" tabindex="-1"></a>**C5.0.** Copy–run the starter (Octave **or** Python). It applies $A$ twenty times, prints a few states, and plots meadow / forest **vs time**.</span>
+<span id="cb15-64"><a href="#cb15-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-65"><a href="#cb15-65" aria-hidden="true" tabindex="-1"></a>Record $x_1$, $x_5$, and $x_{20}$. What does the time-plot show (rising / falling / leveling)?</span>
+<span id="cb15-66"><a href="#cb15-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-67"><a href="#cb15-67" aria-hidden="true" tabindex="-1"></a>**Expected:** $x_1=(700,300)$; toward about $(400,600)$ by $t=20$. Meadow falls, forest rises, both flatten near a ~40% / 60% mix.</span>
+<span id="cb15-68"><a href="#cb15-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-69"><a href="#cb15-69" aria-hidden="true" tabindex="-1"></a>**Octave** (copy all):</span>
+<span id="cb15-70"><a href="#cb15-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-71"><a href="#cb15-71" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
+<span id="cb15-72"><a href="#cb15-72" aria-hidden="true" tabindex="-1"></a><span class="in">A = [0.7 0.2; 0.3 0.8];</span></span>
+<span id="cb15-73"><a href="#cb15-73" aria-hidden="true" tabindex="-1"></a><span class="in">x0 = [1000; 0];          % everyone starts in meadow</span></span>
+<span id="cb15-74"><a href="#cb15-74" aria-hidden="true" tabindex="-1"></a><span class="in">T = 20;</span></span>
+<span id="cb15-75"><a href="#cb15-75" aria-hidden="true" tabindex="-1"></a><span class="in">X = zeros(2, T+1);</span></span>
+<span id="cb15-76"><a href="#cb15-76" aria-hidden="true" tabindex="-1"></a><span class="in">X(:,1) = x0;</span></span>
+<span id="cb15-77"><a href="#cb15-77" aria-hidden="true" tabindex="-1"></a><span class="in">for t = 1:T</span></span>
+<span id="cb15-78"><a href="#cb15-78" aria-hidden="true" tabindex="-1"></a><span class="in">  X(:,t+1) = A * X(:,t);   % the dynamics: x_{t+1} = A x_t</span></span>
+<span id="cb15-79"><a href="#cb15-79" aria-hidden="true" tabindex="-1"></a><span class="in">end</span></span>
+<span id="cb15-80"><a href="#cb15-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-81"><a href="#cb15-81" aria-hidden="true" tabindex="-1"></a><span class="in">x1 = X(:,2)</span></span>
+<span id="cb15-82"><a href="#cb15-82" aria-hidden="true" tabindex="-1"></a><span class="in">x5 = X(:,6)</span></span>
+<span id="cb15-83"><a href="#cb15-83" aria-hidden="true" tabindex="-1"></a><span class="in">x20 = X(:,T+1)</span></span>
+<span id="cb15-84"><a href="#cb15-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-85"><a href="#cb15-85" aria-hidden="true" tabindex="-1"></a><span class="in">t = 0:T;</span></span>
+<span id="cb15-86"><a href="#cb15-86" aria-hidden="true" tabindex="-1"></a><span class="in">figure(1); clf;</span></span>
+<span id="cb15-87"><a href="#cb15-87" aria-hidden="true" tabindex="-1"></a><span class="in">plot(t, X(1,:), 'b-o', t, X(2,:), 'r-s');</span></span>
+<span id="cb15-88"><a href="#cb15-88" aria-hidden="true" tabindex="-1"></a><span class="in">xlabel('t'); ylabel('count');</span></span>
+<span id="cb15-89"><a href="#cb15-89" aria-hidden="true" tabindex="-1"></a><span class="in">legend('meadow','forest');</span></span>
+<span id="cb15-90"><a href="#cb15-90" aria-hidden="true" tabindex="-1"></a><span class="in">title('Dynamics from x0=(1000,0)');</span></span>
+<span id="cb15-91"><a href="#cb15-91" aria-hidden="true" tabindex="-1"></a><span class="in">grid on;</span></span>
+<span id="cb15-92"><a href="#cb15-92" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-93"><a href="#cb15-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-94"><a href="#cb15-94" aria-hidden="true" tabindex="-1"></a>**Python** (copy all):</span>
+<span id="cb15-95"><a href="#cb15-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-96"><a href="#cb15-96" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb15-97"><a href="#cb15-97" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb15-98"><a href="#cb15-98" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb15-99"><a href="#cb15-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-100"><a href="#cb15-100" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">0.7</span>, <span class="fl">0.2</span>],</span>
+<span id="cb15-101"><a href="#cb15-101" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">0.3</span>, <span class="fl">0.8</span>]])</span>
+<span id="cb15-102"><a href="#cb15-102" aria-hidden="true" tabindex="-1"></a>x0 <span class="op">=</span> np.array([<span class="fl">1000.0</span>, <span class="fl">0.0</span>])   <span class="co"># everyone starts in meadow</span></span>
+<span id="cb15-103"><a href="#cb15-103" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> <span class="dv">20</span></span>
+<span id="cb15-104"><a href="#cb15-104" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.zeros((<span class="dv">2</span>, T<span class="op">+</span><span class="dv">1</span>))</span>
+<span id="cb15-105"><a href="#cb15-105" aria-hidden="true" tabindex="-1"></a>X[:, <span class="dv">0</span>] <span class="op">=</span> x0</span>
+<span id="cb15-106"><a href="#cb15-106" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(T):</span>
+<span id="cb15-107"><a href="#cb15-107" aria-hidden="true" tabindex="-1"></a>    X[:, t<span class="op">+</span><span class="dv">1</span>] <span class="op">=</span> A <span class="op">@</span> X[:, t]    <span class="co"># the dynamics: x_{t+1} = A x_t</span></span>
+<span id="cb15-108"><a href="#cb15-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-109"><a href="#cb15-109" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"x1 ="</span>, X[:, <span class="dv">1</span>])</span>
+<span id="cb15-110"><a href="#cb15-110" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"x5 ="</span>, X[:, <span class="dv">5</span>])</span>
+<span id="cb15-111"><a href="#cb15-111" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"x20 ="</span>, X[:, T])</span>
+<span id="cb15-112"><a href="#cb15-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-113"><a href="#cb15-113" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(T<span class="op">+</span><span class="dv">1</span>)</span>
+<span id="cb15-114"><a href="#cb15-114" aria-hidden="true" tabindex="-1"></a>plt.figure(<span class="dv">1</span>)<span class="op">;</span> plt.clf()</span>
+<span id="cb15-115"><a href="#cb15-115" aria-hidden="true" tabindex="-1"></a>plt.plot(t, X[<span class="dv">0</span>, :], <span class="st">'b-o'</span>, label<span class="op">=</span><span class="st">'meadow'</span>)</span>
+<span id="cb15-116"><a href="#cb15-116" aria-hidden="true" tabindex="-1"></a>plt.plot(t, X[<span class="dv">1</span>, :], <span class="st">'r-s'</span>, label<span class="op">=</span><span class="st">'forest'</span>)</span>
+<span id="cb15-117"><a href="#cb15-117" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'t'</span>)<span class="op">;</span> plt.ylabel(<span class="st">'count'</span>)</span>
+<span id="cb15-118"><a href="#cb15-118" aria-hidden="true" tabindex="-1"></a>plt.legend()<span class="op">;</span> plt.grid(<span class="va">True</span>)</span>
+<span id="cb15-119"><a href="#cb15-119" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Dynamics from x0=(1000,0)'</span>)</span>
+<span id="cb15-120"><a href="#cb15-120" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb15-121"><a href="#cb15-121" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-122"><a href="#cb15-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-123"><a href="#cb15-123" aria-hidden="true" tabindex="-1"></a>**C5.1.** Change **only** the start to $x_0=(0,1000)$ (everyone in forest) and re-run. What is $x_{20}$? In one sentence: what is surprising if you only look at the two different $x_0$’s?</span>
+<span id="cb15-124"><a href="#cb15-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-125"><a href="#cb15-125" aria-hidden="true" tabindex="-1"></a>**Expected:** again near $(400,600)$. Different starts can share the **same long-run mix**.</span>
+<span id="cb15-126"><a href="#cb15-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-127"><a href="#cb15-127" aria-hidden="true" tabindex="-1"></a>**C5.1b.** Plot the path in the $(m,f)$-plane (meadow vs forest). Where does it head?</span>
+<span id="cb15-128"><a href="#cb15-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-129"><a href="#cb15-129" aria-hidden="true" tabindex="-1"></a>**Octave:**</span>
+<span id="cb15-130"><a href="#cb15-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-131"><a href="#cb15-131" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
+<span id="cb15-132"><a href="#cb15-132" aria-hidden="true" tabindex="-1"></a><span class="in">figure(2); clf;</span></span>
+<span id="cb15-133"><a href="#cb15-133" aria-hidden="true" tabindex="-1"></a><span class="in">plot(X(1,:), X(2,:), 'k.-');</span></span>
+<span id="cb15-134"><a href="#cb15-134" aria-hidden="true" tabindex="-1"></a><span class="in">xlabel('meadow'); ylabel('forest');</span></span>
+<span id="cb15-135"><a href="#cb15-135" aria-hidden="true" tabindex="-1"></a><span class="in">title('State path under x -&gt; Ax');</span></span>
+<span id="cb15-136"><a href="#cb15-136" aria-hidden="true" tabindex="-1"></a><span class="in">axis equal; grid on;</span></span>
+<span id="cb15-137"><a href="#cb15-137" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-138"><a href="#cb15-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-139"><a href="#cb15-139" aria-hidden="true" tabindex="-1"></a>**Python:**</span>
+<span id="cb15-140"><a href="#cb15-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-141"><a href="#cb15-141" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb15-142"><a href="#cb15-142" aria-hidden="true" tabindex="-1"></a>plt.figure(<span class="dv">2</span>)<span class="op">;</span> plt.clf()</span>
+<span id="cb15-143"><a href="#cb15-143" aria-hidden="true" tabindex="-1"></a>plt.plot(X[<span class="dv">0</span>, :], X[<span class="dv">1</span>, :], <span class="st">'k.-'</span>)</span>
+<span id="cb15-144"><a href="#cb15-144" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'meadow'</span>)<span class="op">;</span> plt.ylabel(<span class="st">'forest'</span>)</span>
+<span id="cb15-145"><a href="#cb15-145" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'State path under x -&gt; Ax'</span>)</span>
+<span id="cb15-146"><a href="#cb15-146" aria-hidden="true" tabindex="-1"></a>plt.axis(<span class="st">'equal'</span>)<span class="op">;</span> plt.grid(<span class="va">True</span>)</span>
+<span id="cb15-147"><a href="#cb15-147" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb15-148"><a href="#cb15-148" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-149"><a href="#cb15-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-150"><a href="#cb15-150" aria-hidden="true" tabindex="-1"></a>**Checkpoint (dynamics).** In one sentence: what did iterating $x\mapsto Ax$ reveal that you could not see from a single matrix–vector product?</span>
+<span id="cb15-151"><a href="#cb15-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-152"><a href="#cb15-152" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb15-153"><a href="#cb15-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-154"><a href="#cb15-154" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part B — Computing eigenpairs in software</span></span>
+<span id="cb15-155"><a href="#cb15-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-156"><a href="#cb15-156" aria-hidden="true" tabindex="-1"></a>**Goal of Part B:** a reliable recipe for $(\lambda,v)$ on the computer (Lecture 28 was by hand).</span>
+<span id="cb15-157"><a href="#cb15-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-158"><a href="#cb15-158" aria-hidden="true" tabindex="-1"></a><span class="fu">### Recipe (read this, then run the code)</span></span>
+<span id="cb15-159"><a href="#cb15-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-160"><a href="#cb15-160" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Call <span class="in">`eig`</span> (syntax in the table above).  </span>
+<span id="cb15-161"><a href="#cb15-161" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Read the output:** eigenvalues are `diag(D)` (Octave) or `lam` (Python). Matching eigenvectors are the **columns** of `V`, in the **same order**. Orders are **not** sorted — do not assume $\lambda=1$ is first.  </span>
+<span id="cb15-162"><a href="#cb15-162" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Always verify:** pick a column $v$ and its $\lambda$, compute $Av-\lambda v$. It should be near the zero vector (floating-point noise is OK).  </span>
+<span id="cb15-163"><a href="#cb15-163" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Scale $v$ only after you trust the pair (eigenvectors are unique up to nonzero multiple).</span>
+<span id="cb15-164"><a href="#cb15-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-165"><a href="#cb15-165" aria-hidden="true" tabindex="-1"></a>**C5.2.** Copy–run the eigen starter for the same $A$. List both eigenvalues. Which has $|\lambda|=1$? Which has $|\lambda|&lt;1$?</span>
+<span id="cb15-166"><a href="#cb15-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-167"><a href="#cb15-167" aria-hidden="true" tabindex="-1"></a>**Expected:** $\lambda=1$ and $\lambda=0.5$ (either order).</span>
+<span id="cb15-168"><a href="#cb15-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-169"><a href="#cb15-169" aria-hidden="true" tabindex="-1"></a>**Octave:**</span>
+<span id="cb15-170"><a href="#cb15-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-171"><a href="#cb15-171" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
+<span id="cb15-172"><a href="#cb15-172" aria-hidden="true" tabindex="-1"></a><span class="in">[V, D] = eig(A);</span></span>
+<span id="cb15-173"><a href="#cb15-173" aria-hidden="true" tabindex="-1"></a><span class="in">lam = diag(D)    % eigenvalues (not sorted!)</span></span>
+<span id="cb15-174"><a href="#cb15-174" aria-hidden="true" tabindex="-1"></a><span class="in">V                % column j goes with lam(j)</span></span>
+<span id="cb15-175"><a href="#cb15-175" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-176"><a href="#cb15-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-177"><a href="#cb15-177" aria-hidden="true" tabindex="-1"></a>**Python:**</span>
+<span id="cb15-178"><a href="#cb15-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-179"><a href="#cb15-179" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb15-180"><a href="#cb15-180" aria-hidden="true" tabindex="-1"></a>lam, V <span class="op">=</span> np.linalg.eig(A)</span>
+<span id="cb15-181"><a href="#cb15-181" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"eigenvalues lam ="</span>, lam)</span>
+<span id="cb15-182"><a href="#cb15-182" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"V columns = eigenvectors:</span><span class="ch">\n</span><span class="st">"</span>, V)</span>
+<span id="cb15-183"><a href="#cb15-183" aria-hidden="true" tabindex="-1"></a><span class="co"># column j of V goes with lam[j]</span></span>
+<span id="cb15-184"><a href="#cb15-184" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-185"><a href="#cb15-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-186"><a href="#cb15-186" aria-hidden="true" tabindex="-1"></a>**C5.3.** Follow the recipe for the $\lambda\approx 1$ pair.</span>
+<span id="cb15-187"><a href="#cb15-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-188"><a href="#cb15-188" aria-hidden="true" tabindex="-1"></a>(a) Select the column of $V$ for $\lambda$ closest to $1$.  </span>
+<span id="cb15-189"><a href="#cb15-189" aria-hidden="true" tabindex="-1"></a>(b) Print the residual $Av-\lambda v$ (near zero?).  </span>
+<span id="cb15-190"><a href="#cb15-190" aria-hidden="true" tabindex="-1"></a>(c) Scale so the entries sum to $1000$. Write the scaled vector.</span>
+<span id="cb15-191"><a href="#cb15-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-192"><a href="#cb15-192" aria-hidden="true" tabindex="-1"></a>**Expected:** residual $\approx 0$; scaled mix $\approx(400,600)$ (a multiple of $(2,3)$) — about **40% meadow / 60% forest**, in line with the ~41% meadow use rate for small male groups in Bliss &amp; Weckerly.</span>
+<span id="cb15-193"><a href="#cb15-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-194"><a href="#cb15-194" aria-hidden="true" tabindex="-1"></a>**Octave:**</span>
+<span id="cb15-195"><a href="#cb15-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-196"><a href="#cb15-196" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
+<span id="cb15-197"><a href="#cb15-197" aria-hidden="true" tabindex="-1"></a><span class="in">[~, j] = min(abs(lam - 1));  % index of lambda closest to 1</span></span>
+<span id="cb15-198"><a href="#cb15-198" aria-hidden="true" tabindex="-1"></a><span class="in">v = V(:, j);</span></span>
+<span id="cb15-199"><a href="#cb15-199" aria-hidden="true" tabindex="-1"></a><span class="in">lam1 = lam(j)</span></span>
+<span id="cb15-200"><a href="#cb15-200" aria-hidden="true" tabindex="-1"></a><span class="in">residual = A*v - lam1*v      % must be ~0  &lt;-- the check</span></span>
+<span id="cb15-201"><a href="#cb15-201" aria-hidden="true" tabindex="-1"></a><span class="in">v_scaled = 1000 * v / sum(v)</span></span>
+<span id="cb15-202"><a href="#cb15-202" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-203"><a href="#cb15-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-204"><a href="#cb15-204" aria-hidden="true" tabindex="-1"></a>**Python:**</span>
+<span id="cb15-205"><a href="#cb15-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-206"><a href="#cb15-206" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb15-207"><a href="#cb15-207" aria-hidden="true" tabindex="-1"></a>j <span class="op">=</span> <span class="bu">int</span>(np.argmin(np.<span class="bu">abs</span>(lam <span class="op">-</span> <span class="dv">1</span>)))  <span class="co"># index of lambda closest to 1</span></span>
+<span id="cb15-208"><a href="#cb15-208" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> V[:, j]</span>
+<span id="cb15-209"><a href="#cb15-209" aria-hidden="true" tabindex="-1"></a>lam1 <span class="op">=</span> lam[j]</span>
+<span id="cb15-210"><a href="#cb15-210" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"lambda ="</span>, lam1)</span>
+<span id="cb15-211"><a href="#cb15-211" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"residual Av - lam v ="</span>, A <span class="op">@</span> v <span class="op">-</span> lam1 <span class="op">*</span> v)  <span class="co"># must be ~0</span></span>
+<span id="cb15-212"><a href="#cb15-212" aria-hidden="true" tabindex="-1"></a>v_scaled <span class="op">=</span> <span class="dv">1000</span> <span class="op">*</span> v <span class="op">/</span> np.<span class="bu">sum</span>(v)</span>
+<span id="cb15-213"><a href="#cb15-213" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"scaled mix ="</span>, v_scaled)</span>
+<span id="cb15-214"><a href="#cb15-214" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-215"><a href="#cb15-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-216"><a href="#cb15-216" aria-hidden="true" tabindex="-1"></a>**Checkpoint (software).** In one sentence: how do you know a printed $(\lambda,v)$ from <span class="in">`eig`</span> is trustworthy?</span>
+<span id="cb15-217"><a href="#cb15-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-218"><a href="#cb15-218" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb15-219"><a href="#cb15-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-220"><a href="#cb15-220" aria-hidden="true" tabindex="-1"></a><span class="fu">## Part C — Connect: eigenpairs explain the dynamics</span></span>
+<span id="cb15-221"><a href="#cb15-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-222"><a href="#cb15-222" aria-hidden="true" tabindex="-1"></a>**Goal of Part C:** use Part B to explain Part A.</span>
+<span id="cb15-223"><a href="#cb15-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-224"><a href="#cb15-224" aria-hidden="true" tabindex="-1"></a>**Why this works (keep).** If $Av=\lambda v$ and you start at $x_0=v$, then</span>
+<span id="cb15-225"><a href="#cb15-225" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb15-226"><a href="#cb15-226" aria-hidden="true" tabindex="-1"></a>x_t=A^t v=\lambda^t v.</span>
+<span id="cb15-227"><a href="#cb15-227" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb15-228"><a href="#cb15-228" aria-hidden="true" tabindex="-1"></a>So that direction only **rescales** each step. For today’s $A$:</span>
+<span id="cb15-229"><a href="#cb15-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-230"><a href="#cb15-230" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\lambda=1$: $A^tv=v$ — a **steady** mix (equilibrium).  </span>
+<span id="cb15-231"><a href="#cb15-231" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$|\lambda|=0.5&lt;1$: that mode **fades** toward $0$.  </span>
+<span id="cb15-232"><a href="#cb15-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-233"><a href="#cb15-233" aria-hidden="true" tabindex="-1"></a>**Combinations.** For this $A$, the two eigenvectors form a **basis** of $\mathbb{R}^2$: any start is</span>
+<span id="cb15-234"><a href="#cb15-234" aria-hidden="true" tabindex="-1"></a>$x_0=c_1 v_1+c_2 v_2$, and then</span>
+<span id="cb15-235"><a href="#cb15-235" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb15-236"><a href="#cb15-236" aria-hidden="true" tabindex="-1"></a>x_t=c_1(1)^t v_1+c_2(0.5)^t v_2.</span>
+<span id="cb15-237"><a href="#cb15-237" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb15-238"><a href="#cb15-238" aria-hidden="true" tabindex="-1"></a>After many steps the second term vanishes, so only the $\lambda=1$ mix remains (scaled to total $1000$). That is why two different starts shared the same long-run mix.</span>
+<span id="cb15-239"><a href="#cb15-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-240"><a href="#cb15-240" aria-hidden="true" tabindex="-1"></a>**Note (later courses).** This “write $x_0$ in the eigenbasis and evolve each piece” story needs a full set of eigenvectors — $A$ is **diagonalizable**. Your Lab 5 matrices are. Some matrices are not; that case is left for a later linear algebra / dynamical systems course.</span>
+<span id="cb15-241"><a href="#cb15-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-242"><a href="#cb15-242" aria-hidden="true" tabindex="-1"></a>**C5.4.** Compare your scaled $\lambda=1$ vector from C5.3 to $x_{20}$ from Part A. Overlay it on the plane plot.</span>
+<span id="cb15-243"><a href="#cb15-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-244"><a href="#cb15-244" aria-hidden="true" tabindex="-1"></a>**Octave:**</span>
+<span id="cb15-245"><a href="#cb15-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-246"><a href="#cb15-246" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
+<span id="cb15-247"><a href="#cb15-247" aria-hidden="true" tabindex="-1"></a><span class="in">figure(2); hold on;</span></span>
+<span id="cb15-248"><a href="#cb15-248" aria-hidden="true" tabindex="-1"></a><span class="in">plot(v_scaled(1), v_scaled(2), 'gp', 'MarkerSize', 14);</span></span>
+<span id="cb15-249"><a href="#cb15-249" aria-hidden="true" tabindex="-1"></a><span class="in">legend('trajectory','lambda=1 mix');</span></span>
+<span id="cb15-250"><a href="#cb15-250" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-251"><a href="#cb15-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-252"><a href="#cb15-252" aria-hidden="true" tabindex="-1"></a>**Python:**</span>
+<span id="cb15-253"><a href="#cb15-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-254"><a href="#cb15-254" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb15-255"><a href="#cb15-255" aria-hidden="true" tabindex="-1"></a>plt.figure(<span class="dv">2</span>)</span>
+<span id="cb15-256"><a href="#cb15-256" aria-hidden="true" tabindex="-1"></a>plt.plot(v_scaled[<span class="dv">0</span>], v_scaled[<span class="dv">1</span>], <span class="st">'gp'</span>, markersize<span class="op">=</span><span class="dv">14</span>, label<span class="op">=</span><span class="st">'lambda=1 mix'</span>)</span>
+<span id="cb15-257"><a href="#cb15-257" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb15-258"><a href="#cb15-258" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb15-259"><a href="#cb15-259" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-260"><a href="#cb15-260" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-261"><a href="#cb15-261" aria-hidden="true" tabindex="-1"></a>**C5.5.** Dynamics check: start **exactly** at the scaled mix and take a few steps. What happens? (One sentence.)</span>
+<span id="cb15-262"><a href="#cb15-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-263"><a href="#cb15-263" aria-hidden="true" tabindex="-1"></a>**Octave:**</span>
+<span id="cb15-264"><a href="#cb15-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-265"><a href="#cb15-265" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
+<span id="cb15-266"><a href="#cb15-266" aria-hidden="true" tabindex="-1"></a><span class="in">y = v_scaled;</span></span>
+<span id="cb15-267"><a href="#cb15-267" aria-hidden="true" tabindex="-1"></a><span class="in">y = A*y; y = A*y; y = A*y   % still ~ v_scaled</span></span>
+<span id="cb15-268"><a href="#cb15-268" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-269"><a href="#cb15-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-270"><a href="#cb15-270" aria-hidden="true" tabindex="-1"></a>**Python:**</span>
+<span id="cb15-271"><a href="#cb15-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-272"><a href="#cb15-272" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb15-273"><a href="#cb15-273" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> v_scaled.copy()</span>
+<span id="cb15-274"><a href="#cb15-274" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
+<span id="cb15-275"><a href="#cb15-275" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> A <span class="op">@</span> y</span>
+<span id="cb15-276"><a href="#cb15-276" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y)   <span class="co"># still ~ v_scaled</span></span>
+<span id="cb15-277"><a href="#cb15-277" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-278"><a href="#cb15-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-279"><a href="#cb15-279" aria-hidden="true" tabindex="-1"></a>**Expected:** the state barely moves — $\lambda=1$ really is a steady state of the dynamics.</span>
+<span id="cb15-280"><a href="#cb15-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-281"><a href="#cb15-281" aria-hidden="true" tabindex="-1"></a>**C5.5b.** Start on a **linear combination** of both eigen-directions (not just one). For this $A$ you can check by hand:</span>
+<span id="cb15-282"><a href="#cb15-282" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb15-283"><a href="#cb15-283" aria-hidden="true" tabindex="-1"></a>v_1=\begin{bmatrix}2<span class="sc">\\</span>3\end{bmatrix}\ (\lambda=1),\qquad</span>
+<span id="cb15-284"><a href="#cb15-284" aria-hidden="true" tabindex="-1"></a>v_2=\begin{bmatrix}1<span class="sc">\\</span>-1\end{bmatrix}\ (\lambda=0.5).</span>
+<span id="cb15-285"><a href="#cb15-285" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb15-286"><a href="#cb15-286" aria-hidden="true" tabindex="-1"></a>Take $c_1=200$, $c_2=100$, so</span>
+<span id="cb15-287"><a href="#cb15-287" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb15-288"><a href="#cb15-288" aria-hidden="true" tabindex="-1"></a>x_0=200\,v_1+100\,v_2=\begin{bmatrix}500<span class="sc">\\</span>500\end{bmatrix}.</span>
+<span id="cb15-289"><a href="#cb15-289" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb15-290"><a href="#cb15-290" aria-hidden="true" tabindex="-1"></a>The theory says</span>
+<span id="cb15-291"><a href="#cb15-291" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb15-292"><a href="#cb15-292" aria-hidden="true" tabindex="-1"></a>x_t=200\,v_1+100\,(0.5)^t\,v_2.</span>
+<span id="cb15-293"><a href="#cb15-293" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb15-294"><a href="#cb15-294" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-295"><a href="#cb15-295" aria-hidden="true" tabindex="-1"></a>(a) Copy–run: build $x_0$, apply $A$ a few times, and also evaluate the formula. Do they match at $t=1,2,4$?  </span>
+<span id="cb15-296"><a href="#cb15-296" aria-hidden="true" tabindex="-1"></a>(b) As $t$ grows, which term disappears? What mix do you approach?</span>
+<span id="cb15-297"><a href="#cb15-297" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-298"><a href="#cb15-298" aria-hidden="true" tabindex="-1"></a>**Octave:**</span>
+<span id="cb15-299"><a href="#cb15-299" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-300"><a href="#cb15-300" aria-hidden="true" tabindex="-1"></a><span class="in">```octave</span></span>
+<span id="cb15-301"><a href="#cb15-301" aria-hidden="true" tabindex="-1"></a><span class="in">v1 = [2; 3];</span></span>
+<span id="cb15-302"><a href="#cb15-302" aria-hidden="true" tabindex="-1"></a><span class="in">v2 = [1; -1];</span></span>
+<span id="cb15-303"><a href="#cb15-303" aria-hidden="true" tabindex="-1"></a><span class="in">c1 = 200; c2 = 100;</span></span>
+<span id="cb15-304"><a href="#cb15-304" aria-hidden="true" tabindex="-1"></a><span class="in">x0 = c1*v1 + c2*v2   % should be [500; 500]</span></span>
+<span id="cb15-305"><a href="#cb15-305" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-306"><a href="#cb15-306" aria-hidden="true" tabindex="-1"></a><span class="in">x = x0;</span></span>
+<span id="cb15-307"><a href="#cb15-307" aria-hidden="true" tabindex="-1"></a><span class="in">for t = [1 2 4]</span></span>
+<span id="cb15-308"><a href="#cb15-308" aria-hidden="true" tabindex="-1"></a><span class="in">  x = A*x;                              % iterate</span></span>
+<span id="cb15-309"><a href="#cb15-309" aria-hidden="true" tabindex="-1"></a><span class="in">  x_formula = c1*v1 + c2*(0.5)^t*v2;   % theory</span></span>
+<span id="cb15-310"><a href="#cb15-310" aria-hidden="true" tabindex="-1"></a><span class="in">  fprintf('t=%d  Ax...=%s  formula=%s\n', t, mat2str(x',3), mat2str(x_formula',3));</span></span>
+<span id="cb15-311"><a href="#cb15-311" aria-hidden="true" tabindex="-1"></a><span class="in">end</span></span>
+<span id="cb15-312"><a href="#cb15-312" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-313"><a href="#cb15-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-314"><a href="#cb15-314" aria-hidden="true" tabindex="-1"></a>**Python:**</span>
+<span id="cb15-315"><a href="#cb15-315" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-316"><a href="#cb15-316" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb15-317"><a href="#cb15-317" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> np.array([<span class="fl">2.0</span>, <span class="fl">3.0</span>])</span>
+<span id="cb15-318"><a href="#cb15-318" aria-hidden="true" tabindex="-1"></a>v2 <span class="op">=</span> np.array([<span class="fl">1.0</span>, <span class="op">-</span><span class="fl">1.0</span>])</span>
+<span id="cb15-319"><a href="#cb15-319" aria-hidden="true" tabindex="-1"></a>c1, c2 <span class="op">=</span> <span class="fl">200.0</span>, <span class="fl">100.0</span></span>
+<span id="cb15-320"><a href="#cb15-320" aria-hidden="true" tabindex="-1"></a>x0 <span class="op">=</span> c1<span class="op">*</span>v1 <span class="op">+</span> c2<span class="op">*</span>v2</span>
+<span id="cb15-321"><a href="#cb15-321" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"x0 ="</span>, x0)   <span class="co"># [500, 500]</span></span>
+<span id="cb15-322"><a href="#cb15-322" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-323"><a href="#cb15-323" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> x0.copy()</span>
+<span id="cb15-324"><a href="#cb15-324" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>]:</span>
+<span id="cb15-325"><a href="#cb15-325" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> A <span class="op">@</span> x</span>
+<span id="cb15-326"><a href="#cb15-326" aria-hidden="true" tabindex="-1"></a>    x_formula <span class="op">=</span> c1<span class="op">*</span>v1 <span class="op">+</span> c2<span class="op">*</span>(<span class="fl">0.5</span>)<span class="op">**</span>t <span class="op">*</span> v2</span>
+<span id="cb15-327"><a href="#cb15-327" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"t=</span><span class="sc">{</span>t<span class="sc">}</span><span class="ss">  iterate=</span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">  formula=</span><span class="sc">{</span>x_formula<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb15-328"><a href="#cb15-328" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-329"><a href="#cb15-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-330"><a href="#cb15-330" aria-hidden="true" tabindex="-1"></a>**Expected:** iterate matches formula; $(0.5)^t$ term → $0$; approach $200\,v_1=(400,600)$.</span>
+<span id="cb15-331"><a href="#cb15-331" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-332"><a href="#cb15-332" aria-hidden="true" tabindex="-1"></a>**C5.6.** One or two sentences connecting Part A to Part B: why did both starts settle near the same mix?</span>
+<span id="cb15-333"><a href="#cb15-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-334"><a href="#cb15-334" aria-hidden="true" tabindex="-1"></a>**C5.7.** (If time.) Run <span class="in">`eig`</span> on $R=\begin{bmatrix}0&amp;-1<span class="sc">\\</span>1&amp;0\end{bmatrix}$. What $\lambda$ appear? How does that match Lecture 28’s “spinning / no real eigen-direction” preview?</span>
+<span id="cb15-335"><a href="#cb15-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-336"><a href="#cb15-336" aria-hidden="true" tabindex="-1"></a><span class="fu">## Close — Kinetic Kernel demo (after Part C)</span></span>
+<span id="cb15-337"><a href="#cb15-337" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-338"><a href="#cb15-338" aria-hidden="true" tabindex="-1"></a>**Do this at the end**, not at the start (Part A is for discovering trajectories before eigenpairs).</span>
+<span id="cb15-339"><a href="#cb15-339" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-340"><a href="#cb15-340" aria-hidden="true" tabindex="-1"></a>Open <span class="co">[</span><span class="ot">Where does \(x\mapsto Ax\) lead?</span><span class="co">](https://www.thekinetickernel.com/d/dynamical-systems)</span> (The Kinetic Kernel).</span>
+<span id="cb15-341"><a href="#cb15-341" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-342"><a href="#cb15-342" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Use the **Markov** preset, or enter today’s elk matrix</span>
+<span id="cb15-343"><a href="#cb15-343" aria-hidden="true" tabindex="-1"></a>   $A=\begin{bmatrix}0.7&amp;0.2<span class="sc">\\</span>0.3&amp;0.8\end{bmatrix}$.</span>
+<span id="cb15-344"><a href="#cb15-344" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Drag two different starts <span class="sc">\(</span>x_0<span class="sc">\)</span> and watch the iterates — same long-run direction as Parts A–C.</span>
+<span id="cb15-345"><a href="#cb15-345" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Turn on **eigenlines / decomposition**: match <span class="sc">\(</span>\lambda=1<span class="sc">\)</span> (stays) and <span class="sc">\(</span>|\lambda|&lt;1<span class="sc">\)</span> (fades) to C5.5b’s</span>
+<span id="cb15-346"><a href="#cb15-346" aria-hidden="true" tabindex="-1"></a>   $x_t=c_1(1)^t v_1+c_2(0.5)^t v_2$.</span>
+<span id="cb15-347"><a href="#cb15-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-348"><a href="#cb15-348" aria-hidden="true" tabindex="-1"></a>Geometry warm-up from Wednesday was <span class="co">[</span><span class="ot">eigshow</span><span class="co">](https://eigshow.web.app/)</span>; this demo is the dynamics sequel.</span>
+<span id="cb15-349"><a href="#cb15-349" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-350"><a href="#cb15-350" aria-hidden="true" tabindex="-1"></a><span class="fu">## One-pager</span></span>
+<span id="cb15-351"><a href="#cb15-351" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-352"><a href="#cb15-352" aria-hidden="true" tabindex="-1"></a>Preview the <span class="co">[</span><span class="ot">Lab 5 ticket</span><span class="co">](lab-05-ticket.qmd)</span>; write on the hard copy in class. **Front:** elk checklist (Parts A–C). **Back (if time / take-home):** two more paper-inspired $2\times 2$ stories (harbor seals; Humboldt Bay coho) plus short non-story syntax/concept drills.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
