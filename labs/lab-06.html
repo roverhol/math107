@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-3260f784de257d671f2602003f17079b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-50eb5b89b0de81519140945548e2bba6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -395,6 +395,7 @@ A^+ = V \Sigma^+ U^{\mathsf{T}}, \qquad \hat{x} = A^+ b,
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>U, s, Vt <span class="op">=</span> np.linalg.svd(A)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"singular values ="</span>, s)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Expected:</strong> singular values <span class="math inline">\(\sigma_1 = \sqrt{20} \approx 4.472\)</span> and <span class="math inline">\(\sigma_2 = 0\)</span> (up to floating-point noise like <code>1e-16</code>).</p>
+<p><strong>Next:</strong> the <a href="../projects/capstone.html">capstone</a> reuses this SVD for <strong>low-rank compression</strong> of video frames (keep the large <span class="math inline">\(\sigma_i\)</span>, discard the small ones). Bridge page: <a href="../projects/capstone-concepts.html">capstone concepts</a>.</p>
 <hr>
 </section>
 </section>
@@ -1119,11 +1120,13 @@ A^+ = V \Sigma^+ U^{\mathsf{T}}, \qquad \hat{x} = A^+ b,
 <span id="cb9-253"><a href="#cb9-253" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-254"><a href="#cb9-254" aria-hidden="true" tabindex="-1"></a>**Expected:** singular values $\sigma_1 = \sqrt{20} \approx 4.472$ and $\sigma_2 = 0$ (up to floating-point noise like <span class="in">`1e-16`</span>).</span>
 <span id="cb9-255"><a href="#cb9-255" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-256"><a href="#cb9-256" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb9-256"><a href="#cb9-256" aria-hidden="true" tabindex="-1"></a>**Next:** the [capstone](../projects/capstone.qmd) reuses this SVD for **low-rank compression** of video frames (keep the large $\sigma_i$, discard the small ones). Bridge page: <span class="co">[</span><span class="ot">capstone concepts</span><span class="co">](../projects/capstone-concepts.qmd)</span>.</span>
 <span id="cb9-257"><a href="#cb9-257" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-258"><a href="#cb9-258" aria-hidden="true" tabindex="-1"></a><span class="fu">## One-pager</span></span>
+<span id="cb9-258"><a href="#cb9-258" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
 <span id="cb9-259"><a href="#cb9-259" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-260"><a href="#cb9-260" aria-hidden="true" tabindex="-1"></a>Preview the <span class="co">[</span><span class="ot">Lab 6 ticket</span><span class="co">](lab-06-ticket.qmd)</span>; write on the hard copy in class.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb9-260"><a href="#cb9-260" aria-hidden="true" tabindex="-1"></a><span class="fu">## One-pager</span></span>
+<span id="cb9-261"><a href="#cb9-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-262"><a href="#cb9-262" aria-hidden="true" tabindex="-1"></a>Preview the <span class="co">[</span><span class="ot">Lab 6 ticket</span><span class="co">](lab-06-ticket.qmd)</span>; write on the hard copy in class.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
