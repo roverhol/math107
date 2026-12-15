@@ -81,7 +81,7 @@
     "href": "projects/capstone.html#step-by-step",
     "title": "Capstone — Low-rank video: frames vs differences",
     "section": "Step by step",
-    "text": "Step by step\nDownload these files from this page and keep them in one folder with your clip:\n\ncapstone_preprocess.py: turns a video into frames (no editing needed).\ncapstone_starter.py: Python starter with four TODOs.\ncapstone_starter.m: Octave starter with the same four TODOs.\nPython quick start: laptop/Colab steps, functions (def / return), NumPy indexing, and TODO hints.\nOctave quick start: GUI steps, functions (function / end), indexing, and TODO hints.\nCapstone demo: a worked example with sample table, figures, and a model write-up.\n\n\nStep 0: choose your clip\n\nAbout 1–2 seconds, no audio. A phone video is fine (.mp4 or .mov).\nSomething you recorded or have permission to use.\nPick motion you can describe in one sentence (a hand wave, a rolling ball, a passing bike). Small motion and big motion can behave very differently, and that difference is a good thing to write about.\n\n\n\nStep 1: preprocess (everyone, including Octave users)\nPreprocessing is a Python script. It uses OpenCV, which Google Colab already has.\n\nLaptop: pip install numpy scipy pillow opencv-python, then python capstone_preprocess.py my_clip.mp4.\nColab: upload my_clip.mp4 and capstone_preprocess.py in the Files panel, then run !python capstone_preprocess.py my_clip.mp4 in a cell. Download the files it creates.\n\nThe script keeps about 15 frames per second for at most 2 seconds, converts to grayscale, shrinks each frame to at most 256 pixels on a side, and scales values to \\([0,1]\\). It creates:\n\n\n\n\n\n\n\n\nFile\nWhat it holds\nUse it with\n\n\n\n\nframes.npy\nAll \\(T\\) frames, shape \\((T,m,n)\\)\nPython: np.load(\"frames.npy\")\n\n\nframes.mat\nThe same frames as a variable F, shape \\((m,n,T)\\)\nOctave: load(\"frames.mat\")\n\n\noriginal.gif\nThe clip you are about to compress\nJust watch it\n\n\n\nOctave users run this one step in Python or Colab, then copy frames.mat into the folder with capstone_starter.m.\n\n\nStep 2: fill in the four TODOs\nOpen the starter for your language and search for TODO. The program stops with a message until all four are done.\n\n\n\n\n\n\n\n\nTODO\nWhere\nWhat to write\n\n\n\n\n1\nrank_k(A, k)\nRebuild \\(A_k\\) from the first \\(k\\) columns of \\(U\\), the first \\(k\\) singular values, and the first \\(k\\) rows of \\(V^{\\mathsf{T}}\\) (columns of \\(V\\) in Octave). This is the formula for \\(A_k\\) above.\n\n\n2\nrel_err(A, Ahat)\nThe relative Frobenius error: the norm of \\(A-\\widehat A\\) divided by the norm of \\(A\\).\n\n\n3\nstorage_rank_k(k, m, n)\nHow many numbers \\(U_k\\), the \\(k\\) singular values, and \\(V_k\\) take.\n\n\n4\nplan_b(...)\nInside the loop, rebuilt frame \\(t\\) equals rebuilt frame \\(t-1\\) plus the rank-\\(k\\) version of \\(D_t\\).\n\n\n\n\n\nStep 3: run it\nRun python capstone_starter.py (or capstone_starter in Octave). It prints a table with one row per \\(k\\) and creates results.csv, error_vs_k.png, singular_values.png, and the GIFs planA_k8.gif and planB_k8.gif.\n\n\nStep 4: read your results\nUse these questions to decide what to write.\n\nWhich plan has the lower mean error at the same \\(k\\)? Does the answer change as \\(k\\) grows?\nCompare the worst frame error for Plan B with its mean error. Plan B builds each frame from the previous rebuilt frame, so errors can pile up.\nLook at singular_values.png. Do the differences drop off faster than a full frame? How does that connect to your error results?\nAt the same \\(k\\), how does the storage of A compare with B, and with the full clip?\nHow do the run times compare, and what does that say about the cost of computing SVDs?"
+    "text": "Step by step\nEasiest start: download one zip, unzip it, and read README.txt inside.\n\n\n\nTrack\nDownload\nThen read\n\n\n\n\nPython\ncapstone-python.zip\nREADME.txt and Python quick start (also PYTHON_QUICKSTART.txt in the zip)\n\n\nOctave\ncapstone-octave.zip\nREADME.txt and Octave quick start (also OCTAVE_QUICKSTART.txt in the zip)\n\n\n\nWorked example: capstone demo (sample table, figures, model write-up).\nIndividual files (same content as the zips), if you prefer to grab them one at a time:\n\ncapstone_preprocess.py: turns a video into frames (no editing needed).\ncapstone_starter.py: Python starter with four TODOs.\ncapstone_starter.m: Octave starter with the same four TODOs.\n\n\nStep 0: choose your clip\n\nAbout 1–2 seconds, no audio. A phone video is fine (.mp4 or .mov).\nSomething you recorded or have permission to use.\nPick motion you can describe in one sentence (a hand wave, a rolling ball, a passing bike). Small motion and big motion can behave very differently, and that difference is a good thing to write about.\n\n\n\nStep 1: preprocess (everyone, including Octave users)\nPreprocessing is a Python script. It uses OpenCV, which Google Colab already has.\n\nLaptop: pip install numpy scipy pillow opencv-python, then python capstone_preprocess.py my_clip.mp4.\nColab: upload my_clip.mp4 and capstone_preprocess.py in the Files panel, then run !python capstone_preprocess.py my_clip.mp4 in a cell. Download the files it creates.\n\nThe script keeps about 15 frames per second for at most 2 seconds, converts to grayscale, shrinks each frame to at most 256 pixels on a side, and scales values to \\([0,1]\\). It creates:\n\n\n\n\n\n\n\n\nFile\nWhat it holds\nUse it with\n\n\n\n\nframes.npy\nAll \\(T\\) frames, shape \\((T,m,n)\\)\nPython: np.load(\"frames.npy\")\n\n\nframes.mat\nThe same frames as a variable F, shape \\((m,n,T)\\)\nOctave: load(\"frames.mat\")\n\n\noriginal.gif\nThe clip you are about to compress\nJust watch it\n\n\n\nOctave users run this one step in Python or Colab, then copy frames.mat into the folder with capstone_starter.m.\n\n\nStep 2: fill in the four TODOs\nOpen the starter for your language and search for TODO. The program stops with a message until all four are done.\n\n\n\n\n\n\n\n\nTODO\nWhere\nWhat to write\n\n\n\n\n1\nrank_k(A, k)\nRebuild \\(A_k\\) from the first \\(k\\) columns of \\(U\\), the first \\(k\\) singular values, and the first \\(k\\) rows of \\(V^{\\mathsf{T}}\\) (columns of \\(V\\) in Octave). This is the formula for \\(A_k\\) above.\n\n\n2\nrel_err(A, Ahat)\nThe relative Frobenius error: the norm of \\(A-\\widehat A\\) divided by the norm of \\(A\\).\n\n\n3\nstorage_rank_k(k, m, n)\nHow many numbers \\(U_k\\), the \\(k\\) singular values, and \\(V_k\\) take.\n\n\n4\nplan_b(...)\nInside the loop, rebuilt frame \\(t\\) equals rebuilt frame \\(t-1\\) plus the rank-\\(k\\) version of \\(D_t\\).\n\n\n\n\n\nStep 3: run it\nRun python capstone_starter.py (or capstone_starter in Octave). It prints a table with one row per \\(k\\) and creates results.csv, error_vs_k.png, singular_values.png, and the GIFs planA_k8.gif and planB_k8.gif.\n\n\nStep 4: read your results\nUse these questions to decide what to write.\n\nWhich plan has the lower mean error at the same \\(k\\)? Does the answer change as \\(k\\) grows?\nCompare the worst frame error for Plan B with its mean error. Plan B builds each frame from the previous rebuilt frame, so errors can pile up.\nLook at singular_values.png. Do the differences drop off faster than a full frame? How does that connect to your error results?\nAt the same \\(k\\), how does the storage of A compare with B, and with the full clip?\nHow do the run times compare, and what does that say about the cost of computing SVDs?"
   },
   {
     "objectID": "projects/capstone.html#what-to-turn-in-canvas-due-tuesday-december-15",
@@ -124,103 +124,5 @@
     "title": "Capstone — Low-rank video: frames vs differences",
     "section": "Learning objectives",
     "text": "Learning objectives\nSee Lecture 31 (SVD), Lecture 32 (project start), Lecture 33 (work day), and Lecture 34 (work day and final review)."
-  },
-  {
-    "objectID": "projects/octave-quickstart.html",
-    "href": "projects/octave-quickstart.html",
-    "title": "Capstone — Octave quick start",
-    "section": "",
-    "text": "Download PDF\nFor the capstone. Companion sheet: Python quick start.\nThis page: get running in the Octave GUI, and the indexing you need for the four TODOs."
-  },
-  {
-    "objectID": "projects/octave-quickstart.html#a.-from-video-to-octave-once",
-    "href": "projects/octave-quickstart.html#a.-from-video-to-octave-once",
-    "title": "Capstone — Octave quick start",
-    "section": "A. From video to Octave (once)",
-    "text": "A. From video to Octave (once)\n\nIn Google Colab (or any Python), upload capstone_preprocess.py and your clip.\nRun: !python capstone_preprocess.py my_clip.mp4\nDownload frames.mat (and original.gif if you want to watch the clip).\nPut frames.mat in the same folder as capstone_starter.m.\n\nYou do not write Python. Preprocessing only creates the frames."
-  },
-  {
-    "objectID": "projects/octave-quickstart.html#b.-octave-gui-steps",
-    "href": "projects/octave-quickstart.html#b.-octave-gui-steps",
-    "title": "Capstone — Octave quick start",
-    "section": "B. Octave GUI steps",
-    "text": "B. Octave GUI steps\n\nFile → Change Directory… → the folder with frames.mat and capstone_starter.m\n(or: cd('C:/path/to/that/folder'))\nCheck: ls\nYou should see frames.mat and capstone_starter.m.\nOpen capstone_starter.m (double-click in the file browser, or edit capstone_starter).\nFill in the four TODOs (search for TODO). Save.\nIn the Command Window: capstone_starter\nRead the printed table. Open the PNGs in Octave or by double-clicking.\nPlay GIFs outside Octave: double-click original.gif, planA_k8.gif, planB_k8.gif in File Explorer / a browser. Octave does not play GIFs.\n\nIf it stops with error: TODO n: ..., that TODO is still unfinished."
-  },
-  {
-    "objectID": "projects/octave-quickstart.html#c.-functions-in-octave-you-fill-these-in",
-    "href": "projects/octave-quickstart.html#c.-functions-in-octave-you-fill-these-in",
-    "title": "Capstone — Octave quick start",
-    "section": "C. Functions in Octave (you fill these in)",
-    "text": "C. Functions in Octave (you fill these in)\nEach TODO sits inside a function. Pattern:\nfunction Ak = rank_k(A, k)\n  ...\n  Ak = U(:,1:k) * S(1:k,1:k) * V(:,1:k)';\nend\n\n\n\n\n\n\n\nPiece\nMeaning\n\n\n\n\nfunction ... = name(inputs)\nstarts the function; the name on the left of = is the output\n\n\nA, k\ninputs (arguments)\n\n\nAk = ...\nassign the answer to the output name (Octave does not use return the same way Python does for these TODOs)\n\n\nend\nfinishes the function (required)\n\n\n\nExamples:\nAk = U(:,1:k) * S(1:k,1:k) * V(:,1:k)';     % TODO 1: assign the matrix to Ak\ne  = norm(A - Ahat, 'fro') / norm(A, 'fro'); % TODO 2: assign the number to e\ns  = k * (m + n + 1);                        % TODO 3: assign the number to s\nFor TODO 4 you assign into the 3-D array (no new function line):\nR(:,:,t) = R(:,:,t-1) + rank_k(D, k);\nDelete the error('TODO ...'); line once you fill that TODO in. Do not leave both your code and the error line."
-  },
-  {
-    "objectID": "projects/octave-quickstart.html#d.-octave-matrix-indexing-cheat-sheet",
-    "href": "projects/octave-quickstart.html#d.-octave-matrix-indexing-cheat-sheet",
-    "title": "Capstone — Octave quick start",
-    "section": "D. Octave matrix indexing (cheat sheet)",
-    "text": "D. Octave matrix indexing (cheat sheet)\nOctave is 1-based (first entry is index 1, not 0).\nA(i,j)       entry in row i, column j\nA(:,j)       all rows, column j          (a whole column)\nA(i,:)       row i, all columns          (a whole row)\nA(1:k,:)     first k rows, all columns\nA(:,1:k)     all rows, first k columns\nA(1:k,1:k)   top-left k-by-k block\n\nA'           transpose\nA*B          matrix product\nsize(A)      dimensions\nAfter [U, S, V] = svd(A, 'econ'):\n\nU — \\(m\\times r\\) (columns = left singular vectors \\(u_i\\))\nS — \\(r\\times r\\) diagonal of singular values\nV — \\(n\\times r\\) (columns = right singular vectors \\(v_i\\))\n\\(A \\approx USV^{\\mathsf{T}}\\) written U*S*V'\n\nTo keep only the first \\(k\\) pieces:\nU(:,1:k)       first k columns of U\nS(1:k,1:k)     top-left k-by-k of S  (the first k singular values)\nV(:,1:k)       first k columns of V\n3-D array of frames \\(F\\) (size \\(m\\times n\\times T\\)) from frames.mat:\nF(:,:,t)       the t-th frame (an m-by-n matrix)\nsize(F,3)      number of frames T\nFrobenius norm (always use the 'fro' flag):\nnorm(A, 'fro')"
-  },
-  {
-    "objectID": "projects/octave-quickstart.html#e.-what-each-todo-is-asking-with-indexing",
-    "href": "projects/octave-quickstart.html#e.-what-each-todo-is-asking-with-indexing",
-    "title": "Capstone — Octave quick start",
-    "section": "E. What each TODO is asking (with indexing)",
-    "text": "E. What each TODO is asking (with indexing)\nTODO 1 — rank_k(A,k)\nYou already have [U,S,V] = svd(A,'econ'). Rebuild the rank-\\(k\\) approx: first \\(k\\) columns of \\(U\\), times \\(S(1:k,1:k)\\), times (first \\(k\\) columns of \\(V\\)) transposed.\nAk = U(:,1:k) * S(1:k,1:k) * V(:,1:k)';\nTODO 2 — rel_err(A,Ahat)\nRelative Frobenius error \\(\\|\\mathbf{A}-\\widehat{\\mathbf{A}}\\|_F / \\|\\mathbf{A}\\|_F\\).\ne = norm(A - Ahat, 'fro') / norm(A, 'fro');\nTODO 3 — storage_rank_k(k,m,n)\nStore \\(U_k\\) (\\(m\\cdot k\\) numbers), \\(k\\) singular values, and \\(V_k\\) (\\(n\\cdot k\\) numbers):\ns = k * (m + n + 1);\nTODO 4 — inside plan_b\nTrue difference \\(D\\) is already computed. Rebuilt frame \\(t\\) = rebuilt frame \\((t-1)\\) + rank-\\(k\\) version of \\(D\\). In the code, R(:,:,t-1) is rebuilt frame \\(t-1\\):\nR(:,:,t) = R(:,:,t-1) + rank_k(D, k);"
-  },
-  {
-    "objectID": "projects/octave-quickstart.html#f.-how-to-read-the-outputs",
-    "href": "projects/octave-quickstart.html#f.-how-to-read-the-outputs",
-    "title": "Capstone — Octave quick start",
-    "section": "F. How to read the outputs",
-    "text": "F. How to read the outputs\n\n\n\n\n\n\n\nFile\nWhat it shows\n\n\n\n\nerror_vs_k.png\nmean relative error vs \\(k\\) for Plan A and Plan B\n\n\nsingular_values.png\nsingular values of one frame vs one difference\n\n\nplanA_k8.gif\nrebuild with Plan A at \\(k=8\\) (play outside Octave)\n\n\nplanB_k8.gif\nrebuild with Plan B at \\(k=8\\)\n\n\n\nSame \\(k\\) ⇒ same storage for A and B. Lower error wins on accuracy. Plan B can accumulate error over time (watch “B worst err” in the table)."
-  },
-  {
-    "objectID": "projects/python-quickstart.html",
-    "href": "projects/python-quickstart.html",
-    "title": "Capstone — Python quick start",
-    "section": "",
-    "text": "Download PDF\nFor the capstone. Companion sheet: Octave quick start.\nThis page: get running on a laptop or Colab, and the indexing you need for the four TODOs."
-  },
-  {
-    "objectID": "projects/python-quickstart.html#a.-from-video-to-frames-once",
-    "href": "projects/python-quickstart.html#a.-from-video-to-frames-once",
-    "title": "Capstone — Python quick start",
-    "section": "A. From video to frames (once)",
-    "text": "A. From video to frames (once)\n\nPut capstone_preprocess.py, capstone_starter.py, and your clip in one folder.\nInstall (laptop once):\npip install numpy scipy matplotlib pillow opencv-python\nOr use Google Colab (those packages are already there).\nRun preprocessing:\npython capstone_preprocess.py my_clip.mp4\nIn Colab, put ! in front: !python capstone_preprocess.py my_clip.mp4\nCheck that frames.npy and original.gif appeared. Open original.gif and confirm it looks right (something is moving, not too dark)."
-  },
-  {
-    "objectID": "projects/python-quickstart.html#b.-fill-todos-and-run-the-starter",
-    "href": "projects/python-quickstart.html#b.-fill-todos-and-run-the-starter",
-    "title": "Capstone — Python quick start",
-    "section": "B. Fill TODOs and run the starter",
-    "text": "B. Fill TODOs and run the starter\n\nOpen capstone_starter.py. Search for TODO (four places).\nFill them in. Save.\nRun: python capstone_starter.py\n(Colab: !python capstone_starter.py)\nRead the printed table. Open error_vs_k.png and singular_values.png.\nPlay the GIFs: original.gif, planA_k8.gif, planB_k8.gif (double-click, or open in a browser / image viewer).\n\nIf it stops with NotImplementedError: TODO n: ..., that TODO is still unfinished."
-  },
-  {
-    "objectID": "projects/python-quickstart.html#c.-functions-in-python-you-fill-these-in",
-    "href": "projects/python-quickstart.html#c.-functions-in-python-you-fill-these-in",
-    "title": "Capstone — Python quick start",
-    "section": "C. Functions in Python (you fill these in)",
-    "text": "C. Functions in Python (you fill these in)\nEach TODO sits inside a function. Pattern:\ndef rank_k(A, k):\n    ...\n    return Ak\n\n\n\nPiece\nMeaning\n\n\n\n\ndef\nstarts the function\n\n\nA, k\ninputs (arguments)\n\n\nindented body\neverything inside the function is indented (spaces)\n\n\nreturn ...\nsends the answer back to whoever called the function\n\n\n\nExamples of what to return:\nreturn U[:, :k] @ np.diag(s[:k]) @ Vt[:k, :]     # TODO 1: a matrix\nreturn np.linalg.norm(A - Ahat, 'fro') / ...     # TODO 2: a number\nreturn k * (m + n + 1)                           # TODO 3: a number\nFor TODO 4 you do not return from inside the loop — you append to the list:\nrecon.append(recon[-1] + rank_k(D, k))\nThen the function still ends with its existing return recon, ... line.\nDelete the raise NotImplementedError(\"TODO ...\") line once you fill that TODO in. Do not leave both your code and the raise line."
-  },
-  {
-    "objectID": "projects/python-quickstart.html#d.-numpy-matrix-indexing-cheat-sheet",
-    "href": "projects/python-quickstart.html#d.-numpy-matrix-indexing-cheat-sheet",
-    "title": "Capstone — Python quick start",
-    "section": "D. NumPy matrix indexing (cheat sheet)",
-    "text": "D. NumPy matrix indexing (cheat sheet)\nPython / NumPy is 0-based (first entry is index 0).\nA[i, j]      entry in row i, column j\nA[:, j]      all rows, column j          (a whole column)\nA[i, :]      row i, all columns          (a whole row)\nA[:k, :]     first k rows, all columns   (rows 0 .. k-1)\nA[:, :k]     all rows, first k columns   (columns 0 .. k-1)\nA[:k, :k]    top-left k-by-k block\n\nA.T          transpose\nA @ B        matrix product   (do NOT use * for matrices; * is entrywise)\nA.shape      dimensions\nAfter U, s, Vt = np.linalg.svd(A, full_matrices=False):\n\nU — \\(m\\times r\\) (columns = left singular vectors \\(u_i\\))\ns — length-\\(r\\) vector of singular values (NOT a diagonal matrix)\nVt — \\(r\\times n\\) (rows = right singular vectors transposed)\n\\(A \\approx U\\,\\mathrm{diag}(s)\\,V^{\\mathsf{T}}\\)\n\nTo keep only the first \\(k\\) pieces:\nU[:, :k]       first k columns of U\ns[:k]          first k singular values  (a length-k vector)\nVt[:k, :]      first k rows of Vt\n\nRebuild:   U[:, :k] @ np.diag(s[:k]) @ Vt[:k, :]\n(or:       (U[:, :k] * s[:k]) @ Vt[:k, :]   — same thing)\n3-D array of frames (shape \\(T\\times m\\times n\\)) from frames.npy:\nframes[t]         the t-th frame (an m-by-n matrix), t = 0 .. T-1\nframes.shape[0]   number of frames T\nFrobenius norm (always use the 'fro' flag):\nnp.linalg.norm(A, 'fro')"
-  },
-  {
-    "objectID": "projects/python-quickstart.html#e.-what-each-todo-is-asking-with-indexing",
-    "href": "projects/python-quickstart.html#e.-what-each-todo-is-asking-with-indexing",
-    "title": "Capstone — Python quick start",
-    "section": "E. What each TODO is asking (with indexing)",
-    "text": "E. What each TODO is asking (with indexing)\nTODO 1 — rank_k(A, k)\nYou already have U, s, Vt = np.linalg.svd(A, full_matrices=False). Rebuild the rank-\\(k\\) approx: first \\(k\\) columns of \\(U\\), times diag of first \\(k\\) singular values, times first \\(k\\) rows of \\(Vt\\).\nreturn U[:, :k] @ np.diag(s[:k]) @ Vt[:k, :]\nTODO 2 — rel_err(A, Ahat)\nRelative Frobenius error \\(\\|\\mathbf{A}-\\widehat{\\mathbf{A}}\\|_F / \\|\\mathbf{A}\\|_F\\).\nreturn np.linalg.norm(A - Ahat, 'fro') / np.linalg.norm(A, 'fro')\nTODO 3 — storage_rank_k(k, m, n)\nStore \\(U_k\\) (\\(m\\cdot k\\) numbers), \\(k\\) singular values, and \\(V_k\\) (\\(n\\cdot k\\) numbers):\nreturn k * (m + n + 1)\nTODO 4 — inside plan_b\nTrue difference \\(D\\) is already computed. Rebuilt frame \\(t\\) = rebuilt frame \\((t-1)\\) + rank-\\(k\\) version of \\(D\\). In the code, recon[-1] is rebuilt frame \\(t-1\\):\nrecon.append(recon[-1] + rank_k(D, k))"
-  },
-  {
-    "objectID": "projects/python-quickstart.html#f.-how-to-read-the-outputs",
-    "href": "projects/python-quickstart.html#f.-how-to-read-the-outputs",
-    "title": "Capstone — Python quick start",
-    "section": "F. How to read the outputs",
-    "text": "F. How to read the outputs\n\n\n\n\n\n\n\nFile\nWhat it shows\n\n\n\n\nerror_vs_k.png\nmean relative error vs \\(k\\) for Plan A and Plan B\n\n\nsingular_values.png\nsingular values of one frame vs one difference\n\n\nplanA_k8.gif\nrebuild with Plan A at \\(k=8\\)\n\n\nplanB_k8.gif\nrebuild with Plan B at \\(k=8\\)\n\n\n\nSame \\(k\\) ⇒ same storage for A and B. Lower error wins on accuracy. Plan B can accumulate error over time (watch “B worst err” in the table)."
   }
 ]
