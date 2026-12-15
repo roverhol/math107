@@ -42,108 +42,185 @@
     "text": "What you’ll learn\nBy the end of the course you should be able to:\n\nInterpret matrices, vectors, and complex numbers, both algebraically and geometrically.\nSolve systems of linear equations using row-reduction techniques by hand and with software.\nFind eigenvalues and eigenvectors of a matrix by hand for a \\(2\\times 2\\) matrix and with software for general cases.\nUnderstand and apply eigenvalues and eigenvectors to solve problems.\nRecognize special types of matrices and their properties, such as triangular, symmetric, and positive definite matrices.\nCommunicate in the language of linear algebra, including linear combination, subspace, span, independence, basis, and dimension.\nWrite or adapt programs to implement linear algebra concepts, such as matrix arithmetic, vectors, and plotting.\nApply linear algebra to real-world problems.\nLearn independently as well as collaboratively. Develop study techniques that include pre- and post-reading of class materials and be able to critically analyze and implement solutions in a team setting.\n\nDaily objectives for each meeting are on the lectures page."
   },
   {
-    "objectID": "labs/lab-02.html",
-    "href": "labs/lab-02.html",
-    "title": "Lab 2 — Gaussian Elimination",
+    "objectID": "projects/capstone.html",
+    "href": "projects/capstone.html",
+    "title": "Capstone — Low-rank video: frames vs differences",
     "section": "",
-    "text": "Download PDF\nLast updated: October 23, 2026.\nCredit: Lab points are for effort in class, not for a Canvas file upload. Preview the one-pager; write on the hard copy handed out in class.\nPick Octave or Python. In Python, import numpy as np once at the top. Matrix multiplication in Python is @. The symbol * multiplies entry by entry."
+    "text": "Download PDF\nLast updated: December 7, 2026.\nDates are on the schedule. There is no quiz on SVD. You build on the SVD from Lecture 31 and Lab 6. The graded product is this project: a one-page document, your code, your video, and a reconstruction GIF, uploaded to Canvas by Tuesday, December 15. A worked example with sample output is in the capstone demo."
   },
   {
-    "objectID": "labs/lab-02.html#learning-objectives",
-    "href": "labs/lab-02.html#learning-objectives",
-    "title": "Lab 2 — Gaussian Elimination",
+    "objectID": "projects/capstone.html#what-you-do",
+    "href": "projects/capstone.html#what-you-do",
+    "title": "Capstone — Low-rank video: frames vs differences",
+    "section": "What you do",
+    "text": "What you do\n\nPick a clip, 1–2 seconds long.\nPreprocess it with the code we give you. It turns the video into grayscale frames.\nFill in four short pieces (TODO 1–4) in the starter code. Everything else is already written.\nRun it. You get a results table, two figures, and two playable GIFs.\nWrite one page about what the numbers say, and upload everything."
+  },
+  {
+    "objectID": "projects/capstone.html#the-big-idea-svd-and-low-rank-approximation",
+    "href": "projects/capstone.html#the-big-idea-svd-and-low-rank-approximation",
+    "title": "Capstone — Low-rank video: frames vs differences",
+    "section": "The big idea: SVD and low-rank approximation",
+    "text": "The big idea: SVD and low-rank approximation\nA grayscale frame is an \\(m\\times n\\) matrix of pixel brightness values between 0 (black) and 1 (white). In Lab 6 you computed the SVD of a matrix, \\[\nA = U\\Sigma V^{\\mathsf{T}},\n\\] where \\(U\\) and \\(V\\) have orthonormal columns and \\(\\Sigma\\) is diagonal with singular values \\(\\sigma_1\\ge\\sigma_2\\ge\\cdots\\ge 0\\). There, a zero singular value meant the columns of \\(A\\) were dependent. Here we use the same decomposition in a different way. Writing \\(u_i\\) for the columns of \\(U\\) and \\(v_i\\) for the columns of \\(V\\), the SVD says \\[\nA = \\sigma_1 u_1 v_1^{\\mathsf{T}} + \\sigma_2 u_2 v_2^{\\mathsf{T}} + \\cdots + \\sigma_r u_r v_r^{\\mathsf{T}}.\n\\] Each term \\(u_i v_i^{\\mathsf{T}}\\) is a simple picture (a rank-1 matrix), and \\(\\sigma_i\\) says how much that picture matters. The terms come in order, biggest first.\nThe rank-\\(k\\) approximation keeps only the first \\(k\\) terms: \\[\nA_k = \\sigma_1 u_1 v_1^{\\mathsf{T}} + \\cdots + \\sigma_k u_k v_k^{\\mathsf{T}} = U_k\\Sigma_k V_k^{\\mathsf{T}}.\n\\] If the singular values drop off quickly, \\(A_k\\) looks almost like \\(A\\). But it only needs \\(U_k\\) (\\(m\\times k\\)), \\(V_k\\) (\\(n\\times k\\)), and \\(k\\) singular values, which is \\(k(m+n+1)\\) numbers instead of \\(mn\\). Among all matrices of rank \\(k\\), \\(A_k\\) is the closest to \\(A\\) (the Eckart–Young theorem; you do not need to prove it).\nLink to the project. Plan B compresses differences between frames. If a video changes only a little from frame to frame, a difference matrix may have singular values that drop off faster than a full frame’s, so it may need a smaller \\(k\\). Whether that actually happens for your clip is exactly what you will find out. The starter code plots the singular values of one frame next to one difference so you can see it."
+  },
+  {
+    "objectID": "projects/capstone.html#the-frobenius-norm-and-relative-error",
+    "href": "projects/capstone.html#the-frobenius-norm-and-relative-error",
+    "title": "Capstone — Low-rank video: frames vs differences",
+    "section": "The Frobenius norm and relative error",
+    "text": "The Frobenius norm and relative error\nTo say how good \\(A_k\\) is, we need one number for “how big is a matrix.” The Frobenius norm is \\[\n\\lVert A\\rVert_F = \\sqrt{\\sum_{i=1}^{m}\\sum_{j=1}^{n} a_{ij}^2}.\n\\] In words: square every entry, add them all up, and take the square root. This is the same as stacking all the entries of \\(A\\) into one long vector and taking its ordinary length (the norm from Lab 1). For example, \\[\nA=\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix},\\qquad\n\\lVert A\\rVert_F=\\sqrt{1^2+2^2+3^2+4^2}=\\sqrt{30}\\approx 5.48.\n\\]\nThe error of an approximation is the matrix \\(A-A_k\\) (what is left over), and its Frobenius norm measures how big that leftover is. The relative error \\[\n\\frac{\\lVert A-A_k\\rVert_F}{\\lVert A\\rVert_F}\n\\] compares the leftover to the original. A value of \\(0\\) means a perfect copy, and \\(0.05\\) means the leftover is about 5% as large as the picture itself.\nLink to the SVD. The Frobenius norm can be read straight from the singular values: \\[\n\\lVert A\\rVert_F^2=\\sigma_1^2+\\sigma_2^2+\\cdots+\\sigma_r^2,\n\\qquad\n\\lVert A-A_k\\rVert_F^2=\\sigma_{k+1}^2+\\cdots+\\sigma_r^2.\n\\] So the error comes entirely from the singular values you threw away. Fast-dropping singular values mean small error.\nIn code. Octave norm(A, 'fro'); Python np.linalg.norm(A, 'fro'). Always write 'fro'. In Octave, norm(A) with no second argument is a different norm (it returns the largest singular value \\(\\sigma_1\\))."
+  },
+  {
+    "objectID": "projects/capstone.html#the-question-and-the-two-plans",
+    "href": "projects/capstone.html#the-question-and-the-two-plans",
+    "title": "Capstone — Low-rank video: frames vs differences",
+    "section": "The question and the two plans",
+    "text": "The question and the two plans\nFor your clip, preprocessing gives \\(T\\) frames \\(F_1,\\dots,F_T\\), each \\(m\\times n\\). Compare two ways to encode the clip with rank-\\(k\\) approximations \\((\\cdot)_k\\):\n\n\n\n\n\n\n\n\nPlan\nWhat you compress\nHow you rebuild frame \\(t\\)\n\n\n\n\nA — Independent frames\nEvery frame \\(F_t\\) separately\n\\(\\widehat F_t=(F_t)_k\\)\n\n\nB — Frame + differences\n\\(F_1\\), then \\(D_t=F_t-F_{t-1}\\) for \\(t=2,\\dots,T\\)\n\\(\\widehat F_1=(F_1)_k\\), then \\(\\widehat F_t=\\widehat F_{t-1}+(D_t)_k\\)\n\n\n\nThe same \\(k\\) is used for every matrix in a plan, and you try several values of \\(k\\).\nDriving question: For your clip, when (if ever) is Plan B better than Plan A on accuracy, storage, and runtime, including the cost of computing the SVDs?\nComputing an SVD is not free. Low-rank storage only helps when the matrix is well approximated at a modest \\(k\\), and you have to reuse the result (or care about storage or transmission) enough to pay for the factorization."
+  },
+  {
+    "objectID": "projects/capstone.html#step-by-step",
+    "href": "projects/capstone.html#step-by-step",
+    "title": "Capstone — Low-rank video: frames vs differences",
+    "section": "Step by step",
+    "text": "Step by step\nDownload these files from this page and keep them in one folder with your clip:\n\ncapstone_preprocess.py: turns a video into frames (no editing needed).\ncapstone_starter.py: Python starter with four TODOs.\ncapstone_starter.m: Octave starter with the same four TODOs.\nPython quick start: laptop/Colab steps, functions (def / return), NumPy indexing, and TODO hints.\nOctave quick start: GUI steps, functions (function / end), indexing, and TODO hints.\nCapstone demo: a worked example with sample table, figures, and a model write-up.\n\n\nStep 0: choose your clip\n\nAbout 1–2 seconds, no audio. A phone video is fine (.mp4 or .mov).\nSomething you recorded or have permission to use.\nPick motion you can describe in one sentence (a hand wave, a rolling ball, a passing bike). Small motion and big motion can behave very differently, and that difference is a good thing to write about.\n\n\n\nStep 1: preprocess (everyone, including Octave users)\nPreprocessing is a Python script. It uses OpenCV, which Google Colab already has.\n\nLaptop: pip install numpy scipy pillow opencv-python, then python capstone_preprocess.py my_clip.mp4.\nColab: upload my_clip.mp4 and capstone_preprocess.py in the Files panel, then run !python capstone_preprocess.py my_clip.mp4 in a cell. Download the files it creates.\n\nThe script keeps about 15 frames per second for at most 2 seconds, converts to grayscale, shrinks each frame to at most 256 pixels on a side, and scales values to \\([0,1]\\). It creates:\n\n\n\n\n\n\n\n\nFile\nWhat it holds\nUse it with\n\n\n\n\nframes.npy\nAll \\(T\\) frames, shape \\((T,m,n)\\)\nPython: np.load(\"frames.npy\")\n\n\nframes.mat\nThe same frames as a variable F, shape \\((m,n,T)\\)\nOctave: load(\"frames.mat\")\n\n\noriginal.gif\nThe clip you are about to compress\nJust watch it\n\n\n\nOctave users run this one step in Python or Colab, then copy frames.mat into the folder with capstone_starter.m.\n\n\nStep 2: fill in the four TODOs\nOpen the starter for your language and search for TODO. The program stops with a message until all four are done.\n\n\n\n\n\n\n\n\nTODO\nWhere\nWhat to write\n\n\n\n\n1\nrank_k(A, k)\nRebuild \\(A_k\\) from the first \\(k\\) columns of \\(U\\), the first \\(k\\) singular values, and the first \\(k\\) rows of \\(V^{\\mathsf{T}}\\) (columns of \\(V\\) in Octave). This is the formula for \\(A_k\\) above.\n\n\n2\nrel_err(A, Ahat)\nThe relative Frobenius error: the norm of \\(A-\\widehat A\\) divided by the norm of \\(A\\).\n\n\n3\nstorage_rank_k(k, m, n)\nHow many numbers \\(U_k\\), the \\(k\\) singular values, and \\(V_k\\) take.\n\n\n4\nplan_b(...)\nInside the loop, rebuilt frame \\(t\\) equals rebuilt frame \\(t-1\\) plus the rank-\\(k\\) version of \\(D_t\\).\n\n\n\n\n\nStep 3: run it\nRun python capstone_starter.py (or capstone_starter in Octave). It prints a table with one row per \\(k\\) and creates results.csv, error_vs_k.png, singular_values.png, and the GIFs planA_k8.gif and planB_k8.gif.\n\n\nStep 4: read your results\nUse these questions to decide what to write.\n\nWhich plan has the lower mean error at the same \\(k\\)? Does the answer change as \\(k\\) grows?\nCompare the worst frame error for Plan B with its mean error. Plan B builds each frame from the previous rebuilt frame, so errors can pile up.\nLook at singular_values.png. Do the differences drop off faster than a full frame? How does that connect to your error results?\nAt the same \\(k\\), how does the storage of A compare with B, and with the full clip?\nHow do the run times compare, and what does that say about the cost of computing SVDs?"
+  },
+  {
+    "objectID": "projects/capstone.html#what-to-turn-in-canvas-due-tuesday-december-15",
+    "href": "projects/capstone.html#what-to-turn-in-canvas-due-tuesday-december-15",
+    "title": "Capstone — Low-rank video: frames vs differences",
+    "section": "What to turn in (Canvas, due Tuesday, December 15)",
+    "text": "What to turn in (Canvas, due Tuesday, December 15)\nIndividual submission. Upload all four:\n\nOne-page document (PDF). A single page with at least one figure and short text:\n\nData. Where the clip came from, its length, and the size \\(T\\times m\\times n\\).\nMethods. The \\(k\\) values you tried and how Plan A and Plan B work, in your own words.\nEvidence. Mean relative error vs \\(k\\) for both plans (your error_vs_k.png, or a table), storage counts, and a run-time comparison.\nConclusion. One recommendation: for your clip, prefer A, prefer B, or “depends,” with a number to back it up and one limitation.\n\nYour code: your completed capstone_starter.py or capstone_starter.m.\nYour selected video: the original clip you used.\nA playable GIF of a reconstruction (the starter makes planA_k8.gif and planB_k8.gif)."
+  },
+  {
+    "objectID": "projects/capstone.html#success-criteria-how-it-is-graded-25-points",
+    "href": "projects/capstone.html#success-criteria-how-it-is-graded-25-points",
+    "title": "Capstone — Low-rank video: frames vs differences",
+    "section": "Success criteria (how it is graded, 25 points)",
+    "text": "Success criteria (how it is graded, 25 points)\n\n\n\n\n\n\n\n\nPiece\nPoints\nWhat “good” looks like\n\n\n\n\nIn-class work\n8\nWorking on the project in the Dec 7, Dec 9, and Dec 11 sessions: a running draft, check-ins, and questions asked\n\n\nOne-page write-up\n12\nPlans A and B explained clearly; data and \\(k\\) choices stated; error vs \\(k\\), storage, and a run-time comparison shown; the SVD and the Frobenius norm used correctly; a recommendation tied to numbers, with one limitation (for example error piling up in Plan B, or the cost of the SVDs)\n\n\nPlayable GIF\n5\nA reconstruction for each plan plays and matches the \\(k\\) you report"
+  },
+  {
+    "objectID": "projects/capstone.html#timeline",
+    "href": "projects/capstone.html#timeline",
+    "title": "Capstone — Low-rank video: frames vs differences",
+    "section": "Timeline",
+    "text": "Timeline\n\n\n\nWhen\nWhat\n\n\n\n\nMon Dec 7\nProject start. Introduction: this packet, choose a clip, run the preprocessing code, look at your frames.\n\n\nWed Dec 9\nWork day (no presentations): fill in the four TODOs and run the sweep.\n\n\nFri Dec 11\nWork day and final review (first part of class): finish your figure and GIFs, start the one-page write-up.\n\n\nTue Dec 15\nCanvas upload due (end of day unless announced otherwise)."
+  },
+  {
+    "objectID": "projects/capstone.html#technical-notes",
+    "href": "projects/capstone.html#technical-notes",
+    "title": "Capstone — Low-rank video: frames vs differences",
+    "section": "Technical notes",
+    "text": "Technical notes\nStorage. One full frame is \\(mn\\) numbers, and the whole clip is \\(Tmn\\). One rank-\\(k\\) matrix is \\(k(m+n+1)\\) numbers. Plan A stores \\(T\\) such matrices. Plan B stores \\(F_1\\) and \\(T-1\\) differences, which is also \\(T\\) matrices, so at the same \\(k\\) the two plans store the same amount. Plan B can only save storage if it gets away with a smaller \\(k\\) for the differences.\nError accumulation. In Plan B, each rebuilt frame is built from the previous rebuilt frame, so small errors can add up over the clip. That is why the starter reports both the mean and the worst frame error for Plan B."
+  },
+  {
+    "objectID": "projects/capstone.html#practice-packet-warm-up-before-work-days",
+    "href": "projects/capstone.html#practice-packet-warm-up-before-work-days",
+    "title": "Capstone — Low-rank video: frames vs differences",
+    "section": "Practice packet (warm-up before work days)",
+    "text": "Practice packet (warm-up before work days)\nAbout 14 prompts. Source key: Assessments.\n\nS 7.1 #1, #2, #3, #5, #6\nL Ch. 5 Ex. 7: small SVD\nL Ch. 5 Ex. 8: pseudoinverse/least-squares connection\nL Ch. 7 Project 7.1, Problems 1–3: image compression\nC-Cap.1: Derive full storage \\(mn\\).\nC-Cap.2: Derive rank-\\(k\\) storage \\(k(m+n+1)\\).\nC-Cap.3: Plot relative reconstruction error versus \\(k\\).\nC-Cap.4: Compare full and factorized matrix-vector multiplication times and estimate when the initial SVD cost pays for itself."
+  },
+  {
+    "objectID": "projects/capstone.html#learning-objectives",
+    "href": "projects/capstone.html#learning-objectives",
+    "title": "Capstone — Low-rank video: frames vs differences",
     "section": "Learning objectives",
-    "text": "Learning objectives\n\nEnter \\(A\\) and \\(b\\) and build the augmented matrix \\([A\\mid b]\\).\nMatch a row operation with its elementary matrix and left-multiply.\nReduce a system with nonzero pivots to echelon form and back-substitute by hand.\nSolve a unique system in one line and check \\(Ax=b\\).\nAdjust the steps when a pivot is zero, and tell no solution from infinitely many solutions."
+    "text": "Learning objectives\nSee Lecture 31 (SVD), Lecture 32 (project start), Lecture 33 (work day), and Lecture 34 (work day and final review)."
   },
   {
-    "objectID": "labs/lab-02.html#math-connections",
-    "href": "labs/lab-02.html#math-connections",
-    "title": "Lab 2 — Gaussian Elimination",
-    "section": "Math connections",
-    "text": "Math connections\nElementary row operations and elimination (Lecture 21). Reading an echelon form for one solution, none, or infinitely many (Lecture 22)."
+    "objectID": "projects/octave-quickstart.html",
+    "href": "projects/octave-quickstart.html",
+    "title": "Capstone — Octave quick start",
+    "section": "",
+    "text": "Download PDF\nFor the capstone. Companion sheet: Python quick start.\nThis page: get running in the Octave GUI, and the indexing you need for the four TODOs."
   },
   {
-    "objectID": "labs/lab-02.html#key-syntax-this-lab",
-    "href": "labs/lab-02.html#key-syntax-this-lab",
-    "title": "Lab 2 — Gaussian Elimination",
-    "section": "Key syntax (this lab)",
-    "text": "Key syntax (this lab)\nRows are separated by ; in Octave and by inner [...] lists in Python. A column vector in Octave uses ; between entries. b must be a column before you attach it to \\(A\\).\n\n\n\nTask\nOctave\nPython (NumPy)\n\n\n\n\nMatrix\nA = [1 2; 3 4]\nA = np.array([[1., 2],[3, 4]])\n\n\nColumn \\(b\\)\nb = [5; 6]\nb = np.array([5., 6])\n\n\nProduct \\(Ax\\)\nA * x\nA @ x\n\n\nAugmented \\([A\\mid b]\\)\nM = [A b]\nM = np.column_stack((A, b))\n\n\nLeft-multiply by \\(E\\)\nM = E * M\nM = E @ M\n\n\nUnique solve\nx = A \\ b\nx = np.linalg.solve(A, b)\n\n\nCheck\nA * x - b\nA @ x - b\n\n\n\nsize(M) in Octave and M.shape in Python give the dimensions of the matrix \\(M\\).\nAdditional Resources: Lachniet Ch. 2 · Syntax · Resources."
+    "objectID": "projects/octave-quickstart.html#a.-from-video-to-octave-once",
+    "href": "projects/octave-quickstart.html#a.-from-video-to-octave-once",
+    "title": "Capstone — Octave quick start",
+    "section": "A. From video to Octave (once)",
+    "text": "A. From video to Octave (once)\n\nIn Google Colab (or any Python), upload capstone_preprocess.py and your clip.\nRun: !python capstone_preprocess.py my_clip.mp4\nDownload frames.mat (and original.gif if you want to watch the clip).\nPut frames.mat in the same folder as capstone_starter.m.\n\nYou do not write Python. Preprocessing only creates the frames."
   },
   {
-    "objectID": "labs/lab-02.html#row-operations-briefly",
-    "href": "labs/lab-02.html#row-operations-briefly",
-    "title": "Lab 2 — Gaussian Elimination",
-    "section": "Row operations, briefly",
-    "text": "Row operations, briefly\nFrom Lecture 21. These three operations do not change the solution set, because each one can be undone:\n\nSwap two rows.\nMultiply a row by a nonzero number.\nAdd a multiple of one row to another row, and replace that other row.\n\nThe matrix for an operation is what you get by doing the same operation to \\(I\\). Left-multiplying \\([A\\mid b]\\) by that matrix performs the operation. For two equations, the matrices are:\nSwap the two rows: \\(\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\).\nMultiply row 1 by \\(c\\neq 0\\), or multiply row 2 by \\(c\\neq 0\\): \\[\n\\begin{bmatrix}c&0\\\\0&1\\end{bmatrix},\n\\qquad\n\\begin{bmatrix}1&0\\\\0&c\\end{bmatrix}.\n\\]\nAdd \\(c\\) times row 1 to row 2, or add \\(c\\) times row 2 to row 1: \\[\n\\begin{bmatrix}1&0\\\\c&1\\end{bmatrix},\n\\qquad\n\\begin{bmatrix}1&c\\\\0&1\\end{bmatrix}.\n\\]\nThe extra number sits in the row you are changing, in the column of the row you copy from. For three equations, start from \\(I_3\\) and edit that same spot. Adding \\(2\\) times row 1 to row 3 uses \\[\n\\begin{bmatrix}1&0&0\\\\0&1&0\\\\2&0&1\\end{bmatrix}.\n\\]"
+    "objectID": "projects/octave-quickstart.html#b.-octave-gui-steps",
+    "href": "projects/octave-quickstart.html#b.-octave-gui-steps",
+    "title": "Capstone — Octave quick start",
+    "section": "B. Octave GUI steps",
+    "text": "B. Octave GUI steps\n\nFile → Change Directory… → the folder with frames.mat and capstone_starter.m\n(or: cd('C:/path/to/that/folder'))\nCheck: ls\nYou should see frames.mat and capstone_starter.m.\nOpen capstone_starter.m (double-click in the file browser, or edit capstone_starter).\nFill in the four TODOs (search for TODO). Save.\nIn the Command Window: capstone_starter\nRead the printed table. Open the PNGs in Octave or by double-clicking.\nPlay GIFs outside Octave: double-click original.gif, planA_k8.gif, planB_k8.gif in File Explorer / a browser. Octave does not play GIFs.\n\nIf it stops with error: TODO n: ..., that TODO is still unfinished."
   },
   {
-    "objectID": "labs/lab-02.html#a-3times-3-system",
-    "href": "labs/lab-02.html#a-3times-3-system",
-    "title": "Lab 2 — Gaussian Elimination",
-    "section": "A \\(3\\times 3\\) system",
-    "text": "A \\(3\\times 3\\) system\n\\[\n\\begin{aligned}\nx_1 + x_2 + x_3 &= 6 \\\\\n2x_1 + 3x_2 + x_3 &= 11 \\\\\nx_1 + 2x_2 + 3x_3 &= 14.\n\\end{aligned}\n\\]\nSo \\[\nA=\\begin{bmatrix}1&1&1\\\\2&3&1\\\\1&2&3\\end{bmatrix},\\qquad\nb=\\begin{bmatrix}6\\\\11\\\\14\\end{bmatrix},\\qquad\n[A\\mid b]\n=\\begin{bmatrix}\n1&1&1&|&6\\\\\n2&3&1&|&11\\\\\n1&2&3&|&14\n\\end{bmatrix}.\n\\]\nOctave\nA = [1 1 1; 2 3 1; 1 2 3]\nb = [6; 11; 14]\nM = [A b]\nsize(M)\nPython\nimport numpy as np\nA = np.array([[1., 1, 1],\n              [2, 3, 1],\n              [1, 2, 3]])\nb = np.array([6., 11, 14])\nM = np.column_stack((A, b))\nM.shape"
+    "objectID": "projects/octave-quickstart.html#c.-functions-in-octave-you-fill-these-in",
+    "href": "projects/octave-quickstart.html#c.-functions-in-octave-you-fill-these-in",
+    "title": "Capstone — Octave quick start",
+    "section": "C. Functions in Octave (you fill these in)",
+    "text": "C. Functions in Octave (you fill these in)\nEach TODO sits inside a function. Pattern:\nfunction Ak = rank_k(A, k)\n  ...\n  Ak = U(:,1:k) * S(1:k,1:k) * V(:,1:k)';\nend\n\n\n\n\n\n\n\nPiece\nMeaning\n\n\n\n\nfunction ... = name(inputs)\nstarts the function; the name on the left of = is the output\n\n\nA, k\ninputs (arguments)\n\n\nAk = ...\nassign the answer to the output name (Octave does not use return the same way Python does for these TODOs)\n\n\nend\nfinishes the function (required)\n\n\n\nExamples:\nAk = U(:,1:k) * S(1:k,1:k) * V(:,1:k)';     % TODO 1: assign the matrix to Ak\ne  = norm(A - Ahat, 'fro') / norm(A, 'fro'); % TODO 2: assign the number to e\ns  = k * (m + n + 1);                        % TODO 3: assign the number to s\nFor TODO 4 you assign into the 3-D array (no new function line):\nR(:,:,t) = R(:,:,t-1) + rank_k(D, k);\nDelete the error('TODO ...'); line once you fill that TODO in. Do not leave both your code and the error line."
   },
   {
-    "objectID": "labs/lab-02.html#the-algorithm-while-every-pivot-is-nonzero",
-    "href": "labs/lab-02.html#the-algorithm-while-every-pivot-is-nonzero",
-    "title": "Lab 2 — Gaussian Elimination",
-    "section": "The algorithm, while every pivot is nonzero",
-    "text": "The algorithm, while every pivot is nonzero\nWork on the augmented matrix.\n\nStart at the upper-left corner. That entry is the first pivot.\nClear every entry below it in the first column. For each lower row, the multiplier is \\[\nc=\\frac{\\text{that entry}}{\\text{the pivot}}.\n\\] Replace the lower row by (that row) minus \\(c\\) times the pivot row.\nThe elementary matrix for that replacement is \\(I\\) with \\(-c\\) in the row you are changing, in the pivot column. Store it and left-multiply: the new augmented matrix replaces the old one.\nMove to the next pivot: one row down and one column to the right. Clear everything below that pivot the same way.\nStop at echelon form: zeros under each pivot, and the pivots stepping down to the right.\nBack-substitute from the bottom equation upward."
+    "objectID": "projects/octave-quickstart.html#d.-octave-matrix-indexing-cheat-sheet",
+    "href": "projects/octave-quickstart.html#d.-octave-matrix-indexing-cheat-sheet",
+    "title": "Capstone — Octave quick start",
+    "section": "D. Octave matrix indexing (cheat sheet)",
+    "text": "D. Octave matrix indexing (cheat sheet)\nOctave is 1-based (first entry is index 1, not 0).\nA(i,j)       entry in row i, column j\nA(:,j)       all rows, column j          (a whole column)\nA(i,:)       row i, all columns          (a whole row)\nA(1:k,:)     first k rows, all columns\nA(:,1:k)     all rows, first k columns\nA(1:k,1:k)   top-left k-by-k block\n\nA'           transpose\nA*B          matrix product\nsize(A)      dimensions\nAfter [U, S, V] = svd(A, 'econ'):\n\nU — \\(m\\times r\\) (columns = left singular vectors \\(u_i\\))\nS — \\(r\\times r\\) diagonal of singular values\nV — \\(n\\times r\\) (columns = right singular vectors \\(v_i\\))\n\\(A \\approx USV^{\\mathsf{T}}\\) written U*S*V'\n\nTo keep only the first \\(k\\) pieces:\nU(:,1:k)       first k columns of U\nS(1:k,1:k)     top-left k-by-k of S  (the first k singular values)\nV(:,1:k)       first k columns of V\n3-D array of frames \\(F\\) (size \\(m\\times n\\times T\\)) from frames.mat:\nF(:,:,t)       the t-th frame (an m-by-n matrix)\nsize(F,3)      number of frames T\nFrobenius norm (always use the 'fro' flag):\nnorm(A, 'fro')"
   },
   {
-    "objectID": "labs/lab-02.html#one-elimination-step-on-the-computer",
-    "href": "labs/lab-02.html#one-elimination-step-on-the-computer",
-    "title": "Lab 2 — Gaussian Elimination",
-    "section": "One elimination step on the computer",
-    "text": "One elimination step on the computer\nThe \\((2,1)\\) entry is \\(2\\) and the pivot is \\(1\\), so \\(c=2\\). Replace row 2 by row 2 minus \\(2\\) times row 1: \\[\nE_{21}=\\begin{bmatrix}1&0&0\\\\-2&1&0\\\\0&0&1\\end{bmatrix}.\n\\]\nOctave: E21 = [1 0 0; -2 1 0; 0 0 1] then M = E21 * M\nPython:\nE21 = np.array([[1., 0, 0],\n                [-2, 1, 0],\n                [0, 0, 1]])\nM = E21 @ M\nThe new augmented matrix is \\[\n\\begin{bmatrix}\n1&1&1&|&6\\\\\n0&1&-1&|&-1\\\\\n1&2&3&|&14\n\\end{bmatrix}.\n\\]"
+    "objectID": "projects/octave-quickstart.html#e.-what-each-todo-is-asking-with-indexing",
+    "href": "projects/octave-quickstart.html#e.-what-each-todo-is-asking-with-indexing",
+    "title": "Capstone — Octave quick start",
+    "section": "E. What each TODO is asking (with indexing)",
+    "text": "E. What each TODO is asking (with indexing)\nTODO 1 — rank_k(A,k)\nYou already have [U,S,V] = svd(A,'econ'). Rebuild the rank-\\(k\\) approx: first \\(k\\) columns of \\(U\\), times \\(S(1:k,1:k)\\), times (first \\(k\\) columns of \\(V\\)) transposed.\nAk = U(:,1:k) * S(1:k,1:k) * V(:,1:k)';\nTODO 2 — rel_err(A,Ahat)\nRelative Frobenius error \\(\\|\\mathbf{A}-\\widehat{\\mathbf{A}}\\|_F / \\|\\mathbf{A}\\|_F\\).\ne = norm(A - Ahat, 'fro') / norm(A, 'fro');\nTODO 3 — storage_rank_k(k,m,n)\nStore \\(U_k\\) (\\(m\\cdot k\\) numbers), \\(k\\) singular values, and \\(V_k\\) (\\(n\\cdot k\\) numbers):\ns = k * (m + n + 1);\nTODO 4 — inside plan_b\nTrue difference \\(D\\) is already computed. Rebuilt frame \\(t\\) = rebuilt frame \\((t-1)\\) + rank-\\(k\\) version of \\(D\\). In the code, R(:,:,t-1) is rebuilt frame \\(t-1\\):\nR(:,:,t) = R(:,:,t-1) + rank_k(D, k);"
   },
   {
-    "objectID": "labs/lab-02.html#continue-by-hand-to-echelon-form",
-    "href": "labs/lab-02.html#continue-by-hand-to-echelon-form",
-    "title": "Lab 2 — Gaussian Elimination",
-    "section": "Continue by hand to echelon form",
-    "text": "Continue by hand to echelon form\nClear the \\((3,1)\\) entry. It equals the pivot, so \\(c=1\\). Replace row 3 by row 3 minus row 1: \\[\nE_{31}=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\-1&0&1\\end{bmatrix},\\qquad\nE_{31}M\n=\\begin{bmatrix}\n1&1&1&|&6\\\\\n0&1&-1&|&-1\\\\\n0&1&2&|&8\n\\end{bmatrix}.\n\\] In code this is the same pattern: build E31, then M = E31 * M in Octave or M = E31 @ M in Python.\nThe first column below the pivot is now clear. The next pivot is the \\((2,2)\\) entry, which is \\(1\\). The entry below it is also \\(1\\), so \\(c=1\\). Replace row 3 by row 3 minus row 2: \\[\nE_{32}=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&-1&1\\end{bmatrix},\\qquad\nE_{32}E_{31}E_{21}[A\\mid b]\n=\\begin{bmatrix}\n1&1&1&|&6\\\\\n0&1&-1&|&-1\\\\\n0&0&3&|&9\n\\end{bmatrix}.\n\\]\nThat is echelon form. The three pivots are \\(1\\), \\(1\\), and \\(3\\), and each sits to the right of the one above it."
+    "objectID": "projects/octave-quickstart.html#f.-how-to-read-the-outputs",
+    "href": "projects/octave-quickstart.html#f.-how-to-read-the-outputs",
+    "title": "Capstone — Octave quick start",
+    "section": "F. How to read the outputs",
+    "text": "F. How to read the outputs\n\n\n\n\n\n\n\nFile\nWhat it shows\n\n\n\n\nerror_vs_k.png\nmean relative error vs \\(k\\) for Plan A and Plan B\n\n\nsingular_values.png\nsingular values of one frame vs one difference\n\n\nplanA_k8.gif\nrebuild with Plan A at \\(k=8\\) (play outside Octave)\n\n\nplanB_k8.gif\nrebuild with Plan B at \\(k=8\\)\n\n\n\nSame \\(k\\) ⇒ same storage for A and B. Lower error wins on accuracy. Plan B can accumulate error over time (watch “B worst err” in the table)."
   },
   {
-    "objectID": "labs/lab-02.html#back-substitution",
-    "href": "labs/lab-02.html#back-substitution",
-    "title": "Lab 2 — Gaussian Elimination",
-    "section": "Back substitution",
-    "text": "Back substitution\nRead the echelon matrix as equations, starting at the bottom.\n\\[\n\\begin{aligned}\n3x_3 &= 9 &&\\Rightarrow& x_3 &= 3,\\\\\nx_2 - x_3 &= -1 &&\\Rightarrow& x_2 - 3 &= -1 &&\\Rightarrow& x_2 &= 2,\\\\\nx_1 + x_2 + x_3 &= 6 &&\\Rightarrow& x_1 + 2 + 3 &= 6 &&\\Rightarrow& x_1 &= 1.\n\\end{aligned}\n\\]\nSo \\(x=(1,2,3)\\)."
+    "objectID": "projects/python-quickstart.html",
+    "href": "projects/python-quickstart.html",
+    "title": "Capstone — Python quick start",
+    "section": "",
+    "text": "Download PDF\nFor the capstone. Companion sheet: Octave quick start.\nThis page: get running on a laptop or Colab, and the indexing you need for the four TODOs."
   },
   {
-    "objectID": "labs/lab-02.html#if-the-computer-finishes-the-reduction",
-    "href": "labs/lab-02.html#if-the-computer-finishes-the-reduction",
-    "title": "Lab 2 — Gaussian Elimination",
-    "section": "If the computer finishes the reduction",
-    "text": "If the computer finishes the reduction\nThe same idea can keep going until every pivot is \\(1\\) and every other entry in a pivot column is \\(0\\). Then the right-hand column is the solution and you read it off. From the echelon matrix above, the remaining operations are: multiply row 3 by \\(\\tfrac13\\); add the new row 3 to row 2; add \\(-1\\) times the new row 3 to row 1; add \\(-1\\) times the new row 2 to row 1. Each one is still “build the elementary matrix, left-multiply.” The augmented matrix becomes \\[\n\\begin{bmatrix}\n1&0&0&|&1\\\\\n0&1&0&|&2\\\\\n0&0&1&|&3\n\\end{bmatrix},\n\\] which is the same \\(x=(1,2,3)\\).\nOctave: x = A \\ b\nPython: x = np.linalg.solve(A, b)"
+    "objectID": "projects/python-quickstart.html#a.-from-video-to-frames-once",
+    "href": "projects/python-quickstart.html#a.-from-video-to-frames-once",
+    "title": "Capstone — Python quick start",
+    "section": "A. From video to frames (once)",
+    "text": "A. From video to frames (once)\n\nPut capstone_preprocess.py, capstone_starter.py, and your clip in one folder.\nInstall (laptop once):\npip install numpy scipy matplotlib pillow opencv-python\nOr use Google Colab (those packages are already there).\nRun preprocessing:\npython capstone_preprocess.py my_clip.mp4\nIn Colab, put ! in front: !python capstone_preprocess.py my_clip.mp4\nCheck that frames.npy and original.gif appeared. Open original.gif and confirm it looks right (something is moving, not too dark)."
   },
   {
-    "objectID": "labs/lab-02.html#check-the-way-you-would-by-hand",
-    "href": "labs/lab-02.html#check-the-way-you-would-by-hand",
-    "title": "Lab 2 — Gaussian Elimination",
-    "section": "Check the way you would by hand",
-    "text": "Check the way you would by hand\nCompute \\(Ax\\) and compare it with \\(b\\). The difference \\(Ax-b\\) should be the zero vector.\nOctave\nA * x\nA * x - b\nPython\nA @ x\nA @ x - b\nBoth should return \\((6,11,14)\\) and then \\((0,0,0)\\)."
+    "objectID": "projects/python-quickstart.html#b.-fill-todos-and-run-the-starter",
+    "href": "projects/python-quickstart.html#b.-fill-todos-and-run-the-starter",
+    "title": "Capstone — Python quick start",
+    "section": "B. Fill TODOs and run the starter",
+    "text": "B. Fill TODOs and run the starter\n\nOpen capstone_starter.py. Search for TODO (four places).\nFill them in. Save.\nRun: python capstone_starter.py\n(Colab: !python capstone_starter.py)\nRead the printed table. Open error_vs_k.png and singular_values.png.\nPlay the GIFs: original.gif, planA_k8.gif, planB_k8.gif (double-click, or open in a browser / image viewer).\n\nIf it stops with NotImplementedError: TODO n: ..., that TODO is still unfinished."
   },
   {
-    "objectID": "labs/lab-02.html#three-systems-to-solve",
-    "href": "labs/lab-02.html#three-systems-to-solve",
-    "title": "Lab 2 — Gaussian Elimination",
-    "section": "Three systems to solve",
-    "text": "Three systems to solve\nEach system below has exactly one solution, and the algorithm above never meets a zero pivot. On the ticket: write the elementary matrices, reach echelon form, back-substitute by hand, then get the same \\(x\\) with A \\ b or np.linalg.solve. Check with \\(Ax-b\\).\nC2.1. Two unknowns. \\[\n\\begin{aligned}\nx_1 + 2x_2 &= 7 \\\\\n3x_1 + x_2 &= 11.\n\\end{aligned}\n\\]\nC2.2. Two unknowns. \\[\n\\begin{aligned}\nx_1 + 3x_2 &= 10 \\\\\n2x_1 + x_2 &= 5.\n\\end{aligned}\n\\]\nC2.3. Three unknowns. \\[\n\\begin{aligned}\nx_1 + x_2 + x_3 &= 6 \\\\\nx_1 + 2x_2 + x_3 &= 7 \\\\\n2x_1 + x_2 + 3x_3 &= 14.\n\\end{aligned}\n\\]"
+    "objectID": "projects/python-quickstart.html#c.-functions-in-python-you-fill-these-in",
+    "href": "projects/python-quickstart.html#c.-functions-in-python-you-fill-these-in",
+    "title": "Capstone — Python quick start",
+    "section": "C. Functions in Python (you fill these in)",
+    "text": "C. Functions in Python (you fill these in)\nEach TODO sits inside a function. Pattern:\ndef rank_k(A, k):\n    ...\n    return Ak\n\n\n\nPiece\nMeaning\n\n\n\n\ndef\nstarts the function\n\n\nA, k\ninputs (arguments)\n\n\nindented body\neverything inside the function is indented (spaces)\n\n\nreturn ...\nsends the answer back to whoever called the function\n\n\n\nExamples of what to return:\nreturn U[:, :k] @ np.diag(s[:k]) @ Vt[:k, :]     # TODO 1: a matrix\nreturn np.linalg.norm(A - Ahat, 'fro') / ...     # TODO 2: a number\nreturn k * (m + n + 1)                           # TODO 3: a number\nFor TODO 4 you do not return from inside the loop — you append to the list:\nrecon.append(recon[-1] + rank_k(D, k))\nThen the function still ends with its existing return recon, ... line.\nDelete the raise NotImplementedError(\"TODO ...\") line once you fill that TODO in. Do not leave both your code and the raise line."
   },
   {
-    "objectID": "labs/lab-02.html#when-the-pivot-is-zero",
-    "href": "labs/lab-02.html#when-the-pivot-is-zero",
-    "title": "Lab 2 — Gaussian Elimination",
-    "section": "When the pivot is zero",
-    "text": "When the pivot is zero\nThe first algorithm assumed nonzero pivots.\nIf the pivot position is \\(0\\), look down that column for a nonzero entry. Swap the pivot row with that row, then continue. The elementary matrix is \\(I\\) with those two rows exchanged.\nExample: \\[\n\\begin{aligned}\nx_2 + x_3 &= 3 \\\\\nx_1 + x_2 + x_3 &= 4 \\\\\nx_1 + 2x_2 + 3x_3 &= 7.\n\\end{aligned}\n\\] The upper-left entry is \\(0\\). Row 2 has a \\(1\\) in column 1, so swap row 1 and row 2: \\[\n\\begin{bmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{bmatrix}\n\\begin{bmatrix}\n0&1&1&|&3\\\\\n1&1&1&|&4\\\\\n1&2&3&|&7\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n1&1&1&|&4\\\\\n0&1&1&|&3\\\\\n1&2&3&|&7\n\\end{bmatrix}.\n\\] The upper-left pivot is now \\(1\\). Clear below it as before (row 3 minus row 1, then row 3 minus row 2) to reach \\[\n\\begin{bmatrix}\n1&1&1&|&4\\\\\n0&1&1&|&3\\\\\n0&0&1&|&0\n\\end{bmatrix}.\n\\] Back-substitution gives \\(x_3=0\\), \\(x_2=3\\), \\(x_1=1\\)."
+    "objectID": "projects/python-quickstart.html#d.-numpy-matrix-indexing-cheat-sheet",
+    "href": "projects/python-quickstart.html#d.-numpy-matrix-indexing-cheat-sheet",
+    "title": "Capstone — Python quick start",
+    "section": "D. NumPy matrix indexing (cheat sheet)",
+    "text": "D. NumPy matrix indexing (cheat sheet)\nPython / NumPy is 0-based (first entry is index 0).\nA[i, j]      entry in row i, column j\nA[:, j]      all rows, column j          (a whole column)\nA[i, :]      row i, all columns          (a whole row)\nA[:k, :]     first k rows, all columns   (rows 0 .. k-1)\nA[:, :k]     all rows, first k columns   (columns 0 .. k-1)\nA[:k, :k]    top-left k-by-k block\n\nA.T          transpose\nA @ B        matrix product   (do NOT use * for matrices; * is entrywise)\nA.shape      dimensions\nAfter U, s, Vt = np.linalg.svd(A, full_matrices=False):\n\nU — \\(m\\times r\\) (columns = left singular vectors \\(u_i\\))\ns — length-\\(r\\) vector of singular values (NOT a diagonal matrix)\nVt — \\(r\\times n\\) (rows = right singular vectors transposed)\n\\(A \\approx U\\,\\mathrm{diag}(s)\\,V^{\\mathsf{T}}\\)\n\nTo keep only the first \\(k\\) pieces:\nU[:, :k]       first k columns of U\ns[:k]          first k singular values  (a length-k vector)\nVt[:k, :]      first k rows of Vt\n\nRebuild:   U[:, :k] @ np.diag(s[:k]) @ Vt[:k, :]\n(or:       (U[:, :k] * s[:k]) @ Vt[:k, :]   — same thing)\n3-D array of frames (shape \\(T\\times m\\times n\\)) from frames.npy:\nframes[t]         the t-th frame (an m-by-n matrix), t = 0 .. T-1\nframes.shape[0]   number of frames T\nFrobenius norm (always use the 'fro' flag):\nnp.linalg.norm(A, 'fro')"
   },
   {
-    "objectID": "labs/lab-02.html#no-solution-or-infinitely-many",
-    "href": "labs/lab-02.html#no-solution-or-infinitely-many",
-    "title": "Lab 2 — Gaussian Elimination",
-    "section": "No solution, or infinitely many",
-    "text": "No solution, or infinitely many\nIf the pivot position is \\(0\\) and every entry below it is also \\(0\\), no swap creates a pivot in that column. Read the row you are on. Two patterns matter.\nNo solution. A row whose left side is all zeros and whose right-hand side is not zero cannot happen. Stop. The system has no solution. \\[\n\\begin{aligned}\nx_1 + x_2 &= 2 \\\\\n2x_1 + 2x_2 &= 5\n\\end{aligned}\n\\qquad\\longrightarrow\\qquad\n\\begin{bmatrix}1&1&|&2\\\\0&0&|&1\\end{bmatrix}.\n\\] The last row says \\(0=1\\).\nInfinitely many solutions. A row of all zeros, including the right-hand side, is a redundant equation. Any unknown that never receives a pivot is free. If you never meet a \\(0=c\\) row with \\(c\\neq 0\\), the system is consistent and each free unknown produces infinitely many solutions. \\[\n\\begin{aligned}\nx_1 + x_2 &= 2 \\\\\n2x_1 + 2x_2 &= 4\n\\end{aligned}\n\\qquad\\longrightarrow\\qquad\n\\begin{bmatrix}1&1&|&2\\\\0&0&|&0\\end{bmatrix}.\n\\] Here \\(x_2\\) is free. Set \\(x_2=t\\) and back-substitute: \\(x_1=2-t\\), with \\(t\\) any real number.\nA \\ b and np.linalg.solve(A, b) are the one-line tool for a unique solution, the case where the algorithm produced a pivot in every column. When the echelon form says there is no solution, or a free variable, report that conclusion from the echelon form."
+    "objectID": "projects/python-quickstart.html#e.-what-each-todo-is-asking-with-indexing",
+    "href": "projects/python-quickstart.html#e.-what-each-todo-is-asking-with-indexing",
+    "title": "Capstone — Python quick start",
+    "section": "E. What each TODO is asking (with indexing)",
+    "text": "E. What each TODO is asking (with indexing)\nTODO 1 — rank_k(A, k)\nYou already have U, s, Vt = np.linalg.svd(A, full_matrices=False). Rebuild the rank-\\(k\\) approx: first \\(k\\) columns of \\(U\\), times diag of first \\(k\\) singular values, times first \\(k\\) rows of \\(Vt\\).\nreturn U[:, :k] @ np.diag(s[:k]) @ Vt[:k, :]\nTODO 2 — rel_err(A, Ahat)\nRelative Frobenius error \\(\\|\\mathbf{A}-\\widehat{\\mathbf{A}}\\|_F / \\|\\mathbf{A}\\|_F\\).\nreturn np.linalg.norm(A - Ahat, 'fro') / np.linalg.norm(A, 'fro')\nTODO 3 — storage_rank_k(k, m, n)\nStore \\(U_k\\) (\\(m\\cdot k\\) numbers), \\(k\\) singular values, and \\(V_k\\) (\\(n\\cdot k\\) numbers):\nreturn k * (m + n + 1)\nTODO 4 — inside plan_b\nTrue difference \\(D\\) is already computed. Rebuilt frame \\(t\\) = rebuilt frame \\((t-1)\\) + rank-\\(k\\) version of \\(D\\). In the code, recon[-1] is rebuilt frame \\(t-1\\):\nrecon.append(recon[-1] + rank_k(D, k))"
+  },
+  {
+    "objectID": "projects/python-quickstart.html#f.-how-to-read-the-outputs",
+    "href": "projects/python-quickstart.html#f.-how-to-read-the-outputs",
+    "title": "Capstone — Python quick start",
+    "section": "F. How to read the outputs",
+    "text": "F. How to read the outputs\n\n\n\n\n\n\n\nFile\nWhat it shows\n\n\n\n\nerror_vs_k.png\nmean relative error vs \\(k\\) for Plan A and Plan B\n\n\nsingular_values.png\nsingular values of one frame vs one difference\n\n\nplanA_k8.gif\nrebuild with Plan A at \\(k=8\\)\n\n\nplanB_k8.gif\nrebuild with Plan B at \\(k=8\\)\n\n\n\nSame \\(k\\) ⇒ same storage for A and B. Lower error wins on accuracy. Plan B can accumulate error over time (watch “B worst err” in the table)."
   }
 ]

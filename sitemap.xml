@@ -2,10 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://roverhol.github.io/math107/index.html</loc>
-    <lastmod>2026-12-15T19:57:43.426Z</lastmod>
+    <lastmod>2026-12-15T21:19:47.236Z</lastmod>
   </url>
   <url>
-    <loc>https://roverhol.github.io/math107/labs/lab-02.html</loc>
-    <lastmod>2026-12-15T19:57:43.428Z</lastmod>
+    <loc>https://roverhol.github.io/math107/projects/capstone.html</loc>
+    <lastmod>2026-12-15T21:19:47.250Z</lastmod>
+  </url>
+  <url>
+    <loc>https://roverhol.github.io/math107/projects/octave-quickstart.html</loc>
+    <lastmod>2026-12-15T21:19:47.250Z</lastmod>
+  </url>
+  <url>
+    <loc>https://roverhol.github.io/math107/projects/python-quickstart.html</loc>
+    <lastmod>2026-12-15T21:19:47.250Z</lastmod>
   </url>
 </urlset>
